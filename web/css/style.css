@@ -148,6 +148,7 @@ a.level-link:focus-visible { outline: 3px solid var(--felt-ink); outline-offset:
 .manual-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
 .manual-item { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
 .manual-item input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+.chrono-choice { margin: 8px 0 12px; font-size: 0.95rem; }
 
 /* ---------- épreuve ---------- */
 

@@ -35,6 +35,39 @@ export function setPlayerName(name) {
   }
 }
 
+// Tests que le joueur passe avec chronomètre (case sur la carte du test) : préférence gardée
+// d'une visite à l'autre, pour tous les niveaux. Clés « niveau-N/test ».
+const CHRONO_KEY = 'poker.chrono';
+
+export function loadTimedTests() {
+  try {
+    const list = JSON.parse(localStorage.getItem(CHRONO_KEY) || '[]');
+    return new Set(Array.isArray(list) ? list.filter((x) => typeof x === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+export function setTimedTest(key, on) {
+  const set = loadTimedTests();
+  if (on) set.add(key); else set.delete(key);
+  try { localStorage.setItem(CHRONO_KEY, JSON.stringify([...set])); return true; } catch { return false; }
+}
+
+// Tentative en tableau compact (code de transfert, profil.js) :
+// [secondes depuis 1970, graine, score, total, réussi 0/1, durée en s, chronomètre en s].
+// Le chronomètre (7e case) n'existe que pour un test qui le propose : 0 sans, 10 avec 10 s par
+// question. Absent des tentatives plus anciennes ; une ancienne version ignore cette case.
+export const compactAttempt = (a) => {
+  const row = [Math.floor(Date.parse(a.date) / 1000), a.seed, a.score, a.total, a.passed ? 1 : 0, a.seconds ?? 0];
+  if (Number.isFinite(a.chrono)) row.push(a.chrono);
+  return row;
+};
+export const expandAttempt = ([t, seed, score, total, passed, seconds, chrono]) => ({
+  date: new Date(t * 1000).toISOString(), seed, score, total, passed: passed === 1, seconds,
+  ...(Number.isFinite(chrono) ? { chrono } : {}),
+});
+
 const dayIndex = (iso) => {
   const d = new Date(iso);
   return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 86400000);
@@ -114,9 +147,13 @@ export function createStore(storageKey) {
       if (!passed.length) return { state: 'progress', count: list.length };
       const first = passed[0];
       const second = passed.find((a) => dayIndex(a.date) - dayIndex(first.date) >= CONFIG.minDaysBetween);
-      if (second) return { state: 'validated', count: list.length, first: first.date, second: second.date };
+      // firstChrono, secondChrono : chronomètre de ces réussites (undefined : non enregistré).
+      if (second) {
+        return { state: 'validated', count: list.length, first: first.date, second: second.date,
+          firstChrono: first.chrono, secondChrono: second.chrono };
+      }
       return {
-        state: 'once', count: list.length, first: first.date,
+        state: 'once', count: list.length, first: first.date, firstChrono: first.chrono,
         nextFrom: addDays(first.date, CONFIG.minDaysBetween),
       };
     },

@@ -4,7 +4,7 @@
 // Chaque série pose 10 questions au plus. Les nombres du cours restent les objectifs : un test de
 // 20 situations se passe en 2 séries de 10, avec des données différentes, et le score est
 // additionné ; un exercice se refait par séries (« 50 cartes-flash » = 5 séries).
-import { makeTest, makePractice } from '../js/serie.js';
+import { makeTest, makePractice, CHRONO } from '../js/serie.js';
 import {
   outsQuestion, requiredQuestion, callFoldQuestion, evQuestion, duelQuestion,
 } from './questions.js';
@@ -31,7 +31,7 @@ const tests = [
   }),
   makeTest({
     id: 'call-fold', code: 'Test 3', title: 'Call ou fold en 10 secondes', competences: 'C3.2, C3.3',
-    rule: '18 décisions sur 20, chacune en moins de 10 secondes, en 2 séries de 10',
+    rule: '18 décisions sur 20, en 2 séries de 10 (chronomètre facultatif : 10 secondes par décision)',
     question: () => callFoldQuestion(), count: 10, series: 2, pass: 18, limit: 10,
   }),
   makeTest({
@@ -51,11 +51,8 @@ const practices = [
   }),
   makePractice({
     id: 'cartes-flash', title: 'Cartes-flash : call ou fold', competences: 'C3.2, C3.3',
-    summary: 'Un tirage et une mise : suivre ou se coucher, en moins de 10 secondes.',
-    settings: [STREET, {
-      id: 'time', label: 'Temps limite', default: '10',
-      options: [{ value: '10', label: '10 secondes' }, { value: '20', label: '20 secondes' }, { value: '0', label: 'Sans limite' }],
-    }],
+    summary: 'Un tirage et une mise : suivre ou se coucher. Objectif du cours : décider en moins de 10 secondes.',
+    settings: [STREET, CHRONO],
     count: 10,
     goal: 'Objectif du cours : 50 cartes-flash, soit 5 séries de 10.',
     question: (s) => callFoldQuestion({ street: s.street }),

@@ -13,7 +13,8 @@
 // Code de transfert : placé après le « # », le navigateur ne l'envoie jamais au serveur.
 // Format : « 1. » + base64url( deflate-raw( JSON ) ),
 // JSON = { v: 1, p: prénom, n: { niveau: { test: [tentatives] } }, m: { niveau: { critère: secondes } } },
-// chaque tentative en tableau compact [secondes depuis 1970, graine, score, total, réussi 0/1, durée en s] ;
+// chaque tentative en tableau compact [secondes depuis 1970, graine, score, total, réussi 0/1, durée en s,
+// chronomètre en s (facultatif)] : voir compactAttempt dans storage.js ;
 // m : critères vérifiés à la table, cochés (date en secondes) ;
 // s : sous-niveaux choisis, { niveau: [code, secondes] } (facultatif : un ancien code n'en a pas, une
 //     ancienne version de l'application l'ignore).
@@ -22,7 +23,7 @@
 import { levelBadge, levelDot } from './niveau-couleur.js';
 import { h, clear } from './dom.js';
 import { LEVELS } from './config.js';
-import { createStore, mergeData, getPlayerName, setPlayerName } from './storage.js';
+import { createStore, mergeData, getPlayerName, setPlayerName, compactAttempt, expandAttempt } from './storage.js';
 import { requirements, levelProgress } from './validation.js';
 import { loadParties, mergeParties, clearParties } from '../simulateur/historique.js';
 import { loadAll as loadReflexes, mergeAll as mergeReflexes, resetAll as resetReflexes } from '../reflexes/stockage.js';
@@ -69,10 +70,6 @@ async function mergeLevels(byLevel, apply) {
 
 // ---------- code de transfert ----------
 
-const compact = (a) => [Math.floor(Date.parse(a.date) / 1000), a.seed, a.score, a.total, a.passed ? 1 : 0, a.seconds ?? 0];
-const expand = ([t, seed, score, total, passed, seconds]) => ({
-  date: new Date(t * 1000).toISOString(), seed, score, total, passed: passed === 1, seconds,
-});
 
 async function pipe(bytes, stream) {
   return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
@@ -91,7 +88,7 @@ export async function createCode() {
     const data = lvl.store.exportData();
     const tests = {};
     for (const [id, t] of Object.entries(data.tests)) {
-      if (t.attempts?.length) { tests[id] = t.attempts.map(compact); attempts += t.attempts.length; }
+      if (t.attempts?.length) { tests[id] = t.attempts.map(compactAttempt); attempts += t.attempts.length; }
     }
     if (Object.keys(tests).length) payload.n[lvl.n] = tests;
     const manual = Object.entries(data.manual || {});
@@ -119,7 +116,7 @@ export async function readCode(text) {
   if (payload?.v !== 1 || typeof payload.n !== 'object') throw new Error('contenu non reconnu');
   const byLevel = {};
   for (const [n, tests] of Object.entries(payload.n)) {
-    byLevel[n] = { tests: Object.fromEntries(Object.entries(tests).map(([id, list]) => [id, { attempts: list.map(expand) }])) };
+    byLevel[n] = { tests: Object.fromEntries(Object.entries(tests).map(([id, list]) => [id, { attempts: list.map(expandAttempt) }])) };
   }
   for (const [n, manual] of Object.entries(payload.m || {})) {
     byLevel[n] = { tests: {}, ...byLevel[n], manual: Object.fromEntries(Object.entries(manual).map(([id, s]) => [id, new Date(s * 1000).toISOString()])) };

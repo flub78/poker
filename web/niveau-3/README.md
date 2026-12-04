@@ -8,7 +8,7 @@ Le niveau 3 de l'application d'entraînement (`index.html#niveau-3`) fait passer
 | --- | --- | --- | --- |
 | 1 · Compter les outs | C3.1 | 20 situations de tirage, en 2 séries de 10 : combien d'outs ? | 20 sur 20 |
 | 2 · Tableau des équités requises | C3.3 | Les 6 repères du tableau (1/4 de pot à 2 pots), dans le désordre | 6 sur 6, à 1 point près |
-| 3 · Call ou fold en 10 secondes | C3.2, C3.3 | 20 décisions, en 2 séries de 10, chacune en moins de 10 secondes | 18 sur 20 |
+| 3 · Call ou fold en 10 secondes | C3.2, C3.3 | 20 décisions, en 2 séries de 10 ; chronomètre facultatif (10 secondes par décision, une réponse plus lente compte faux) | 18 sur 20 |
 | 4 · Espérance de gain d'un call | C3.6 | 5 calls : montant, gain possible, équité ; calculer l'EV | 4 sur 5, à 1 jeton près |
 
 Le critère « réciter le tableau des équités requises » du cours devient le test 2, et « calculer l'EV d'un call sur papier » le test 4. Les duels préflop (C3.5) et les combos (C3.7) n'ont pas de test dans le cours.

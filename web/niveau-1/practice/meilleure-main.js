@@ -6,6 +6,7 @@ const lcFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 import { deck, shuffle, cardImg, cardRow, sameCard } from '../../js/cards.js';
 import { CLASSES, classOf, className, describe } from '../evaluator.js';
 import { bestFive } from '../analysis.js';
+import { CHRONO, judgeTime } from '../../js/serie.js';
 
 const fmt = (s) => `${s.toFixed(1).replace('.', ',')} s`;
 
@@ -13,14 +14,9 @@ export default {
   id: 'meilleure-main',
   title: 'Meilleure main en 7 cartes',
   competences: 'C1.3',
-  summary: 'Sept cartes au hasard : trouvez la meilleure combinaison de 5 cartes, en moins de 10 secondes.',
+  summary: 'Sept cartes au hasard : trouvez la meilleure combinaison de 5 cartes. Objectif du cours : moins de 10 secondes.',
   settings: [
-    { id: 'time', label: 'Temps limite', default: '10',
-      options: [
-        { value: '10', label: '10 secondes' },
-        { value: '20', label: '20 secondes' },
-        { value: '0', label: 'Sans limite' },
-      ] },
+    CHRONO,
     { id: 'layout', label: 'Présentation', default: 'mixed',
       options: [
         { value: 'mixed', label: '7 cartes en vrac' },
@@ -58,13 +54,14 @@ export default {
     }
 
     function formView() {
-      const timer = h('span', { class: 'timer', 'aria-live': 'off' }, fmt(0));
-      const tick = setInterval(() => {
+      // Chronomètre seulement s'il est activé : sans lui, rien ne défile et le temps ne compte pas.
+      const timer = limit ? h('span', { class: 'timer', 'aria-live': 'off' }, fmt(0)) : null;
+      const tick = limit ? setInterval(() => {
         if (!timer.isConnected) { clearInterval(tick); return; }
         const s = (performance.now() - started) / 1000;
         timer.textContent = fmt(s);
-        timer.classList.toggle('late', limit > 0 && s > limit);
-      }, 100);
+        timer.classList.toggle('late', s > limit);
+      }, 100) : null;
 
       const message = h('p', { class: 'form-message', role: 'alert' });
       const select = h('select', { 'aria-label': 'Meilleure combinaison' },
@@ -76,8 +73,8 @@ export default {
         const seconds = (performance.now() - started) / 1000;
         const best = bestFive(cards);
         const okClass = classOf(best.score) === select.value;
-        const okTime = limit === 0 || seconds <= limit;
-        result = { best, okClass, okTime, ok: okClass && okTime, seconds, answer: select.value };
+        const t = judgeTime(okClass, seconds, limit);
+        result = { best, okClass, okTime: !t.late, ok: t.ok, seconds, answer: select.value };
         report(result.ok);
         show();
       };
@@ -85,7 +82,7 @@ export default {
       return h('div', { class: 'announce' },
         h('label', { class: 'setting' }, 'Meilleure combinaison', select),
         h('button', { type: 'button', class: 'btn', onclick: validate }, 'Valider'),
-        h('span', { class: 'setting' }, limit ? `Temps (limite ${limit} s)` : 'Temps', timer),
+        timer ? h('span', { class: 'setting' }, `Temps (limite ${limit} s)`, timer) : null,
         message);
     }
 
@@ -95,10 +92,10 @@ export default {
         r.okClass
           ? `✓ ${describe(r.best.score)}.`
           : `✗ Vous avez répondu « ${className(r.answer)} » : la meilleure main est ${lcFirst(describe(r.best.score))}.`,
-        r.okTime
-          ? `✓ Trouvé en ${fmt(r.seconds)}.`
+        !limit ? null
+          : r.okTime ? `✓ Trouvé en ${fmt(r.seconds)}.`
           : `✗ Trouvé en ${fmt(r.seconds)} : au-delà des ${limit} secondes.`,
-      ];
+      ].filter(Boolean);
       const btn = h('button', { type: 'button', class: 'btn', onclick: next }, 'Main suivante →');
       setTimeout(() => btn.focus(), 0);
       return h('div', {},
