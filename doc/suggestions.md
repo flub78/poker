@@ -561,6 +561,7 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 - **Constat** : le but est la réponse immédiate, mais rien ne mesure le temps.
 - **Proposition** : chronomètre facultatif de 10 s par question (règles de mentor §7.7 : sans réponse à temps, la question est fausse).
 - **Bénéfices** : entraîne vraiment le réflexe. **Coûts** : S. **Rapport** : moyen.
+- **Note (2026-12-04)** : règle décidée pour les exercices et les tests : le chronomètre est désactivé par défaut (le défilement des secondes stresse sans rendre meilleur). Le joueur l'active s'il le veut ; seulement dans ce cas, une réponse trop lente compte faux. Les Réflexes suivraient la même règle (`CHRONO` et `judgeTime` dans `web/js/serie.js`).
 
 ### S-036 · Réflexes : énoncés distincts dans la banque
 - **Statut** : proposée · **Date** : 2026-11-25 · **Origine** : « trois fois la même question à la suite » dans les Réflexes

@@ -19,7 +19,7 @@
 import { h, clear, formatDate } from './dom.js';
 import { rng, newSeed } from './cards.js';
 import { CONFIG } from './config.js';
-import { createStore } from './storage.js';
+import { createStore, loadTimedTests, setTimedTest } from './storage.js';
 import { requirements, levelProgress } from './validation.js';
 import { reviewLinks, levelCompetences, competenceNames } from './cours.js';
 import { subLevelsOf, currentSubLevel, setSubLevel, subLevelLabel } from './sous-niveaux.js';
@@ -31,13 +31,20 @@ const STATE_LABEL = {
   validated: 'Validé',
 };
 
+// Chronomètre d'une réussite, s'il a été enregistré.
+const chronoNote = (c) => (c === undefined ? '' : c ? ` (avec chronomètre, ${c} s)` : ' (sans chronomètre)');
+
 function statusLine(st) {
-  if (st.state === 'validated') return `Validé le ${formatDate(st.second)}`;
+  if (st.state === 'validated') {
+    return `Validé le ${formatDate(st.second)}${chronoNote(st.secondChrono)}`
+      + (st.firstChrono !== undefined ? ` · 1re réussite${chronoNote(st.firstChrono)}` : '');
+  }
   if (st.state === 'once') {
     const ready = new Date() >= new Date(st.nextFrom);
+    const first = `1re réussite le ${formatDate(st.first)}${chronoNote(st.firstChrono)}`;
     return ready
-      ? `1re réussite le ${formatDate(st.first)} · 2e validation possible dès maintenant`
-      : `1re réussite le ${formatDate(st.first)} · 2e validation possible à partir du ${formatDate(st.nextFrom)}`;
+      ? `${first} · 2e validation possible dès maintenant`
+      : `${first} · 2e validation possible à partir du ${formatDate(st.nextFrom)}`;
   }
   if (st.state === 'progress') return `${st.count} tentative${st.count > 1 ? 's' : ''}, pas encore réussi`;
   return 'Pas encore de tentative';
@@ -47,6 +54,9 @@ const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
 
 export function startApp({ level, storageKey, tests, practices, manual = [], extraTabs = [], testsNote = null }, startTab = 'tests') {
   const store = createStore(storageKey);
+  // Tests chronométrés choisis par le joueur (case sur la carte du test), gardés d'une visite à
+  // l'autre. Sans case cochée, pas de chronomètre : une réponse juste compte, quel que soit le temps.
+  const chronoKey = (ex) => `niveau-${level}/${ex.id}`;
   const base = `#niveau-${level}`;
   const main = document.getElementById('app');
 
@@ -156,6 +166,9 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
           required ? null : h('p', { class: 'meta' }, h('strong', {}, 'Facultatif pour vous'),
             ` : test ajouté le ${formatDate(`${ex.since}T00:00:00`)}, après la validation de votre niveau. Il ne compte pas dans le bilan.`),
           reviewLinks(ex.competences),
+          ex.limit ? h('label', { class: 'manual-item chrono-choice' },
+            h('input', { type: 'checkbox', checked: loadTimedTests().has(chronoKey(ex)), onchange: (e) => setTimedTest(chronoKey(ex), e.target.checked) }),
+            h('span', {}, `Avec chronomètre : ${ex.limit} secondes par question, une réponse plus lente compte faux.`)) : null,
           h('button', { type: 'button', class: 'btn', onclick: () => run(ex) },
             st.state === 'none' ? 'Commencer' : 'Refaire le test'));
       })),
@@ -242,6 +255,7 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
   // chacune avec des données différentes ; le score est alors additionné et jugé sur ex.pass.
   // Une seule graine pour toutes les séries : la tentative reste reproductible.
   function run(ex) {
+    const chrono = Boolean(ex.limit) && loadTimedTests().has(chronoKey(ex));
     const seed = newSeed();
     const rand = rng(seed);
     const count = ex.series || 1;
@@ -249,7 +263,7 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
     const started = Date.now();
 
     function serie(k) {
-      const instance = ex.create(rand, { serie: k, series: count });
+      const instance = ex.create(rand, { serie: k, series: count, timed: chrono });
       clear(main);
       window.scrollTo(0, 0);
       const message = h('p', { class: 'form-message', role: 'alert' });
@@ -260,6 +274,7 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
           h('button', { type: 'button', class: 'link-btn', onclick: () => { if (confirm('Abandonner ce test ? Il ne sera pas enregistré.')) dashboard(); } }, '← Retour'),
           h('h2', {}, `${ex.code} · ${ex.title}`),
           h('p', { class: 'meta' }, `Réussite : ${ex.rule}`),
+          ex.limit ? h('p', { class: 'meta' }, chrono ? `Chronomètre activé : ${ex.limit} secondes par question.` : 'Sans chronomètre : prenez le temps qu\'il faut.') : null,
           count > 1 ? h('p', { class: 'serie-badge' }, `Série ${k} sur ${count}`, h('span', { class: 'meta' }, ' · chaque série a des données différentes')) : null),
         body,
         h('div', { class: 'submit-bar' },
@@ -270,7 +285,7 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
               const missing = instance.missing();
               if (missing) { message.textContent = missing; return; }
               done.push(instance);
-              if (last) finish(ex, done, seed, started); else serie(k + 1);
+              if (last) finish(ex, done, seed, started, chrono); else serie(k + 1);
             },
           }, last ? 'Valider mes réponses' : `Valider et passer à la série ${k + 1}`)),
       );
@@ -279,7 +294,7 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
     serie(1);
   }
 
-  function finish(ex, instances, seed, started) {
+  function finish(ex, instances, seed, started, chrono) {
     const grades = instances.map((x) => x.grade());
     const result = grades.length === 1 ? grades[0] : {
       score: grades.reduce((s, g) => s + g.score, 0),
@@ -294,6 +309,8 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
       total: result.total,
       passed: result.passed,
       seconds: Math.round((Date.now() - started) / 1000),
+      // Test qui propose un chronomètre : secondes par question si le joueur l'a activé, sinon 0.
+      ...(ex.limit ? { chrono: chrono ? ex.limit : 0 } : {}),
     };
     const saved = store.addAttempt(ex.id, attempt);
     const st = store.status(ex.id);
@@ -310,7 +327,8 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
       h('section', { class: `result ${result.passed ? 'ok' : 'ko'}` },
         h('p', { class: 'score' }, `${result.score} / ${result.total}`),
         h('p', {}, verdict),
-        h('p', { class: 'meta' }, `Durée : ${Math.floor(attempt.seconds / 60)} min ${attempt.seconds % 60} s`),
+        h('p', { class: 'meta' }, `Durée : ${Math.floor(attempt.seconds / 60)} min ${attempt.seconds % 60} s`,
+          ex.limit ? (chrono ? ` · avec chronomètre (${ex.limit} s par question)` : ' · sans chronomètre') : ''),
         saved ? null : h('p', { class: 'meta' }, 'Attention : votre navigateur bloque l\'enregistrement, ce résultat ne sera pas conservé.'),
         reviewLinks(ex.competences)),
       h('section', { class: 'block' },

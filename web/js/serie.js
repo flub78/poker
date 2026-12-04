@@ -11,7 +11,9 @@
 //   ask(q, submit)         → nœud de saisie ; appelle submit(réponse)
 //   check(q, réponse)      → { ok, body } : juste ou non, explication
 //   title(q, i)            → titre de la question dans la correction
-//   limit                  → secondes par question (0 : sans limite) ; au-delà, la réponse est fausse
+//   limit                  → chronomètre : secondes par question, au-delà la réponse est fausse ;
+//                            0 (défaut) : pas de chronomètre, rien n'est affiché ni compté
+//                            (le défilement des secondes stresse sans rendre meilleur)
 //   report(ok)             → exercice : compteur du shell
 //   goal                   → exercice : objectif du cours (« 50 cartes-flash, soit 5 séries »)
 // })
@@ -20,6 +22,19 @@ import { cardRow } from './cards.js';
 
 export const MAX_QUESTIONS = 10;
 const fmt = (s) => `${s.toFixed(1).replace('.', ',')} s`;
+
+// Réglage « Chronomètre » des exercices : désactivé par défaut.
+export const CHRONO = {
+  id: 'time', label: 'Chronomètre', default: '0',
+  options: [{ value: '0', label: 'Sans chronomètre' }, { value: '10', label: '10 secondes' }, { value: '20', label: '20 secondes' }],
+};
+
+// Jugement d'une réponse : sans chronomètre (limit 0), une réponse juste est juste quel que soit
+// le temps ; avec, elle doit arriver dans les limit secondes.
+export function judgeTime(right, seconds, limit) {
+  const late = limit > 0 && seconds > limit;
+  return { right, late, ok: right && !late };
+}
 
 export function runSerie(root, opts) {
   const { mode, rand, make, scene, ask, check, title, limit = 0, report, goal } = opts;
@@ -40,8 +55,7 @@ export function runSerie(root, opts) {
   const judge = (i) => {
     const a = answers[i];
     const res = check(questions[i], a.value);
-    const late = limit > 0 && a.seconds > limit;
-    return { ...res, right: res.ok, ok: res.ok && !late, late, seconds: a.seconds };
+    return { ...res, ...judgeTime(res.ok, a.seconds, limit), seconds: a.seconds };
   };
 
   function progress() {
@@ -50,16 +64,18 @@ export function runSerie(root, opts) {
       h('div', { class: 'progress-bar', 'aria-hidden': 'true' }, h('span', { style: `width: ${(100 * index) / count}%` })));
   }
 
+  // Compte à rebours, seulement si le chronomètre est activé.
   function timerView(started) {
-    const el = h('span', { class: 'timer', 'aria-live': 'off' }, limit ? `${limit} s` : fmt(0));
     clearInterval(tick);
+    if (!limit) return null;
+    const el = h('span', { class: 'timer', 'aria-live': 'off' }, `${limit} s`);
     tick = setInterval(() => {
       if (!el.isConnected) { clearInterval(tick); return; }
       const s = (performance.now() - started) / 1000;
-      el.textContent = limit ? (s <= limit ? `${Math.ceil(limit - s)} s` : `+${fmt(s - limit)}`) : fmt(s);
-      el.classList.toggle('late', limit > 0 && s > limit);
+      el.textContent = s <= limit ? `${Math.ceil(limit - s)} s` : `+${fmt(s - limit)}`;
+      el.classList.toggle('late', s > limit);
     }, 100);
-    return h('span', { class: 'setting' }, limit ? `Temps restant (${limit} s)` : 'Temps', el);
+    return h('span', { class: 'setting' }, `Temps restant (${limit} s)`, el);
   }
 
   function questionView() {
@@ -218,16 +234,19 @@ export function tableView(hole, board, street) {
 // ---------- tests et exercices à partir d'une question ----------
 
 // Un test : une série (le shell en enchaîne plusieurs si series > 1).
+// limit : chronomètre proposé (secondes par question). Il ne s'applique que si le joueur l'active
+// (options.timed) ; sinon une réponse juste compte, quel que soit le temps.
 export function makeTest({ question, count, pass, limit = 0, series = 1, ...meta }) {
   return {
     ...meta,
     series,
     pass,
-    create(rand) {
+    limit,
+    create(rand, options = {}) {
       let serie;
       return {
         render(root) {
-          serie = runSerie(root, { mode: 'test', count, rand, limit, ...question() });
+          serie = runSerie(root, { mode: 'test', count, rand, limit: options.timed ? limit : 0, ...question() });
         },
         missing: () => serie.missing(),
         grade() {
