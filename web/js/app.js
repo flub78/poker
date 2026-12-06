@@ -91,16 +91,17 @@ function renderHeader(level, title, current = level ? null : 'cours', work = lev
           class: `level-link cours-link${inCours ? ' current' : ''}`, href: '#cours',
           title: 'Le cours complet : sommaire', 'aria-current': inCours ? 'page' : false,
         }, 'Cours')),
-        h('li', { class: 'cours-li' }, h('a', {
-          class: `level-link cours-link${current === 'simulateur' ? ' current' : ''}`, href: '#simulateur',
-          title: 'Simulateur : une table à 6 joueurs contre des bots', 'aria-current': current === 'simulateur' ? 'page' : false,
-        }, 'Table')),
         LEVELS.map((l) => h('li', {},
         l.n === level
           ? h('span', { class: `level-link ${levelClass(l.n)} current`, 'aria-current': 'page', title: `${l.title} (${levelLabel(l.n)})`, 'aria-label': `Niveau ${l.n}, ${l.rank.toLowerCase()}` }, label(l))
           : l.ready
             ? h('a', { class: `level-link ${levelClass(l.n)}`, href: `#niveau-${l.n}`, title: `${l.title} (${levelLabel(l.n)})`, 'aria-label': `Niveau ${l.n}, ${l.rank.toLowerCase()} : ${l.title}` }, label(l))
-            : h('span', { class: `level-link ${levelClass(l.n)} soon`, title: `${l.title} (à venir)`, 'aria-label': `Niveau ${l.n}, à venir` }, label(l))))),
+            : h('span', { class: `level-link ${levelClass(l.n)} soon`, title: `${l.title} (à venir)`, 'aria-label': `Niveau ${l.n}, à venir` }, label(l)))),
+        // Le simulateur, après les niveaux.
+        h('li', { class: 'cours-li' }, h('a', {
+          class: `level-link cours-link table-link${current === 'simulateur' ? ' current' : ''}`, href: '#simulateur',
+          title: 'Simulateur : une table à 6 joueurs contre des bots', 'aria-current': current === 'simulateur' ? 'page' : false,
+        }, 'Table'))),
       profile));
 }
 

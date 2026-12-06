@@ -350,6 +350,7 @@ a.level-link:focus-visible { outline: 3px solid var(--felt-ink); outline-offset:
 .review-links a { color: var(--accent); font-weight: 600; }
 
 .level-link.cours-link { margin-right: 8px; }
+.level-link.table-link { margin-right: 0; margin-left: 8px; }   /* après les niveaux */
 .level-nav { flex-wrap: nowrap; }
 a.level-link.current:hover { background: var(--felt-ink); }
 
@@ -460,6 +461,7 @@ a.level-link.current:hover { background: var(--felt-ink); }
   .level-nav ul { gap: 3px; }
   .level-link { min-width: 32px; padding: 0 6px; }
   .level-link.cours-link { margin-right: 3px; }
+  .level-link.table-link { margin-right: 0; margin-left: 3px; }
   .stair-head { flex-direction: column; gap: 0; }
 }
 /* grille 13 × 13 des mains à colorier (tools/cours_html.py, hand_grids) : cases carrées, texte discret */
