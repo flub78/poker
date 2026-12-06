@@ -381,6 +381,7 @@ a.level-link.current:hover { background: var(--felt-ink); }
 .toc-sections { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.92rem; }
 .toc-sections a, .page-toc a { color: var(--quiet); }
 .toc-sections a:hover, .page-toc a:hover { color: var(--accent); }
+.toc-summary { margin: 4px 0 0; font-size: 0.95rem; color: var(--ink); }
 .toc-annex-title { margin: 24px 0 4px; font-size: 1.05rem; color: var(--quiet); }
 
 .cours-cover { margin: 16px 0 8px; }
@@ -473,7 +474,7 @@ a.level-link.current:hover { background: var(--felt-ink); }
 
 /* vue « tout le cours » (#cours/imprimer) */
 .print-only { display: none; }
-.cours-print-link { margin: 4px 0 0; }
+.cours-print-link { margin: 4px 0 20px; }
 .cours-print .print-part > h2 { font-size: 1.5rem; margin: 48px 0 12px; padding-top: 16px; border-top: 2px solid var(--line); }
 .cours-print .print-toc h2 { font-size: 1.3rem; }
 .cours-print .toc a { display: flex; gap: 8px; }
@@ -504,6 +505,7 @@ a.level-link.current:hover { background: var(--felt-ink); }
   .print-toc .toc > li { padding: 4px 0; break-inside: avoid; }
   .print-toc .toc-page { font-size: 11pt; }
   .print-toc .toc-sections { font-size: 9.5pt; margin-top: 2px; }
+  .print-toc .toc-summary { font-size: 10pt; margin-top: 2px; }
   .print-toc .toc-sections a { color: var(--ink); text-decoration: none; }
   .print-toc a { text-decoration: none; }
   .print-part { break-before: page; }

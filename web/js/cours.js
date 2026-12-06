@@ -159,6 +159,7 @@ function tocView() {
       levelDot(pageLevel(p.id)),
       p.subtitle ? [h('span', { class: 'toc-num' }, p.short), ' ', p.subtitle] : p.title),
     pageLevel(p.id) ? levelBadge(pageLevel(p.id), { short: true }) : null,
+    summary(p),
     p.sections.length
       ? h('ul', { class: 'toc-sections' }, p.sections.map((s) => h('li', {}, h('a', { href: href(p, s.id) }, s.title))))
       : null);
@@ -175,7 +176,15 @@ function tocView() {
     h('ol', { class: 'toc annexes' }, content.pages.filter((p) => p.annex).map(entry)));
 }
 
-// Chapeau du doc (les six niveaux en bref), affiché avant la table des matières.
+// Résumé d'un niveau (puce du chapeau du doc), sous son titre dans la table des matières.
+function summary(p) {
+  if (!p.summary) return null;
+  const el = h('p', { class: 'toc-summary' });
+  el.innerHTML = p.summary;   // généré par tools/cours_html.py
+  return el;
+}
+
+// Chapeau du doc, affiché avant la table des matières.
 function introBlock() {
   const div = h('div', { class: 'cours-intro cours-body' });
   div.innerHTML = content.intro || '';
@@ -255,6 +264,7 @@ export function renderPrint(main) {
     h('a', { class: 'toc-page', href: `#${anchor(p)}` },
       levelDot(pageLevel(p.id)),
       h('span', { class: 'toc-text' }, p.title), h('span', { class: 'toc-pageno', 'data-for': anchor(p) })),
+    summary(p),
     p.sections.length ? h('ul', { class: 'toc-sections' }, p.sections.map((s) => h('li', {},
       h('a', { href: `#${s.id}` }, h('span', { class: 'toc-text' }, s.title), h('span', { class: 'toc-pageno', 'data-for': s.id }))))) : null);
 

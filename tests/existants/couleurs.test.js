@@ -52,10 +52,14 @@ test('chaque page du cours d\'un niveau, aide-mémoire compris, porte la couleur
   assert.deepEqual(memos.map((p) => pageLevel(p.id)), LEVELS.map((l) => l.n), 'une page d\'aide-mémoire par niveau, dans l\'ordre');
 });
 
-test('le chapeau de l\'accueil présente les six niveaux, dans l\'ordre, sans la ligne de date', () => {
-  const niveaux = [...contenu.intro.matchAll(/<strong>Niveau (\d)\b/g)].map((m) => Number(m[1]));
-  assert.deepEqual(niveaux, LEVELS.map((l) => l.n));
+test('les six niveaux du chapeau passent dans la table des matières, chacun sous son niveau', () => {
+  // La liste « Niveau N — titre. description » du chapeau du doc est retirée de l'accueil ;
+  // sa description devient le résumé de la page du niveau (tools/cours_html.py).
+  assert.doesNotMatch(contenu.intro, /<strong>Niveau \d/, 'liste des niveaux restée dans le chapeau');
   assert.doesNotMatch(contenu.intro, /<time|data-atom|<h[12]/);
+  const resumes = contenu.pages.filter((p) => p.summary).map((p) => p.id);
+  assert.deepEqual(resumes, LEVELS.map((l) => `niveau-${l.n}`));
+  for (const p of contenu.pages.filter((x) => x.summary)) assert.doesNotMatch(p.summary, /<strong>|<li>/, p.id);
 });
 
 test('les encadrés « Pour aller plus loin » du doc deviennent des encadrés repliables', () => {

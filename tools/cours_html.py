@@ -12,7 +12,10 @@ de configuration JSON (par défaut tools/cours_config.json) :
                     decouper : une page par sous-titre h3 (id <id>-<sous-titre>), par exemple
                     l'annexe Aide-mémoire, une page par niveau
     (chapeau)       le texte entre la ligne de date et la première grande partie (h2) va sur
-                    l'accueil et la version imprimée, avant la table des matières
+                    l'accueil et la version imprimée, avant la table des matières. Une liste du
+                    chapeau dont les puces commencent par « Niveau N — … » en gras en est retirée :
+                    le texte qui suit le gras de chaque puce devient le résumé (summary) de la
+                    partie « Niveau N », affiché dans la table des matières sous son titre.
     couverture      { page, credit } : la première image de cette page, et le paragraphe
                     en italique qui commence par `credit`, vont sur l'accueil
     escaliers       tableaux à dessiner en escalier : { titre, prefixe, legende }. Le tableau
@@ -320,6 +323,18 @@ def link_codes(body, codes, anchors, page_title):
     return "".join(out)
 
 
+def level_summaries(intro):
+    """Retire du chapeau la liste « Niveau N — titre. description » ; renvoie {N: description}."""
+    summaries = {}
+
+    def take(m):
+        for li in re.finditer(r"<li><p><strong>Niveau (\d+)\b[^<]*</strong>\s*(.*?)</p></li>", m.group(0), re.S):
+            summaries[int(li.group(1))] = li.group(2).strip()
+        return ""
+    intro = re.sub(r"<ul>(?:(?!</ul>).)*?<li><p><strong>Niveau \d.*?</ul>", take, intro, flags=re.S)
+    return intro.strip(), summaries
+
+
 def main(src, config_path):
     cfg = json.loads(Path(config_path).read_text(encoding="utf-8"))
     out_dir = ROOT / cfg["sortie"]
@@ -338,6 +353,7 @@ def main(src, config_path):
     head = re.sub(r"^.*?</h1>\s*", "", sections[0], flags=re.S)
     head = re.sub(r"^<p>(?:(?!</p>).)*<time.*?</p>\s*", "", head, flags=re.S)
     intro = color_suits(head).strip()
+    intro, summaries = level_summaries(intro)
     sections = sections[1:]
     specs = cfg["pages"]
     if len(sections) != len(specs):
@@ -375,6 +391,12 @@ def main(src, config_path):
         pages.append({"id": spec["id"], "title": h2, "short": spec.get("court") or h2.split(" — ")[0],
                       "subtitle": h2.split(" — ")[1] if " — " in h2 else None,
                       "annex": bool(spec.get("annexe")), "sections": subs, "html": body})
+
+    for n, text in summaries.items():
+        page = next((p for p in pages if re.match(rf"Niveau {n}\b", p["title"])), None)
+        if not page:
+            sys.exit(f"Erreur : résumé du niveau {n} dans le chapeau, sans partie « Niveau {n} ».")
+        page["summary"] = text
 
     # index des sections, pour résoudre les liens internes par leur texte (« C3.7 »)
     # (un lien peut aussi viser une grande partie par son titre : « Grille des mains à colorier »)

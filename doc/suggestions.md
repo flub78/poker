@@ -1,6 +1,6 @@
 # Suggestions d'amélioration
 
-Mis à jour le 2026-11-25 (ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
+Mis à jour le 2026-12-06 (ajout de S-038, faite pour les niveaux 2 et 3 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
 bénéfice/coût. Statuts : proposée · acceptée · en cours · faite · reportée · refusée.
 Règles de tenue et commandes : voir [`strategie_suggestions.md`](../strategie_suggestions.md).
 
@@ -32,7 +32,8 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 | S-026 | Par fonctionnalité | Comprendre pourquoi le niveau 4 ne gagne pas plus que le 3 contre des profils faibles | moyen | S | élevé | proposée |
 | S-025 | Tutoriel | Étymologie à la première utilisation : la garder, ou s'appuyer sur les liens vers le glossaire | moyen | S | élevé | proposée |
 | S-032 | Tutoriel | Annexe « Aide-mémoire » : une page de règles sans explication par niveau | élevé | S | élevé | faite |
-| S-033 | Tutoriel | Renvoi vers l'aide-mémoire du niveau depuis « Règles du niveau N » | moyen | S | élevé | proposée |
+| S-038 | Tutoriel | Niveaux du cours : introduction sans jargon en tête, « Ce que vous devez retenir » en fin de chapitre | élevé | M | élevé | faite pour les niveaux 2 et 3 |
+| S-033 | Tutoriel | Renvoi vers l'aide-mémoire du niveau depuis « Règles du niveau N » | moyen | S | élevé | reportée (S-038) |
 | S-034 | Transverses | Vérifier que l'annexe Aide-mémoire et l'onglet Aide-mémoire de l'application donnent les mêmes chiffres | moyen | M | moyen | proposée |
 | S-035 | Tutoriel | Top paire : exemples et contre-exemples en C2.3, terme unique pour la paire servie, Réflexes sur la paire servie sous la carte haute | moyen | S | élevé | faite |
 | S-031 | Tutoriel | Expliquer les lettres des cartes (A, K, Q, J, T) au niveau 1, où elles servent dès C1.1 | moyen | S | élevé | faite |
@@ -492,13 +493,34 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 - **Décision** : acceptée le 2026-11-19. Pages 37 à 42 du PDF.
 
 ### S-033 · Renvoyer vers l'aide-mémoire depuis chaque niveau
-- **Statut** : proposée · **Date** : 2026-11-19 · **Origine** : S-032
+- **Statut** : reportée (2026-12-06) : S-038 met ce lien dans « Ce que vous devez retenir » ; fait pour les niveaux 2 et 3, à faire avec S-038 pour les autres niveaux · **Date** : 2026-11-19 · **Origine** : S-032
 - **Constat** : rien dans le niveau ne signale que son résumé est en annexe.
 - **Proposition** : en fin de « Règles du niveau N », un lien « Résumé : Aide-mémoire, niveau N ».
 - **Bénéfices** : l'élève trouve la fiche au moment où il lit les règles.
 - **Coûts** : S. Six liens dans le doc, puis `/publier-tutoriel`.
 - **Rapport** : élevé.
 - **Premier pas** : le lien du niveau 2.
+
+### S-038 · Définir avant d'utiliser : introduction générale, « Ce que vous devez retenir » en fin de niveau
+- **Statut** : faite pour les niveaux 3 et 2 (2026-12-06, commit à venir) ; niveaux 4, 5 et 6 proposés · **Date** : 2026-12-06 · **Origine** : remarque de l'utilisateur
+- **Constat** : chaque niveau commence par « Règles du niveau N », écrites avec des notions définies
+  plus loin dans le chapitre (au niveau 3 : outs, équité, équité requise, avant C3.1 à C3.3). Le
+  lecteur les apprend par cœur ou les saute. Les règles précises existent aussi dans l'annexe
+  Aide-mémoire (S-032).
+- **Proposition** : en tête de niveau, l'objectif et « Ce que change ce niveau », en langage courant ;
+  en fin de niveau, avant les exercices, une section « Ce que vous devez retenir » : quelques points
+  qui renvoient aux sections (C3.1…), sans réécrire les règles, et un lien vers l'Aide-mémoire du
+  niveau, seule rédaction des règles précises.
+- **Bénéfices** : chaque notion est définie avant d'être utilisée ; ordre comprendre, retenir,
+  s'entraîner, se tester ; les règles ne sont pas écrites une fois de plus.
+- **Coûts** : M pour les cinq niveaux. Attention : les « Règles du niveau 4 » à 6 sont citées par
+  le simulateur (`web/simulateur/regles/postflop4.js`, `niveau5.js`, `niveau6.js`), leurs tests
+  et `web/niveau-2/aide.js` ; mettre à jour ces commentaires si le titre disparaît. Le niveau 1
+  garde ses règles en tête (on joue dès ce niveau).
+- **Rapport** : élevé.
+- **Premier pas** : fait aux niveaux 3 et 2. Au niveau 2, la définition du limp (étymologie à la
+  première utilisation) est passée des règles supprimées à « Ce que change ce niveau » ; le filet
+  (sous-niveau 2.0) reste en tête, car on l'applique dès la première partie. Suite : niveau 4.
 
 ### S-034 · Une seule source pour les chiffres de l'aide-mémoire
 - **Statut** : proposée · **Date** : 2026-11-19 · **Origine** : S-032
