@@ -1,6 +1,6 @@
 # Suggestions d'amélioration
 
-Mis à jour le 2026-12-06 (ajout de S-038, faite pour les niveaux 2 et 3 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
+Mis à jour le 2026-12-06 (ajout de S-039 et S-040 ; ajout de S-038, faite pour les niveaux 2 à 6 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
 bénéfice/coût. Statuts : proposée · acceptée · en cours · faite · reportée · refusée.
 Règles de tenue et commandes : voir [`strategie_suggestions.md`](../strategie_suggestions.md).
 
@@ -32,7 +32,9 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 | S-026 | Par fonctionnalité | Comprendre pourquoi le niveau 4 ne gagne pas plus que le 3 contre des profils faibles | moyen | S | élevé | proposée |
 | S-025 | Tutoriel | Étymologie à la première utilisation : la garder, ou s'appuyer sur les liens vers le glossaire | moyen | S | élevé | proposée |
 | S-032 | Tutoriel | Annexe « Aide-mémoire » : une page de règles sans explication par niveau | élevé | S | élevé | faite |
-| S-038 | Tutoriel | Niveaux du cours : introduction sans jargon en tête, « Ce que vous devez retenir » en fin de chapitre | élevé | M | élevé | faite pour les niveaux 2 et 3 |
+| S-038 | Tutoriel | Niveaux du cours : introduction sans jargon en tête, « Ce que vous devez retenir » en fin de chapitre | élevé | M | élevé | faite |
+| S-040 | Interface et parcours | Lien « Niveau suivant → » en bas de l'onglet Cours d'un niveau | moyen | S | élevé | proposée |
+| S-039 | Interface et parcours | Onglet « Aide-mémoire » dans chaque niveau, tiré de l'annexe du cours (le niveau 2 a déjà le sien) | moyen | S | élevé | proposée |
 | S-033 | Tutoriel | Renvoi vers l'aide-mémoire du niveau depuis « Règles du niveau N » | moyen | S | élevé | reportée (S-038) |
 | S-034 | Transverses | Vérifier que l'annexe Aide-mémoire et l'onglet Aide-mémoire de l'application donnent les mêmes chiffres | moyen | M | moyen | proposée |
 | S-035 | Tutoriel | Top paire : exemples et contre-exemples en C2.3, terme unique pour la paire servie, Réflexes sur la paire servie sous la carte haute | moyen | S | élevé | faite |
@@ -493,7 +495,7 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 - **Décision** : acceptée le 2026-11-19. Pages 37 à 42 du PDF.
 
 ### S-033 · Renvoyer vers l'aide-mémoire depuis chaque niveau
-- **Statut** : reportée (2026-12-06) : S-038 met ce lien dans « Ce que vous devez retenir » ; fait pour les niveaux 2 et 3, à faire avec S-038 pour les autres niveaux · **Date** : 2026-11-19 · **Origine** : S-032
+- **Statut** : reportée (2026-12-06) : S-038 met ce lien dans « Ce que vous devez retenir » ; fait pour les niveaux 2 à 6 ; reste le niveau 1, qui garde ses règles en tête · **Date** : 2026-11-19 · **Origine** : S-032
 - **Constat** : rien dans le niveau ne signale que son résumé est en annexe.
 - **Proposition** : en fin de « Règles du niveau N », un lien « Résumé : Aide-mémoire, niveau N ».
 - **Bénéfices** : l'élève trouve la fiche au moment où il lit les règles.
@@ -502,7 +504,7 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 - **Premier pas** : le lien du niveau 2.
 
 ### S-038 · Définir avant d'utiliser : introduction générale, « Ce que vous devez retenir » en fin de niveau
-- **Statut** : faite pour les niveaux 3 et 2 (2026-12-06, commit à venir) ; niveaux 4, 5 et 6 proposés · **Date** : 2026-12-06 · **Origine** : remarque de l'utilisateur
+- **Statut** : faite (2026-12-06 : niveaux 3 et 2, commit 9a5bf3c ; niveaux 4 à 6, commit à venir) · **Date** : 2026-12-06 · **Origine** : remarque de l'utilisateur
 - **Constat** : chaque niveau commence par « Règles du niveau N », écrites avec des notions définies
   plus loin dans le chapitre (au niveau 3 : outs, équité, équité requise, avant C3.1 à C3.3). Le
   lecteur les apprend par cœur ou les saute. Les règles précises existent aussi dans l'annexe
@@ -520,7 +522,34 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 - **Rapport** : élevé.
 - **Premier pas** : fait aux niveaux 3 et 2. Au niveau 2, la définition du limp (étymologie à la
   première utilisation) est passée des règles supprimées à « Ce que change ce niveau » ; le filet
-  (sous-niveau 2.0) reste en tête, car on l'applique dès la première partie. Suite : niveau 4.
+  (sous-niveau 2.0) reste en tête, car on l'applique dès la première partie. Niveaux 4 à 6 : les
+  commentaires du simulateur et de ses tests renvoient maintenant à l'annexe Aide-mémoire.
+
+### S-039 · Un onglet « Aide-mémoire » dans chaque niveau
+- **Statut** : proposée · **Date** : 2026-12-06 · **Origine** : ajout de l'onglet « Cours » aux pages de niveau
+- **Constat** : chaque page de niveau a maintenant un onglet « Cours » (`renderLevelCours`, `web/js/cours.js`).
+  Seul le niveau 2 a un onglet « Aide-mémoire » (`web/niveau-2/aide.js`) ; pour les niveaux 1 et 3 à 6,
+  la fiche n'existe que dans l'annexe du cours (pages `aide-memoire-niveau-N`), vers laquelle renvoie
+  « Ce que vous devez retenir » (S-038), ce qui fait quitter la page du niveau.
+- **Proposition** : un onglet « Aide-mémoire » commun (`js/shell.js`) qui affiche la page
+  `aide-memoire-niveau-N` du cours, sauf au niveau 2 qui garde le sien (grilles générées depuis
+  `strategy.js`).
+- **Bénéfices** : la fiche du niveau à un clic, sans quitter le niveau ; même source que le PDF.
+- **Coûts** : S. Une fonction proche de `renderLevelCours`, un onglet ; le test de fumée visite déjà
+  tous les onglets.
+- **Rapport** : élevé.
+- **Premier pas** : l'onglet pour le niveau 3.
+
+### S-040 · Lien « Niveau suivant » en bas de l'onglet Cours
+- **Statut** : proposée · **Date** : 2026-12-06 · **Origine** : redirection des pages de niveau du cours vers l'onglet Cours
+- **Constat** : `#cours/niveau-N` ouvre maintenant l'onglet Cours du niveau (`js/app.js`), sans la barre
+  Précédent / Suivant du cours. La lecture à la suite s'arrête à la fin de chaque niveau.
+- **Proposition** : en bas de `renderLevelCours` (`web/js/cours.js`), un lien « Niveau suivant → »
+  vers `#niveau-(N+1)/cours` (et « ← Niveau précédent »), le niveau 6 menant aux annexes.
+- **Bénéfices** : on relit le cours d'un bout à l'autre sans repasser par le sommaire.
+- **Coûts** : S.
+- **Rapport** : élevé.
+- **Premier pas** : le lien « Niveau suivant ».
 
 ### S-034 · Une seule source pour les chiffres de l'aide-mémoire
 - **Statut** : proposée · **Date** : 2026-11-19 · **Origine** : S-032

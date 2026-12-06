@@ -1,4 +1,4 @@
-// Décisions après le flop, niveau 4 : les « Règles du niveau 4 » du cours (en tête du niveau 4).
+// Décisions après le flop, niveau 4 : les règles du niveau 4 du cours (annexe « Aide-mémoire — Niveau 4 »).
 //
 //   Vous avez relancé avant le flop, un seul adversaire : c-bet au flop selon la texture (C4.3) :
 //     sec ou apparié → 1/3 du pot toujours ; coordonné ou bas → 2/3 avec top paire ou mieux ou un

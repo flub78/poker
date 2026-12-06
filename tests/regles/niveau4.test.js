@@ -1,5 +1,5 @@
 // Règles du niveau 4 après le flop (web/simulateur/regles/postflop4.js) : une règle par test,
-// telles que le cours les donne en tête du niveau 4.
+// telles que le cours les donne (annexe « Aide-mémoire — Niveau 4 »).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { newHand, act, legalActions } from '../../web/simulateur/moteur/table.js';

@@ -1,4 +1,4 @@
-// Niveau 6 : les « Règles du niveau 6 » du cours. Celles du niveau 5, plus, contre un adversaire
+// Niveau 6 : les règles du niveau 6 du cours (annexe « Aide-mémoire — Niveau 6 »). Celles du niveau 5, plus, contre un adversaire
 // sans profil marqué (moins de 30 mains observées, ou entre deux profils), un jeu équilibré :
 //   Face à une mise (après le flop, seul contre le miseur) : continuer avec au moins la MDF de
 //     sa range (C6.1) : MDF = pot ÷ (pot + mise), soit 75 % contre 1/3 du pot, 67 % contre 1/2,
