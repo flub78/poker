@@ -1,4 +1,4 @@
-// Onglet Aide-mémoire : les quatre règles du niveau 2 (cours, « Règles du niveau 2 »), dans l'ordre
+// Onglet Aide-mémoire : les quatre règles du niveau 2 (cours, annexe « Aide-mémoire — Niveau 2 »), dans l'ordre
 // des niveaux de relance : la grille coloriée et la grille par famille, le tableau des relances,
 // l'après-flop, puis les étapes de mémorisation. Imprimable.
 import { h } from '../js/dom.js';

@@ -1,6 +1,6 @@
 # Application d'entraînement
 
-Une seule page web (HTML, CSS, JavaScript sans dépendance ni compilation) pour tous les niveaux du programme d'initiation au poker. Chaque niveau a ses tests de passage, ses exercices d'entraînement et, au besoin, ses propres onglets. Le contenu de chaque niveau est décrit dans son README : niveaux [1](niveau-1/README.md), [2](niveau-2/README.md), [3](niveau-3/README.md), [4](niveau-4/README.md), [5](niveau-5/README.md), [6](niveau-6/README.md).
+Une seule page web (HTML, CSS, JavaScript sans dépendance ni compilation) pour tous les niveaux du programme d'initiation au poker. Chaque niveau a sa page du cours (onglet Cours), ses tests de passage, ses exercices d'entraînement et, au besoin, ses propres onglets. Le contenu de chaque niveau est décrit dans son README : niveaux [1](niveau-1/README.md), [2](niveau-2/README.md), [3](niveau-3/README.md), [4](niveau-4/README.md), [5](niveau-5/README.md), [6](niveau-6/README.md).
 
 ## Adresses
 
@@ -9,7 +9,10 @@ Tout passe par `index.html` ; la partie après `#` choisit le niveau et l'onglet
 | Adresse | Affiche |
 | --- | --- |
 | `index.html` | le dernier niveau ouvert dans ce navigateur (sinon le niveau 1) |
-| `index.html#niveau-2` | l'onglet Tests du niveau 2 |
+| `index.html#niveau-2` | le niveau 2, sur le dernier onglet ouvert dans ce navigateur (Tests la première fois) |
+| `index.html#niveau-2/tests` | l'onglet Tests du niveau 2 |
+| `index.html#niveau-2/cours` | l'onglet Cours du niveau 2 : sa page du cours, sans quitter le niveau |
+| `index.html#cours/niveau-2` | la page du cours du niveau 2 : ouvre l'onglet Cours du niveau (`#niveau-2/cours`, section comprise) |
 | `index.html#niveau-2/exercices` | l'onglet Exercices du niveau 2 |
 | `index.html#niveau-2/reflexes` | l'onglet Réflexes du niveau 2 : questions courtes en répétition espacée (voir « Réflexes » plus bas) |
 | `index.html#niveau-2/aide` | un onglet propre au niveau (ici l'Aide-mémoire) |

@@ -1,4 +1,4 @@
-// Niveau 5 : les « Règles du niveau 5 » du cours, ajustements par profil (C5.4) et avantage de
+// Niveau 5 : les règles du niveau 5 du cours (annexe « Aide-mémoire — Niveau 5 »), ajustements par profil (C5.4) et avantage de
 // range (C5.3). Le reste est le niveau 4, sans changement.
 //
 //   Profil inconnu (moins de 30 mains, ou entre deux profils) ou serré-agressif : niveau 4.

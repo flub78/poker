@@ -1,18 +1,23 @@
 // Point d'entrée unique (index.html). Lit l'adresse, charge le niveau demandé
 // depuis son dossier et l'affiche.
 //
-// Adresses : index.html#niveau-2            onglet Tests du niveau 2
+// Adresses : index.html#niveau-2            le dernier onglet ouvert du niveau 2 (sinon Tests)
+//            index.html#niveau-2/tests      onglet Tests
+//            index.html#niveau-2/cours      onglet Cours (la page du cours du niveau)
+//            index.html#niveau-2/cours/c2-1-la-position   une section de cet onglet
 //            index.html#niveau-2/exercices  onglet Exercices
 //            index.html#niveau-2/aide       onglet propre au niveau
 //            index.html#cours               le cours (tutoriel), accueil et table des matières
-//            index.html#cours/niveau-1      une page du cours (voir js/cours.js)
+//            index.html#cours/niveau-1      une page du cours (voir js/cours.js) ; celles des niveaux
+//                                           mènent à l'onglet Cours du niveau (#niveau-1/cours[/section])
 //            index.html#simulateur          le simulateur de table (voir simulateur/simulateur.js)
 //            index.html#profil              prénom, résultats, transfert, sauvegarde (voir js/profil.js)
 //            index.html#transfert/<code>    lien de transfert reçu : page Profil
-// Sans niveau dans l'adresse, on reprend le dernier niveau ouvert (sinon le 1).
+// Sans niveau dans l'adresse, on reprend le dernier niveau ouvert (sinon le 1) ; sans onglet, le dernier
+// onglet ouvert de ce niveau (sinon Tests).
 import { h, clear } from './dom.js';
 import { LEVELS } from './config.js';
-import { startApp } from './shell.js';
+import { startApp, savedTab } from './shell.js';
 import { loadCours, coursPage, renderCours, renderPrint } from './cours.js';
 import { renderProfil } from './profil.js';
 import { getPlayerName } from './storage.js';
@@ -26,11 +31,24 @@ const cache = new Map();
 const ready = (n) => LEVELS.some((l) => l.n === n && l.ready);
 
 function parse() {
-  const m = /^#niveau-(\d+)(?:\/([\w-]+))?/.exec(location.hash);
-  if (m && ready(Number(m[1]))) return { level: Number(m[1]), tab: m[2] || 'tests' };
+  const m = /^#niveau-(\d+)(?:\/([\w-]+))?(?:\/([\w-]+))?/.exec(location.hash);
+  if (m && ready(Number(m[1]))) {
+    const level = Number(m[1]);
+    return { level, tab: m[2] || savedTab(level) || 'tests', section: m[3] || null };
+  }
   let last = 1;
   try { last = Number(localStorage.getItem(LAST_KEY)) || 1; } catch { /* stockage bloqué */ }
-  return { level: ready(last) ? last : 1, tab: 'tests' };
+  const level = ready(last) ? last : 1;
+  return { level, tab: savedTab(level) || 'tests', section: null };
+}
+
+// Page du cours d'un niveau (#cours/niveau-3[/section]) : on l'ouvre dans l'onglet Cours du niveau.
+// replaceState : le bouton Précédent du navigateur ramène à la page d'avant, pas à l'adresse du cours.
+function coursToLevel() {
+  const m = /^#cours\/niveau-(\d+)(?:\/([\w-]+))?$/.exec(location.hash);
+  if (!m || !ready(Number(m[1]))) return false;
+  history.replaceState(null, '', `#niveau-${m[1]}/cours${m[2] ? `/${m[2]}` : ''}`);
+  return true;
 }
 
 // Icône du bouton Profil (silhouette), seule visible sur petit écran.
@@ -73,16 +91,17 @@ function renderHeader(level, title, current = level ? null : 'cours', work = lev
           class: `level-link cours-link${inCours ? ' current' : ''}`, href: '#cours',
           title: 'Le cours complet : sommaire', 'aria-current': inCours ? 'page' : false,
         }, 'Cours')),
-        h('li', { class: 'cours-li' }, h('a', {
-          class: `level-link cours-link${current === 'simulateur' ? ' current' : ''}`, href: '#simulateur',
-          title: 'Simulateur : une table à 6 joueurs contre des bots', 'aria-current': current === 'simulateur' ? 'page' : false,
-        }, 'Table')),
         LEVELS.map((l) => h('li', {},
         l.n === level
           ? h('span', { class: `level-link ${levelClass(l.n)} current`, 'aria-current': 'page', title: `${l.title} (${levelLabel(l.n)})`, 'aria-label': `Niveau ${l.n}, ${l.rank.toLowerCase()}` }, label(l))
           : l.ready
             ? h('a', { class: `level-link ${levelClass(l.n)}`, href: `#niveau-${l.n}`, title: `${l.title} (${levelLabel(l.n)})`, 'aria-label': `Niveau ${l.n}, ${l.rank.toLowerCase()} : ${l.title}` }, label(l))
-            : h('span', { class: `level-link ${levelClass(l.n)} soon`, title: `${l.title} (à venir)`, 'aria-label': `Niveau ${l.n}, à venir` }, label(l))))),
+            : h('span', { class: `level-link ${levelClass(l.n)} soon`, title: `${l.title} (à venir)`, 'aria-label': `Niveau ${l.n}, à venir` }, label(l)))),
+        // Le simulateur, après les niveaux.
+        h('li', { class: 'cours-li' }, h('a', {
+          class: `level-link cours-link table-link${current === 'simulateur' ? ' current' : ''}`, href: '#simulateur',
+          title: 'Simulateur : une table à 6 joueurs contre des bots', 'aria-current': current === 'simulateur' ? 'page' : false,
+        }, 'Table'))),
       profile));
 }
 
@@ -133,7 +152,7 @@ async function showCours() {
 async function show() {
   document.onkeydown = null;   // posé par le cours (flèches gauche et droite)
   main.onclick = null;         // posé par la vue imprimable du cours
-  if (/^#cours\b/.test(location.hash)) { showCours(); return; }
+  if (/^#cours\b/.test(location.hash) && !coursToLevel()) { showCours(); return; }
   if (/^#simulateur\b/.test(location.hash)) { showSimulateur(); return; }
   const profil = /^#(?:profil|transfert)(?:\/(.+))?$/.exec(location.hash);
   if (profil) {
@@ -142,7 +161,7 @@ async function show() {
     renderProfil(main, location.hash.startsWith('#transfert/') ? profil[1] : null);
     return;
   }
-  const { level, tab } = parse();
+  const { level, tab, section } = parse();
   try { localStorage.setItem(LAST_KEY, String(level)); } catch { /* stockage bloqué */ }
   renderHeader(level);
   try {
@@ -157,7 +176,7 @@ async function show() {
   const def = cache.get(level);
   levelStyle(level, def);
   window.scrollTo(0, 0);
-  startApp(def, tab);
+  startApp(def, tab, section);
 }
 
 window.addEventListener('hashchange', show);

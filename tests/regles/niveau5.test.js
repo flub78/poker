@@ -1,5 +1,5 @@
 // Règles du niveau 5 (web/simulateur/regles/niveau5.js) : ajustements par profil (C5.4) et
-// avantage de range (C5.3), telles que le cours les donne en tête du niveau 5.
+// avantage de range (C5.3), telles que le cours les donne (annexe « Aide-mémoire — Niveau 5 »).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { newHand, act } from '../../web/simulateur/moteur/table.js';
