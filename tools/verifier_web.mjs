@@ -168,12 +168,12 @@ try {
       await open(base);
       const tabs = await page.eval(`[...document.querySelectorAll('.tab')].map((b) => b.id.replace(/^tab-/, ''))`);
       for (const tab of tabs) {
-        const hash = tab === 'tests' ? base : `${base}/${tab}`;
+        const hash = `${base}/${tab}`;
         await open(hash);
         await check(t(hash));
       }
       // intérieur de chaque test et de chaque exercice
-      for (const [hash, what] of [[base, 'test'], [`${base}/exercices`, 'exercice']]) {
+      for (const [hash, what] of [[`${base}/tests`, 'test'], [`${base}/exercices`, 'exercice']]) {
         await open(hash);
         const n = await page.eval(`document.querySelectorAll('.test-card .btn').length`);
         for (let i = 0; i < n; i++) {
@@ -237,10 +237,31 @@ try {
       }
     }
   }
+  await checkTabs();
   await checkTransfer();
 } finally {
   chrome.stop();
   site.stop();
+}
+
+// Onglets des niveaux : une page du cours d'un niveau s'ouvre dans l'onglet Cours du niveau, à la
+// bonne section ; « Niveau N » (#niveau-N) rouvre le dernier onglet ouvert.
+async function checkTabs() {
+  const selected = () => page.eval(`document.querySelector('.tab[aria-selected="true"]')?.id`);
+  await open('#cours/niveau-3');
+  if (await page.eval('location.hash') !== '#niveau-3/cours' || await selected() !== 'tab-cours') {
+    report('onglets', `#cours/niveau-3 devrait ouvrir l'onglet Cours du niveau 3 (${await page.eval('location.hash')})`);
+  }
+  const sec = cours.pages.find((p) => p.id === 'niveau-3').sections[2].id;
+  await open(`#cours/niveau-3/${sec}`);
+  const top = await page.eval(`Math.round(document.getElementById('${sec}')?.getBoundingClientRect().top ?? -1)`);
+  if (await selected() !== 'tab-cours' || top < 0 || top > 200) report('onglets', `#cours/niveau-3/${sec} : section non affichée (haut à ${top} px)`);
+  for (const tab of ['exercices', 'cours', 'tests']) {
+    await open(`#niveau-3/${tab}`);
+    await open('#niveau-3');
+    if (await selected() !== `tab-${tab}`) report('onglets', `#niveau-3 après l'onglet ${tab} : ${await selected()} ouvert`);
+  }
+  await page.eval(`localStorage.clear()`);
 }
 
 // Aller-retour du code de transfert entre deux profils de navigateur.

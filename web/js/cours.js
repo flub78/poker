@@ -1,7 +1,8 @@
 // Le cours : le tutoriel complet, découpé en pages (cours/contenu.js, généré par tools/cours_html.py).
 //
 // Adresses : #cours                              accueil et table des matières
-//            #cours/niveau-2                     une page
+//            #cours/niveau-2                     une page (celles des niveaux s'ouvrent dans l'onglet
+//                                                Cours du niveau : js/app.js redirige vers #niveau-2/cours)
 //            #cours/niveau-3/c3-7-compter-…      une section dans une page
 //            #cours/imprimer                     tout le cours sur une page, pour l'impression et le PDF
 //
@@ -200,7 +201,7 @@ function practiceLink(p) {
   if (!lvl?.ready) return null;
   return h('p', { class: 'cours-practice' },
     h('a', { class: 'btn', href: `#niveau-${n}/exercices` }, `S'entraîner au niveau ${n}`),
-    h('a', { class: 'btn secondary', href: `#niveau-${n}` }, 'Passer les tests'));
+    h('a', { class: 'btn secondary', href: `#niveau-${n}/tests` }, 'Passer les tests'));
 }
 
 // Grille d'auto-évaluation : statut et date de chaque compétence d'après les tests passés dans
@@ -312,6 +313,34 @@ export function renderPrint(main) {
   imgs.forEach((i) => i.removeAttribute('loading'));
   Promise.all(imgs.map((i) => (i.complete ? null : new Promise((r) => { i.onload = r; i.onerror = r; }))))
     .then(() => { document.body.dataset.coursPret = '1'; });
+}
+
+// Onglet « Cours » d'une page de niveau (js/shell.js) : la page du cours de ce niveau, sans la barre
+// de navigation du cours. Les liens vers une section de cette page défilent sur place ; les autres
+// (glossaire, autres niveaux) mènent au cours. sectionId : section à montrer (sinon le haut de page).
+// Renvoie false si le cours n'a pas de page pour ce niveau.
+export function renderLevelCours(container, n, sectionId = null) {
+  const page = content?.pages.find((p) => p.id === `niveau-${n}`);
+  if (!page) return false;
+  const body = h('article', { class: 'cours-body' });
+  body.innerHTML = page.html;   // contenu généré à partir du doc, pas de saisie utilisateur
+  decorateLevels(body);
+  if (page.sections.length > 1) {
+    body.prepend(h('nav', { class: 'page-toc', 'aria-label': 'Dans cette page' },
+      h('span', { class: 'page-toc-title' }, 'Dans cette page'),
+      h('ul', {}, page.sections.map((s) => h('li', {}, h('a', { href: href(page, s.id) }, s.title))))));
+  }
+  body.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#cours/"]');
+    const m = a && new RegExp(`^#cours/${page.id}/([\\w-]+)$`).exec(a.getAttribute('href'));
+    const target = m && body.querySelector(`[id="${m[1]}"]`);
+    if (target) { e.preventDefault(); show(target); }
+  });
+  container.append(body);
+  const target = sectionId && body.querySelector(`[id="${CSS.escape(sectionId)}"]`);
+  if (target) show(target);
+  else window.scrollTo(0, 0);
+  return true;
 }
 
 export function renderCours(main, pageId, sectionId) {

@@ -21,7 +21,7 @@ import { rng, newSeed } from './cards.js';
 import { CONFIG } from './config.js';
 import { createStore, loadTimedTests, setTimedTest } from './storage.js';
 import { requirements, levelProgress } from './validation.js';
-import { reviewLinks, levelCompetences, competenceNames } from './cours.js';
+import { reviewLinks, levelCompetences, competenceNames, renderLevelCours } from './cours.js';
 import { subLevelsOf, currentSubLevel, setSubLevel, subLevelLabel } from './sous-niveaux.js';
 
 const STATE_LABEL = {
@@ -52,7 +52,13 @@ function statusLine(st) {
 
 const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
 
-export function startApp({ level, storageKey, tests, practices, manual = [], extraTabs = [], testsNote = null }, startTab = 'tests') {
+// Dernier onglet ouvert de chaque niveau (ce navigateur) : « Niveau N » y ramène (js/app.js).
+const tabKey = (level) => `poker.onglet.niveau-${level}`;
+export function savedTab(level) {
+  try { return localStorage.getItem(tabKey(level)); } catch { return null; }   // stockage bloqué
+}
+
+export function startApp({ level, storageKey, tests, practices, manual = [], extraTabs = [], testsNote = null }, startTab = 'tests', section = null) {
   const store = createStore(storageKey);
   // Tests chronométrés choisis par le joueur (case sur la carte du test), gardés d'une visite à
   // l'autre. Sans case cochée, pas de chronomètre : une réponse juste compte, quel que soit le temps.
@@ -63,7 +69,8 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
   // ---------- onglets ----------
 
   const TABS = [
-    { id: 'tests', label: 'Tests', hash: base, view: dashboard },
+    { id: 'cours', label: 'Cours', hash: `${base}/cours`, view: coursView },
+    { id: 'tests', label: 'Tests', hash: `${base}/tests`, view: dashboard },
     { id: 'exercices', label: 'Exercices', hash: `${base}/exercices`, view: exercisesHome },
     { id: 'reflexes', label: 'Réflexes', hash: `${base}/reflexes`, view: reflexesView },
     ...extraTabs.map((t) => ({ id: t.id, label: t.label, hash: `${base}/${t.id}`, view: () => extraView(t) })),
@@ -81,6 +88,8 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
   // replaceState ne déclenche pas hashchange : on change d'onglet sans recharger le niveau.
   function setHash(hash) {
     if (location.hash !== hash) history.replaceState(null, '', hash);
+    const tab = hash.slice(base.length + 1).split('/')[0] || 'tests';
+    try { localStorage.setItem(tabKey(level), tab); } catch { /* stockage bloqué */ }
   }
 
   function extraView(t) {
@@ -90,6 +99,19 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
     const body = h('div', {});
     main.append(body);
     t.render(body);
+  }
+
+  // Cours : la page du cours de ce niveau (js/cours.js), dans les onglets du niveau.
+  // sectionId : section à afficher (adresse #niveau-N/cours/<section>, ou #cours/niveau-N/<section>).
+  function coursView(sectionId = null) {
+    clear(main);
+    setHash(`${base}/cours`);
+    const body = h('div', {});
+    main.append(tabs('cours'), body);
+    if (!renderLevelCours(body, level, typeof sectionId === 'string' ? sectionId : null)) {
+      body.append(h('p', { class: 'form-message' }, 'Le cours de ce niveau n\'a pas pu être chargé.'));
+      window.scrollTo(0, 0);
+    }
   }
 
   // Réflexes : questions courtes en répétition espacée (reflexes/reflexes.js, chargé à la demande).
@@ -129,7 +151,7 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
 
   function dashboard() {
     clear(main);
-    setHash(base);
+    setHash(`${base}/tests`);
     const reqs = requirements(tests, (id) => store.status(id));
     const { done, total, ok } = levelProgress(reqs);
     const checked = manual.filter((m) => store.manualDate(m.id)).length;
@@ -342,5 +364,6 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
     );
   }
 
-  (TABS.find((t) => t.id === startTab) || TABS[0]).view();
+  const start = TABS.find((t) => t.id === startTab) || TABS.find((t) => t.id === 'tests');
+  if (start.id === 'cours') coursView(section); else start.view();
 }
