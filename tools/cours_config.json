@@ -358,6 +358,9 @@
       "Tapis effectif": [
         "effective stack"
       ],
+      "Tapis engagé (pot-committed)": [
+        "pot-committed"
+      ],
       "Tirage": [
         "draw"
       ],
@@ -389,6 +392,7 @@
       "à suivre",
       "valeur espérée",
       "puis le tirage",
+      "en anglais draw",
       "les couleurs",
       "ligne du tableau",
       "Suivre aussi",
