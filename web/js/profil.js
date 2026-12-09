@@ -221,25 +221,44 @@ async function summaryBlock() {
 function partiesBlock() {
   const list = loadParties().slice().reverse();
   const num = (x) => String(x).replace('.', ',');
+  const dateText = (p) => new Date(p.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+  // Les mains d'une partie (simulateur/revue.js, chargé à la demande), sous le tableau.
+  const detail = h('div', { class: 'sim-revue-box', 'aria-live': 'polite' });
+  let shown = null;
+  const showHands = async (p, btn) => {
+    if (shown === p) { clear(detail); shown = null; btn.textContent = 'Voir'; return; }
+    for (const b of detail.closest('section')?.querySelectorAll('.sim-voir') ?? []) b.textContent = 'Voir';
+    shown = p;
+    btn.textContent = 'Masquer';
+    try {
+      const { partyHands } = await import('../simulateur/revue.js');
+      clear(detail).append(h('h3', {}, `Partie du ${dateText(p)} : ${p.mains.length} main${p.mains.length > 1 ? 's' : ''}`), partyHands(p));
+    } catch (err) {
+      console.error(err);
+      clear(detail).append(h('p', { class: 'form-message' }, `Impossible d'afficher les mains : ${err.message}`));
+    }
+  };
   const rows = list.slice(0, 15).map((p) => h('tr', {},
-    h('td', {}, new Date(p.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })),
+    h('td', {}, dateText(p)),
     h('td', {}, String(p.hands)),
     h('td', {}, levelDot(p.level), ' ', String(p.level)),
     h('td', {}, p.decisions ? `${Math.round((100 * p.conforme) / p.decisions)} %` : '—'),
     h('td', {}, String(p.erreur)),
     h('td', {}, `${p.vpip} % / ${p.pfr} %`),
     h('td', {}, `${p.gains > 0 ? '+' : p.gains < 0 ? '−' : ''}${num(Math.abs(p.gains))} BB`),
-    h('td', {}, p.rules.join(', ') || '—')));
+    h('td', {}, p.rules.join(', ') || '—'),
+    h('td', {}, p.mains?.length ? h('button', { type: 'button', class: 'link-btn sim-voir', onclick: (e) => showHands(p, e.currentTarget) }, 'Voir') : '—')));
   return h('section', { class: 'block sim-parties' },
     h('h2', {}, 'Mes parties au simulateur'),
     list.length
       ? h('div', { class: 'table-wrap' }, h('table', { class: 'summary' },
         h('thead', {}, h('tr', {}, h('th', {}, 'Date'), h('th', {}, 'Mains'), h('th', {}, 'Niveau'), h('th', {}, 'Conformes'),
-          h('th', {}, 'Erreurs'), h('th', {}, 'VPIP / PFR'), h('th', {}, 'Gains'), h('th', {}, 'Règles à revoir'))),
+          h('th', {}, 'Erreurs'), h('th', {}, 'VPIP / PFR'), h('th', {}, 'Gains'), h('th', {}, 'Règles à revoir'), h('th', {}, 'Mains'))),
         h('tbody', {}, rows)))
       : h('p', {}, 'Aucune partie terminée pour l\'instant. ', h('a', { href: '#simulateur' }, 'Jouer à la table'), '.'),
     list.length > 15 ? h('p', { class: 'meta' }, `Les 15 dernières sur ${list.length}.`) : null,
-    h('p', { class: 'meta' }, 'Une partie est enregistrée quand sa dernière main est jouée. Le code de transfert ne les emporte pas encore ; le fichier de sauvegarde, si.'));
+    detail,
+    h('p', { class: 'meta' }, 'Une partie est enregistrée quand sa dernière main est jouée, avec ses mains (les 50 dernières parties) : « Voir » les reprend une par une, avec l\'avis du mentor sur vos coups. Le code de transfert ne les emporte pas encore ; le fichier de sauvegarde, si.'));
 }
 
 // Résumé d'un lien reçu, puis ajout sur confirmation.

@@ -157,7 +157,8 @@ async function show() {
   const profil = /^#(?:profil|transfert)(?:\/(.+))?$/.exec(location.hash);
   if (profil) {
     renderHeader(null, 'Profil', 'profil');
-    levelStyle(0, {});
+    levelStyle(0, {}, 'simulateur/simulateur.css');      // revue des parties (simulateur/revue.js)
+    loadCours().catch(() => {});                         // liens des codes C… dans les avis du mentor
     renderProfil(main, location.hash.startsWith('#transfert/') ? profil[1] : null);
     return;
   }

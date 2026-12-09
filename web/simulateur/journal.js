@@ -28,7 +28,8 @@ export function actionText(e, bb, you = false) {
   }
 }
 
-// Lignes : { kind: 'deal' | 'street' | 'action' | 'result' | 'hand', text, seat?, cards? }.
+// Lignes : { kind: 'deal' | 'street' | 'action' | 'result' | 'hand', text, seat?, cards?, type? }.
+// type : celui de l'action du moteur (sb, bb, fold, check, call, raise) ; absent pour une recave.
 // cards : les cartes à dessiner (donne, tableau, mains). human : siège de l'humain.
 // showAll : cartes des bots visibles dès la donne (réglage d'entraînement) ; en fin de main, les
 // cartes de tous les joueurs sont montrées, couchés compris.
@@ -57,7 +58,7 @@ export function handLog(hand, names, human = 0, { showAll = false } = {}) {
       street = e.street;
       lines.push(streetLine(hand, street));
     }
-    lines.push({ kind: 'action', seat: e.seat, text: `${names[e.seat]} (${pos[e.seat]}) ${actionText(e, hand.bb, e.seat === human)}.` });
+    lines.push({ kind: 'action', seat: e.seat, type: e.type, text: `${names[e.seat]} (${pos[e.seat]}) ${actionText(e, hand.bb, e.seat === human)}.` });
   }
   deal();
   if (hand.done) {

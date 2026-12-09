@@ -3,6 +3,9 @@
 // revient à les réunir sans doublon (même date à la seconde près et même graine).
 const KEY = 'poker.simulateur.parties';
 const MAX = 200;
+// Les mains de chaque partie (archive.js) ne sont gardées que pour les MAX_DETAIL dernières :
+// le stockage du navigateur est limité (environ 5 Mo pour toute l'application).
+export const MAX_DETAIL = 50;
 
 const keyOf = (p) => `${Math.floor(Date.parse(p.date) / 1000)}|${p.seed}`;
 
@@ -26,11 +29,25 @@ export function loadParties() {
   } catch { return []; }
 }
 
+// Garde les MAX parties les plus récentes, les mains des detail plus récentes seulement.
+export function trim(list, detail = MAX_DETAIL) {
+  const kept = list.slice().sort((a, b) => a.date.localeCompare(b.date)).slice(-MAX);
+  return kept.map((p, i) => {
+    if (i >= kept.length - detail || !p.mains) return p;
+    const { mains, joueurs, stack, bb, ...rest } = p;
+    return rest;
+  });
+}
+
+// Stockage plein : on retire les mains des parties les plus anciennes, puis on réessaie.
 function write(list) {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(list.sort((a, b) => a.date.localeCompare(b.date)).slice(-MAX)));
-    return true;
-  } catch { return false; }
+  for (const detail of [MAX_DETAIL, 20, 5, 0]) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(trim(list, detail)));
+      return true;
+    } catch { /* stockage plein ou bloqué */ }
+  }
+  return false;
 }
 
 export const saveParty = (party) => write([...loadParties(), party]);
