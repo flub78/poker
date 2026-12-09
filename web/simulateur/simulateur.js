@@ -197,7 +197,7 @@ export function renderSimulateur(main) {
             h('span', {}, 'Votre niveau : ', levelBadge(settings.humanLevel), settings.humanLevel === 2 ? ` · sous-niveau ${currentSubLevel(2).code}` : '')),
           h('div', { class: 'sim-table', role: 'group', 'aria-label': 'Table de poker' },
             game.players.map((p, i) => seatView(i, pos)),
-            hand.seats.map((s, i) => (s.bet > 0 ? h('div', { class: `sim-bet sim-bet-${i}` }, bbText(s.bet, hand.bb)) : null)),
+            hand.seats.map((s, i) => (s.bet > 0 ? h('div', { class: `sim-bet sim-bet-${i}${raised(i) ? ' raise' : ''}` }, bbText(s.bet, hand.bb)) : null)),
             centerView())),
         side));
     // Sur grand écran, le journal défile seul dans la colonne de droite : on montre sa fin.
@@ -230,7 +230,7 @@ export function renderSimulateur(main) {
         p.human ? null : isProfil(p.level)
           ? h('span', { class: 'sim-level', title: `${PROFILS[p.level].nom} : ${PROFILS[p.level].profil}, ${PROFILS[p.level].resume} (C5.4)` }, PROFILS[p.level].nom.toLowerCase())
           : h('span', { class: `sim-level ${levelClass(p.level)}`, title: `Joue au niveau ${playLevel(p.level)} (${levelLabel(p.level)})` }, `niv. ${p.level}`)),
-      h('div', { class: 'sim-last' }, lastAction(i)),
+      h('div', { class: 'sim-last' }, raised(i) && !s.folded ? h('span', { class: 'sim-raise-tag' }, lastAction(i)) : lastAction(i)),
       settings.voirCartes && !p.human ? h('div', { class: 'sim-read', title: 'Lecture du joueur (C5.4), affichée en mode entraînement' }, readText(i)) : null);
   }
 
@@ -239,6 +239,15 @@ export function renderSimulateur(main) {
     const st = game.reads.stats(i);
     if (st.hands < MIN_HANDS) return `${st.hands} main${st.hands > 1 ? 's' : ''} observée${st.hands > 1 ? 's' : ''}`;
     return `VPIP ${pctText(st.vpip)} · AF ${afText(st.af)} · ${profile(st)}`;
+  }
+
+  // Le joueur a misé ou relancé à ce tour d'enchères (sa dernière action) : mis en évidence sur
+  // la table (étiquette et jetons en orange).
+  function raised(i) {
+    const hand = game.hand;
+    if (hand.done) return false;
+    const e = [...hand.history].reverse().find((x) => x.seat === i && x.street === hand.street);
+    return e?.type === 'raise';
   }
 
   function lastAction(i) {

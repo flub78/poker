@@ -8,7 +8,7 @@ import { cardImg } from '../js/cards.js';
 // d'écran (aria-label). after(l, i) : contenu ajouté sous la ligne i (facultatif).
 export function journalList(lines, human, after = () => null) {
   const item = (l, i) => {
-    const cls = `sim-log-${l.kind}${l.seat === human ? ' you' : ''}`;
+    const cls = `sim-log-${l.kind}${l.seat === human ? ' you' : ''}${l.type === 'raise' ? ' raise' : ''}`;
     if (!l.cards) return h('li', { class: cls }, l.text, after(l, i));
     const label = l.text.slice(0, l.text.indexOf(' : '));
     const note = /\(([^)]*)\)$/.exec(l.text);
