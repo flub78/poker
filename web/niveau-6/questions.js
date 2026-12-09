@@ -31,19 +31,19 @@ export function mdfQuestion({ mode = 'test' } = {}) {
       `Pot : ${q.pot}. L'adversaire mise ${q.bet}${q.size ? ` (${q.size})` : ''}. `,
       q.kind === 'pct'
         ? 'Quelle part de votre range devez-vous au moins continuer (MDF) ?'
-        : `Votre range compte ${q.combos} combos : combien devez-vous au moins en continuer (payer ou relancer) ?`),
-    ask: (q, submit) => numberAsk(q.kind === 'pct' ? 'MDF' : 'Combos à continuer', { unit: q.kind === 'pct' ? '%' : 'combos', parse: parseNumber })(q, submit),
+        : `Votre range compte ${q.combos} combinaisons : combien devez-vous au moins en continuer (payer ou relancer) ?`),
+    ask: (q, submit) => numberAsk(q.kind === 'pct' ? 'MDF' : 'Combinaisons à continuer', { unit: q.kind === 'pct' ? '%' : 'combinaisons', parse: parseNumber })(q, submit),
     check(q, v) {
       const m = mdf(q.pot, q.bet);
       const want = q.kind === 'pct' ? m : (q.combos * m) / 100;
       return {
         ok: Math.abs(v - want) <= 1,
         body: h('p', {}, `MDF = pot ÷ (pot + mise) = ${q.pot} ÷ ${q.pot + q.bet} = ${pct(m, 1)}`,
-          q.kind === 'combos' ? [`, soit ${q.combos} × ${pct(m, 1)} = `, h('strong', {}, `${num(round1(want))} combos`)] : '',
+          q.kind === 'combos' ? [`, soit ${q.combos} × ${pct(m, 1)} = `, h('strong', {}, `${num(round1(want))} combinaisons`)] : '',
           '. Sinon, l\'adversaire bluffe à coup sûr de façon rentable. (À 1 près.)'),
       };
     },
-    title: (q) => `Mise de ${q.bet} dans ${q.pot} → ${q.kind === 'pct' ? `MDF ${pct(mdf(q.pot, q.bet))}` : `${num(round1((q.combos * mdf(q.pot, q.bet)) / 100))} combos sur ${q.combos}`}`,
+    title: (q) => `Mise de ${q.bet} dans ${q.pot} → ${q.kind === 'pct' ? `MDF ${pct(mdf(q.pot, q.bet))}` : `${num(round1((q.combos * mdf(q.pot, q.bet)) / 100))} combinaisons sur ${q.combos}`}`,
   };
 }
 

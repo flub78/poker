@@ -18,7 +18,7 @@ const PASS = 18;
 export default {
   id: 'quiz',
   code: 'Test 2',
-  title: 'Quiz préflop',
+  title: 'Quiz avant le flop',
   competences: 'C2.1 à C2.3',
   rule: `${PASS} situations sur 20, en 2 séries de 10, dont la moitié face à une relance`,
   series: PLANS.length,

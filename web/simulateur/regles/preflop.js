@@ -71,7 +71,7 @@ export function preflopDecision(hand, seat, level, legal, step = FULL) {
     const effective = Math.min(s.stack, Math.max(...others.map((o) => o.stack + o.bet)) - s.bet);
     if (effective >= 15 * legal.toCall) {
       type = 'call';
-      raisons.push(r('C3.4', `Cotes implicites : ${code} touche le brelan environ 1 fois sur 8 ; les tapis (${bbText(effective, hand.bb)}) valent au moins 15 fois le prix du call (${bbText(legal.toCall, hand.bb)}) : on paie.`));
+      raisons.push(r('C3.4', `Cotes implicites : ${code} touche le brelan environ 1 fois sur 8 ; les tapis (${bbText(effective, hand.bb)}) valent au moins 15 fois le prix à payer (${bbText(legal.toCall, hand.bb)}) : on paie.`));
     }
   }
   if (type === 'allin') return { facts, action: { type: 'raise', to: legal.raise?.max }, raisons };

@@ -28,7 +28,7 @@ const BANK = [
     wrong: ['On retourne quand même toutes les cartes communes', 'Vous devez montrer vos cartes pour gagner', 'Le pot est reporté à la main suivante'] },
   { q: 'Après chaque main, que devient le bouton ?', a: 'Il se déplace d\'une place vers la gauche',
     wrong: ['Il reste au même joueur', 'Il va au gagnant de la main', 'Il se déplace d\'une place vers la droite'] },
-  { q: 'Peut-on faire parole (check) si un adversaire a déjà misé dans ce tour ?', a: 'Non : il faut suivre, relancer ou se coucher',
+  { q: 'Peut-on checker si un adversaire a déjà misé dans ce tour ?', a: 'Non : il faut suivre, relancer ou se coucher',
     wrong: ['Oui, toujours', 'Oui, seulement au flop', 'Oui, si on a la grosse blind'] },
   { q: 'En No-Limit, combien peut-on miser au maximum ?', a: 'Tous les jetons qu\'on a devant soi (son tapis)',
     wrong: ['Le montant du pot', 'Deux fois la grosse blind', 'La mise précédente'] },

@@ -100,12 +100,12 @@ export function postflop4Decision(hand, seat, legal) {
         return bet(2 / 3, '2/3', 'bluff');
       }
       raisons.push(r('C4.6', missed
-        ? 'Tirage raté : on ne bluffe qu\'un seul adversaire, après avoir misé au flop et au turn. Parole.'
-        : `Vous avez ${text} : à la river, une main moyenne fait parole.`));
+        ? 'Tirage raté : on ne bluffe qu\'un seul adversaire, après avoir misé au flop et au turn. Checkez.'
+        : `Vous avez ${text} : à la river, une main moyenne checke.`));
       return check();
     }
     if (ctx.aggressorToAct) {
-      raisons.push(r('C4.3', 'Vous avez suivi avant le flop : faites parole et laissez miser le relanceur.'));
+      raisons.push(r('C4.3', 'Vous avez suivi avant le flop : checkez et laissez miser le relanceur.'));
       return check();
     }
     if (hand.street === 'turn') {
@@ -115,7 +115,7 @@ export function postflop4Decision(hand, seat, legal) {
           : `Tirage de ${draw} outs : au turn, on mise encore (semi-bluff).`));
         return bet(2 / 3, '2/3', goodTop ? 'valeur' : 'semi-bluff');
       }
-      raisons.push(r('C4.5', `Vous avez ${text} : au turn, sans top paire bon kicker ni tirage de 8 outs, parole.`));
+      raisons.push(r('C4.5', `Vous avez ${text} : au turn, sans top paire bon kicker ni tirage de 8 outs, checkez.`));
       return check();
     }
     // Flop.
@@ -125,29 +125,29 @@ export function postflop4Decision(hand, seat, legal) {
           raisons.push(r('C4.3', `Plusieurs adversaires : on mise seulement pour la valeur ; ${text}.`));
           return bet(1 / 2, '1/2', 'valeur');
         }
-        raisons.push(r('C4.3', 'Plusieurs adversaires : sans top paire bon kicker, pas de c-bet.'));
+        raisons.push(r('C4.3', 'Plusieurs adversaires : sans top paire bon kicker, pas de mise de continuation.'));
         return check();
       }
       const t = texture(board.slice(0, 3));
       const flop = `Flop ${TEXTURE_TEXT[t]}`;
       if (t === 'sec' || t === 'apparie') {
-        raisons.push(r('C4.3', `${flop} : c-bet toujours, petite.`));
+        raisons.push(r('C4.3', `${flop} : mise de continuation toujours, petite.`));
         return bet(1 / 3, '1/3', topOrBetter ? 'valeur' : 'bluff');
       }
       if (t === 'humide') {
         if (topOrBetter || draw >= 8) {
-          raisons.push(r('C4.3', `${flop} : c-bet grosse, ${topOrBetter ? `pour la valeur (${text})` : `semi-bluff avec ${draw} outs`}.`));
+          raisons.push(r('C4.3', `${flop} : mise de continuation grosse, ${topOrBetter ? `pour la valeur (${text})` : `semi-bluff avec ${draw} outs`}.`));
           return bet(2 / 3, '2/3', topOrBetter ? 'valeur' : 'semi-bluff');
         }
-        raisons.push(r('C4.3', `${flop} : sans top paire ni tirage de 8 outs, parole.`));
+        raisons.push(r('C4.3', `${flop} : sans top paire ni tirage de 8 outs, checkez.`));
         return check();
       }
       const suit = board[0].s;
       if (topOrBetter || s.hole.some((c) => c.s === suit)) {
-        raisons.push(r('C4.3', `${flop} : petite c-bet, ${topOrBetter ? `avec ${text}` : 'avec une carte de la couleur'}.`));
+        raisons.push(r('C4.3', `${flop} : petite mise de continuation, ${topOrBetter ? `avec ${text}` : 'avec une carte de la couleur'}.`));
         return bet(1 / 3, '1/3', topOrBetter ? 'valeur' : 'semi-bluff');
       }
-      raisons.push(r('C4.3', `${flop}, sans carte de la couleur : parole.`));
+      raisons.push(r('C4.3', `${flop}, sans carte de la couleur : checkez.`));
       return check();
     }
     // Le relanceur a fait parole (ou personne n'a relancé avant le flop).
@@ -155,7 +155,7 @@ export function postflop4Decision(hand, seat, legal) {
       raisons.push(r('C4.3', `Personne n'a misé : ${topOrBetter ? `avec ${text}, on mise pour la valeur` : `tirage de ${draw} outs, semi-bluff`}.`));
       return bet(1 / 2, '1/2', topOrBetter ? 'valeur' : 'semi-bluff');
     }
-    raisons.push(r('C4.3', `Vous avez ${text} : sans top paire ni tirage de 8 outs, parole.`));
+    raisons.push(r('C4.3', `Vous avez ${text} : sans top paire ni tirage de 8 outs, checkez.`));
     return check();
   }
 

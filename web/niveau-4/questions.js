@@ -46,7 +46,7 @@ function cardOf(r, rand, used) {
 const REASONS = [
   { value: 'valeur', label: 'Valeur' },
   { value: 'bluff', label: 'Bluff ou semi-bluff' },
-  { value: 'aucune', label: 'Aucune raison : parole' },
+  { value: 'aucune', label: 'Aucune raison : checker' },
 ];
 
 function valueHand(board, rand) {
@@ -136,7 +136,7 @@ function reasonWhy(q) {
   if (q.kind === 'bluff') {
     return `À la river, ${hand} ne gagne presque jamais à l'abattage : seule une mise peut faire coucher les mains meilleures. Bluff (C4.6).`;
   }
-  return `Main moyenne (${hand}) : une mise ne fait coucher que des mains plus faibles et ne fait payer que des plus fortes. C'est le piège des mains moyennes : parole (et payez une petite mise).`;
+  return `Main moyenne (${hand}) : une mise ne fait coucher que des mains plus faibles et ne fait payer que des plus fortes. C'est le piège des mains moyennes : checkez (et payez une petite mise).`;
 }
 
 export function betReasonQuestion() {
@@ -153,10 +153,10 @@ export function betReasonQuestion() {
 // ---------- C4.2 à C4.4 : texture du flop et taille de c-bet ----------
 
 const TEXTURES = {
-  sec: { label: 'Sec', size: 'petite', why: 'peu de tirages, le relanceur préflop est favorisé : petite c-bet, souvent.' },
-  humide: { label: 'Humide', size: 'grosse', why: 'beaucoup de tirages : c-bet plus rare et plus grosse, pour faire payer les tirages.' },
+  sec: { label: 'Sec', size: 'petite', why: 'peu de tirages, celui qui a relancé avant le flop est favorisé : petite mise de continuation, souvent.' },
+  humide: { label: 'Humide', size: 'grosse', why: 'beaucoup de tirages : mise de continuation plus rare et plus grosse, pour faire payer les tirages.' },
   apparie: { label: 'Apparié', size: 'petite', why: 'peu de mains l\'ont touché, l\'adversaire l\'a souvent raté : une petite mise suffit.' },
-  monotone: { label: 'Monotone', size: 'petite', why: 'prudence : une couleur est peut-être faite ; petite mise, ou parole sans carte de la couleur.' },
+  monotone: { label: 'Monotone', size: 'petite', why: 'prudence : une couleur est peut-être faite ; petite mise, ou check sans carte de la couleur.' },
 };
 const SIZES = { petite: 'Petite (1/3 de pot)', grosse: 'Grosse (2/3 de pot)' };
 
@@ -200,11 +200,11 @@ export function textureQuestion({ withSize = true } = {}) {
     scene: (q) => h('div', {},
       h('div', { class: 'board' }, h('div', { class: 'board-label' }, 'Flop'), cardRow(q.flop, 'sm')),
       h('p', { class: 'question' }, withSize
-        ? 'Vous avez relancé préflop, un adversaire a payé. Texture de ce flop, et taille de votre c-bet ?'
+        ? 'Vous avez relancé avant le flop, un adversaire a payé. Texture de ce flop, et taille de votre mise de continuation ?'
         : 'Texture de ce flop ?')),
     ask: multiAsk([
       { name: 'texture', label: 'Texture', options: Object.entries(TEXTURES).map(([value, t]) => ({ value, label: t.label })) },
-      ...(withSize ? [{ name: 'size', label: 'C-bet', options: Object.entries(SIZES).map(([value, label]) => ({ value, label })) }] : []),
+      ...(withSize ? [{ name: 'size', label: 'Mise de continuation', options: Object.entries(SIZES).map(([value, label]) => ({ value, label })) }] : []),
     ]),
     check(q, v) {
       const t = TEXTURES[q.texture];
@@ -214,10 +214,10 @@ export function textureQuestion({ withSize = true } = {}) {
         ok: okTexture && okSize,
         body: h('div', {},
           h('p', {}, okTexture ? '✓ ' : '✗ ', h('strong', {}, `${t.label}`), okTexture ? '' : ` (votre réponse : ${TEXTURES[v.texture].label.toLowerCase()})`, ` : ${t.why}`),
-          withSize ? h('p', {}, okSize ? '✓ ' : '✗ ', `C-bet : `, h('strong', {}, SIZES[t.size].toLowerCase()), '.') : null),
+          withSize ? h('p', {}, okSize ? '✓ ' : '✗ ', `Mise de continuation : `, h('strong', {}, SIZES[t.size].toLowerCase()), '.') : null),
       };
     },
-    title: (q) => `${q.flop.map(short).join(' ')} → ${TEXTURES[q.texture].label.toLowerCase()}${withSize ? `, c-bet ${TEXTURES[q.texture].size}` : ''}`,
+    title: (q) => `${q.flop.map(short).join(' ')} → ${TEXTURES[q.texture].label.toLowerCase()}${withSize ? `, mise de continuation ${TEXTURES[q.texture].size}` : ''}`,
   };
 }
 

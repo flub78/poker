@@ -318,7 +318,7 @@ image à lire, une décision. Pas de liste à réciter.
 | ID | Type | Cartes | Image | Question | Réponse | Pourquoi | Section |
 |---|---|---|---|---|---|---|---|
 | N3-30 | QCM | Main `4S 4D` | Vos deux cartes : 4♠ 4♦. | Avec une petite paire servie, à quelle fréquence touchez-vous le brelan au flop ? [1 fois sur 4 · 1 fois sur 8 · 1 fois sur 20] | 1 fois sur 8 | | C3.4 |
-| N3-31 | NUM | | | Pour payer préflop avec une petite paire, les tapis restants doivent valoir au moins combien de fois le prix du call ? | 15 | | C3.4 |
+| N3-31 | NUM | | | Pour payer avant le flop avec une petite paire, les tapis restants doivent valoir au moins combien de fois le prix du call ? | 15 | | C3.4 |
 | N3-32 | VF | | | Contre un adversaire au gros tapis, qui paiera si vous touchez, un tirage un peu cher devient rentable (cotes implicites). | Vrai | Il paiera quand vous touchez. | C3.4 |
 
 ### Duels préflop (C3.5)
@@ -335,10 +335,10 @@ image à lire, une décision. Pas de liste à réciter.
 
 | ID | Type | Cartes | Image | Question | Réponse | Pourquoi | Section |
 |---|---|---|---|---|---|---|---|
-| N3-38 | NUM | | | Vous payez 50 pour gagner 150, avec 30 % d'équité. Quelle est l'EV de votre call ? | 10 | 0,30 × 150 − 0,70 × 50. | C3.6 |
-| N3-39 | NUM | | | Vous payez 20 pour gagner 80, avec 25 % d'équité. Quelle est l'EV de votre call ? | 5 | 20 − 15. | C3.6 |
-| N3-40 | NUM | | | Vous payez 100 pour gagner 200, avec 25 % d'équité. Quelle est l'EV de votre call ? | −25 | 50 − 75. | C3.6 |
-| N3-41 | VF | | | Une décision rentable en moyenne (EV positive) peut perdre le coup joué. | Vrai | Elle rapporte en moyenne. | C3.6 |
+| N3-38 | NUM | | | Vous payez 50 pour gagner 150, avec 30 % d'équité. Combien payer rapporte-t-il en moyenne (espérance de gain) ? | 10 | 0,30 × 150 − 0,70 × 50. | C3.6 |
+| N3-39 | NUM | | | Vous payez 20 pour gagner 80, avec 25 % d'équité. Combien payer rapporte-t-il en moyenne (espérance de gain) ? | 5 | 20 − 15. | C3.6 |
+| N3-40 | NUM | | | Vous payez 100 pour gagner 200, avec 25 % d'équité. Combien payer rapporte-t-il en moyenne (espérance de gain) ? | −25 | 50 − 75. | C3.6 |
+| N3-41 | VF | | | Une décision rentable en moyenne (espérance de gain positive) peut perdre le coup joué. | Vrai | Elle rapporte en moyenne. | C3.6 |
 
 ### Règles du niveau 3 — tirages et petites paires
 
@@ -378,16 +378,16 @@ image à lire, une décision. Pas de liste à réciter.
 | N4-12 | QCM | Tableau `9H 8H 6C` | Tableau de 3 cartes (flop) : 9♥ 8♥ 6♣. | Quelle est la texture de ce flop ? [Sec · Humide · Apparié · Monotone] | Humide | | C4.2 |
 | N4-13 | QCM | Tableau `TS 6S 2S` | Tableau de 3 cartes (flop) : 10♠ 6♠ 2♠. | Quelle est la texture de ce flop ? [Sec · Humide · Apparié · Monotone] | Monotone | | C4.2 |
 
-### C-bet (C4.3) — vous avez relancé préflop, un adversaire a payé
+### C-bet (C4.3) — vous avez relancé avant le flop, un adversaire a payé
 
 | ID | Type | Cartes | Image | Question | Réponse | Pourquoi | Section |
 |---|---|---|---|---|---|---|---|
-| N4-14 | QCM | Vous avez relancé préflop · Tableau `KS 7D 2C` | Tableau de 3 cartes (flop) : K♠ 7♦ 2♣ ; bandeau : « Vous avez relancé préflop ». | Vous avez relancé préflop, un adversaire a payé. Quelle c-bet faites-vous sur ce flop ? [1/3 de pot · 2/3 de pot · Parole] | 1/3 de pot | Flop sec à carte haute : petite et fréquente. | C4.3 |
-| N4-15 | QCM | Vous avez relancé préflop · Tableau `9H 8H 6C` | Tableau de 3 cartes (flop) : 9♥ 8♥ 6♣ ; bandeau : « Vous avez relancé préflop ». | Vous avez relancé préflop, un adversaire a payé. Quelle c-bet faites-vous sur ce flop ? [1/3 de pot · 2/3 de pot · Parole] | 2/3 de pot | Flop coordonné et bas : plus rare et plus grosse. | C4.3 |
-| N4-16 | QCM | Vous avez relancé préflop · Tableau `9S 9D 4C` | Tableau de 3 cartes (flop) : 9♠ 9♦ 4♣ ; bandeau : « Vous avez relancé préflop ». | Vous avez relancé préflop, un adversaire a payé. Quelle c-bet faites-vous sur ce flop ? [1/3 de pot · 2/3 de pot · Parole] | 1/3 de pot | Apparié : peu de mains l'ont touché. | C4.3 |
-| N4-17 | QCM | Vous avez relancé préflop · Main `AS KD` · Tableau `QH 8H 3H` | Vos deux cartes : A♠ K♦ ; tableau de 3 cartes (flop) : Q♥ 8♥ 3♥ ; bandeau : « Vous avez relancé préflop ». | Vous avez relancé préflop, un adversaire a payé. Avec cette main, quelle c-bet faites-vous sur ce flop ? [1/3 de pot · 2/3 de pot · Parole] | Parole | Monotone sans carte de la couleur. | C4.3 |
-| N4-18 | QCM | | | Environ combien de fois un adversaire rate-t-il le flop ? [1 fois sur 3 · 2 fois sur 3 · 9 fois sur 10] | 2 fois sur 3 | D'où l'efficacité de la c-bet. | C4.3 |
-| N4-19 | VF | | | Contre plusieurs adversaires, on fait une c-bet aussi souvent qu'en tête-à-tête. | Faux | Beaucoup moins, et surtout pour la valeur. | C4.3 |
+| N4-14 | QCM | Vous avez relancé avant le flop · Tableau `KS 7D 2C` | Tableau de 3 cartes (flop) : K♠ 7♦ 2♣ ; bandeau : « Vous avez relancé avant le flop ». | Vous avez relancé avant le flop, un adversaire a payé. Quelle mise de continuation faites-vous sur ce flop ? [1/3 de pot · 2/3 de pot · Check] | 1/3 de pot | Flop sec à carte haute : petite et fréquente. | C4.3 |
+| N4-15 | QCM | Vous avez relancé avant le flop · Tableau `9H 8H 6C` | Tableau de 3 cartes (flop) : 9♥ 8♥ 6♣ ; bandeau : « Vous avez relancé avant le flop ». | Vous avez relancé avant le flop, un adversaire a payé. Quelle mise de continuation faites-vous sur ce flop ? [1/3 de pot · 2/3 de pot · Check] | 2/3 de pot | Flop coordonné et bas : plus rare et plus grosse. | C4.3 |
+| N4-16 | QCM | Vous avez relancé avant le flop · Tableau `9S 9D 4C` | Tableau de 3 cartes (flop) : 9♠ 9♦ 4♣ ; bandeau : « Vous avez relancé avant le flop ». | Vous avez relancé avant le flop, un adversaire a payé. Quelle mise de continuation faites-vous sur ce flop ? [1/3 de pot · 2/3 de pot · Check] | 1/3 de pot | Apparié : peu de mains l'ont touché. | C4.3 |
+| N4-17 | QCM | Vous avez relancé avant le flop · Main `AS KD` · Tableau `QH 8H 3H` | Vos deux cartes : A♠ K♦ ; tableau de 3 cartes (flop) : Q♥ 8♥ 3♥ ; bandeau : « Vous avez relancé avant le flop ». | Vous avez relancé avant le flop, un adversaire a payé. Avec cette main, quelle mise de continuation faites-vous sur ce flop ? [1/3 de pot · 2/3 de pot · Check] | Check | Monotone sans carte de la couleur. | C4.3 |
+| N4-18 | QCM | | | Environ combien de fois un adversaire rate-t-il le flop ? [1 fois sur 3 · 2 fois sur 3 · 9 fois sur 10] | 2 fois sur 3 | D'où l'efficacité de la mise de continuation. | C4.3 |
+| N4-19 | VF | | | Contre plusieurs adversaires, on fait une mise de continuation aussi souvent qu'en tête-à-tête. | Faux | Beaucoup moins, et surtout pour la valeur. | C4.3 |
 
 ### Taille de mise (C4.4)
 
@@ -412,22 +412,22 @@ image à lire, une décision. Pas de liste à réciter.
 
 | ID | Type | Cartes | Image | Question | Réponse | Pourquoi | Section |
 |---|---|---|---|---|---|---|---|
-| N4-29 | QCM | | | À la river, avec une main moyenne, personne n'a misé. Que faites-vous ? [Miser gros · Parole] | Parole | | C4.6 |
+| N4-29 | QCM | | | À la river, avec une main moyenne, personne n'a misé. Que faites-vous ? [Miser gros · Check] | Check | | C4.6 |
 | N4-30 | QCM | | | À la river, avec une main moyenne, l'adversaire mise petit. Que faites-vous ? [Suivre · Se coucher · Relancer] | Suivre | Une main moyenne paie une petite mise. | C4.6 |
 
 ### Règles du niveau 4 — c-bet, turn, river, relances
 
 | ID | Type | Cartes | Image | Question | Réponse | Pourquoi | Section |
 |---|---|---|---|---|---|---|---|
-| N4-31 | QCM | |  | Vous avez suivi avant le flop et vous parlez avant le relanceur. Au flop, que faites-vous d'abord ? [Miser · Parole] | Parole | On laisse miser le relanceur. | C4.3 |
-| N4-32 | QCM | Vous avez relancé préflop · Main `QS JS` · Tableau `TH 9C 2D` | Vos deux cartes : Q♠ J♠ ; tableau de 3 cartes (flop) : 10♥ 9♣ 2♦ ; bandeau : « Vous avez relancé préflop ». | Vous avez relancé préflop, un adversaire a payé. Que faites-vous sur ce flop ? [Miser 1/3 du pot · Miser 2/3 du pot · Parole] | Miser 2/3 du pot | Flop coordonné, quinte bilatérale (8 outs) : semi-bluff. | C4.3 |
-| N4-33 | QCM | Vous avez relancé préflop · Main `AS 5D` · Tableau `JH TH 8C` | Vos deux cartes : A♠ 5♦ ; tableau de 3 cartes (flop) : J♥ 10♥ 8♣ ; bandeau : « Vous avez relancé préflop ». | Vous avez relancé préflop, un adversaire a payé. Que faites-vous sur ce flop ? [Miser 1/3 du pot · Miser 2/3 du pot · Parole] | Parole | Flop coordonné, ni top paire ni tirage de 8 outs. | C4.3 |
-| N4-34 | QCM | |  | Turn : votre c-bet a été payée ; vous avez top paire, kicker valet. Que faites-vous ? [Miser 2/3 du pot · Parole] | Miser 2/3 du pot | Top paire bon kicker : on mise encore. | C4.5 |
-| N4-35 | QCM | |  | River : votre tirage couleur a raté. Vous avez misé au flop et au turn, contre un seul adversaire. Que faites-vous ? [Bluffer 2/3 du pot · Parole] | Bluffer 2/3 du pot | Une main qui ne peut gagner qu'en misant. | C4.6 |
-| N4-36 | QCM | |  | River : votre tirage couleur a raté, contre deux adversaires. Que faites-vous ? [Bluffer 2/3 du pot · Parole] | Parole | On ne bluffe qu'un seul adversaire. | C4.6 |
+| N4-31 | QCM | |  | Vous avez suivi avant le flop et vous parlez avant le relanceur. Au flop, que faites-vous d'abord ? [Miser · Check] | Check | On laisse miser le relanceur. | C4.3 |
+| N4-32 | QCM | Vous avez relancé avant le flop · Main `QS JS` · Tableau `TH 9C 2D` | Vos deux cartes : Q♠ J♠ ; tableau de 3 cartes (flop) : 10♥ 9♣ 2♦ ; bandeau : « Vous avez relancé avant le flop ». | Vous avez relancé avant le flop, un adversaire a payé. Que faites-vous sur ce flop ? [Miser 1/3 du pot · Miser 2/3 du pot · Check] | Miser 2/3 du pot | Flop coordonné, quinte bilatérale (8 outs) : semi-bluff. | C4.3 |
+| N4-33 | QCM | Vous avez relancé avant le flop · Main `AS 5D` · Tableau `JH TH 8C` | Vos deux cartes : A♠ 5♦ ; tableau de 3 cartes (flop) : J♥ 10♥ 8♣ ; bandeau : « Vous avez relancé avant le flop ». | Vous avez relancé avant le flop, un adversaire a payé. Que faites-vous sur ce flop ? [Miser 1/3 du pot · Miser 2/3 du pot · Check] | Check | Flop coordonné, ni top paire ni tirage de 8 outs. | C4.3 |
+| N4-34 | QCM | |  | Turn : votre mise de continuation a été payée ; vous avez top paire, kicker valet. Que faites-vous ? [Miser 2/3 du pot · Check] | Miser 2/3 du pot | Top paire bon kicker : on mise encore. | C4.5 |
+| N4-35 | QCM | |  | River : votre tirage couleur a raté. Vous avez misé au flop et au turn, contre un seul adversaire. Que faites-vous ? [Bluffer 2/3 du pot · Check] | Bluffer 2/3 du pot | Une main qui ne peut gagner qu'en misant. | C4.6 |
+| N4-36 | QCM | |  | River : votre tirage couleur a raté, contre deux adversaires. Que faites-vous ? [Bluffer 2/3 du pot · Check] | Check | On ne bluffe qu'un seul adversaire. | C4.6 |
 | N4-37 | QCM | |  | Vous avez top paire, on vous relance ; le SPR vaut 6. Que faites-vous ? [Tapis · Suivre · Se coucher] | Se coucher | Top paire : tapis seulement sous un SPR de 3. | C4.5 |
 | N4-38 | QCM | |  | Vous avez deux paires, on vous relance ; le SPR vaut 6. Que faites-vous ? [Tapis · Suivre · Se coucher] | Tapis | Deux paires : tapis jusqu'à un SPR de 8. | C4.5 |
-| N4-39 | QCM | Vous avez relancé préflop ; deux adversaires · Main `AS QD` · Tableau `KS 7D 2C` | Vos deux cartes : A♠ Q♦ ; tableau de 3 cartes (flop) : K♠ 7♦ 2♣ ; bandeau : « Vous avez relancé préflop ; deux adversaires ». | Vous avez relancé préflop, deux adversaires ont payé. Que faites-vous sur ce flop ? [Miser 1/3 du pot · Parole] | Parole | Contre plusieurs adversaires : top paire bon kicker ou mieux. | C4.3 |
+| N4-39 | QCM | Vous avez relancé avant le flop ; deux adversaires · Main `AS QD` · Tableau `KS 7D 2C` | Vos deux cartes : A♠ Q♦ ; tableau de 3 cartes (flop) : K♠ 7♦ 2♣ ; bandeau : « Vous avez relancé avant le flop ; deux adversaires ». | Vous avez relancé avant le flop, deux adversaires ont payé. Que faites-vous sur ce flop ? [Miser 1/3 du pot · Check] | Check | Contre plusieurs adversaires : top paire bon kicker ou mieux. | C4.3 |
 
 ---
 
@@ -449,10 +449,10 @@ image à lire, une décision. Pas de liste à réciter.
 
 | ID | Type | Cartes | Image | Question | Réponse | Pourquoi | Section |
 |---|---|---|---|---|---|---|---|
-| N3-42 | NUM | Main `QC QD` · Tableau `KH QH 7H 4C 2S` | Vos deux cartes : Q♣ Q♦ ; tableau de 5 cartes (river) : K♥ Q♥ 7♥ 4♣ 2♠. | Combien de combinaisons de deux Rois (combos K-K) vous battent ? | 3 | Il reste 3 rois. | C5.2 |
-| N3-43 | NUM | Main `QC QD` · Tableau `KH QH 7H 4C 2S` | Vos deux cartes : Q♣ Q♦ ; tableau de 5 cartes (river) : K♥ Q♥ 7♥ 4♣ 2♠. | Combien de combinaisons de deux cœurs (combos) un adversaire peut-il avoir ? | 45 | 10 cœurs : 10 × 9 ÷ 2. | C5.2 |
+| N3-42 | NUM | Main `QC QD` · Tableau `KH QH 7H 4C 2S` | Vos deux cartes : Q♣ Q♦ ; tableau de 5 cartes (river) : K♥ Q♥ 7♥ 4♣ 2♠. | Combien de combinaisons de deux Rois vous battent ? | 3 | Il reste 3 rois. | C5.2 |
+| N3-43 | NUM | Main `QC QD` · Tableau `KH QH 7H 4C 2S` | Vos deux cartes : Q♣ Q♦ ; tableau de 5 cartes (river) : K♥ Q♥ 7♥ 4♣ 2♠. | Combien de combinaisons de deux cœurs un adversaire peut-il avoir ? | 45 | 10 cœurs : 10 × 9 ÷ 2. | C5.2 |
 | N3-44 | NUM | | | Après la river, vous voyez 7 cartes. Combien de cartes restent inconnues ? | 47 | 52 − 7. | C5.2 |
-| N3-45 | NUM | | | Sans aucune carte visible, combien de combinaisons (combos) existe-t-il pour une paire donnée, par exemple 8-8 ? | 6 | 4 × 3 ÷ 2. | C5.2 |
+| N3-45 | NUM | | | Sans aucune carte visible, combien de combinaisons existe-t-il pour une paire donnée, par exemple 8-8 ? | 6 | 4 × 3 ÷ 2. | C5.2 |
 
 ### Avantage de range (C5.3) — UTG a relancé, la BB a payé
 
@@ -475,7 +475,7 @@ image à lire, une décision. Pas de liste à réciter.
 | N5-17 | QCM | | | Contre un maniaque (large-agressif), avec une main moyenne, que faites-vous ? [Le laisser bluffer et payer · Le bluffer · Se coucher] | Le laisser bluffer et payer | Il mise et relance tout. | C5.4 |
 | N5-18 | NUM | | | Un joueur est serré si son VPIP est sous quel pourcentage ? | 25 | Large : au-dessus de 35 %. | C5.4 |
 | N5-19 | NUM | | | Un joueur est agressif si son AF (facteur d'agressivité) dépasse quelle valeur ? | 2,5 | Passif : sous 1,5. | C5.4 |
-| N5-20 | AUTO | | | Que signifie le sigle PFR ? | Preflop raise : part des mains relancées préflop | Avec VPIP et AF, les trois statistiques du début. | C5.4 |
+| N5-20 | AUTO | | | Que signifie le sigle PFR ? | Preflop raise : part des mains relancées avant le flop | Avec VPIP et AF, les trois statistiques du début. | C5.4 |
 
 ### Bankroll et tilt (C5.5, C5.6)
 
@@ -492,8 +492,8 @@ image à lire, une décision. Pas de liste à réciter.
 
 | ID | Type | Cartes | Image | Question | Réponse | Pourquoi | Section |
 |---|---|---|---|---|---|---|---|
-| N5-27 | QCM | |  | River, contre un large-passif (calling station) : vous avez top paire. Que faites-vous ? [Miser 3/4 du pot · Parole · Miser 1/4 du pot] | Miser 3/4 du pot | Il paie tout : valeur grosse. | C5.4 |
-| N5-28 | QCM | |  | River, contre un large-passif : votre tirage a raté. Que faites-vous ? [Bluffer · Parole] | Parole | On ne le bluffe jamais. | C5.4 |
+| N5-27 | QCM | |  | River, contre un large-passif (calling station) : vous avez top paire. Que faites-vous ? [Miser 3/4 du pot · Check · Miser 1/4 du pot] | Miser 3/4 du pot | Il paie tout : valeur grosse. | C5.4 |
+| N5-28 | QCM | |  | River, contre un large-passif : votre tirage a raté. Que faites-vous ? [Bluffer · Check] | Check | On ne le bluffe jamais. | C5.4 |
 | N5-29 | QCM | |  | Un serré-passif mise au turn ; vous avez top paire. Que faites-vous ? [Suivre · Se coucher] | Se coucher | Sa mise annonce deux paires ou mieux. | C5.4 |
 | N5-30 | QCM | |  | Un large-agressif mise au flop ; vous avez top paire. Que faites-vous ? [Relancer · Suivre · Se coucher] | Suivre | On le laisse bluffer et on paie jusqu'à la river. | C5.4 |
 | N5-31 | QCM | |  | Vous n'avez pas encore de profil pour cet adversaire. Quelles règles appliquez-vous ? [Celles du niveau 4 · Bluffer plus · Jouer plus serré] | Celles du niveau 4 | Profil inconnu : pas d'ajustement. | C5.4 |

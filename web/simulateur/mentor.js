@@ -110,7 +110,7 @@ export function judge(hand, action, advice, legal) {
       return out('défendable', r('C5.1', `${facts} : l'écart est faible, les deux choix se valent presque.`));
     }
     return action.type === 'call'
-      ? out('erreur', r('C5.1', `${facts} : il manque ${pts(-gap)}, ce call perd de l'argent en moyenne.`))
+      ? out('erreur', r('C5.1', `${facts} : il manque ${pts(-gap)}, payer perd de l'argent en moyenne.`))
       : out('erreur', r('C5.1', `${facts} : vous avez ${pts(gap)} de marge, payer est rentable.`));
   }
   if (f.equity !== undefined && (action.type === 'call' || action.type === 'fold')) {
@@ -120,7 +120,7 @@ export function judge(hand, action, advice, legal) {
       return out('défendable', r('C3.3', `${facts} : l'écart est faible, les deux choix se valent presque.`));
     }
     return action.type === 'call'
-      ? out('erreur', r('C3.3', `${facts} : il manque ${pts(-gap)}, ce call perd de l'argent en moyenne (C3.6).`))
+      ? out('erreur', r('C3.3', `${facts} : il manque ${pts(-gap)}, payer perd de l'argent en moyenne (C3.6).`))
       : out('erreur', r('C3.3', `${facts} : vous avez ${pts(gap)} de marge, suivre est rentable.`));
   }
   if ((advice.level ?? 0) >= 4) return judge4(action, a, f, advice, out, r);

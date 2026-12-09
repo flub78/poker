@@ -106,7 +106,7 @@ export function profileQuestion() {
     scene: (q) => h('div', {},
       h('p', { class: 'question' }, `Statistiques d'un adversaire sur ${q.hands} mains :`),
       h('p', { class: 'stats' }, h('strong', {}, `VPIP ${q.vpip} %`), ' · ', h('strong', {}, `PFR ${q.pfr} %`), ' · ', h('strong', {}, `AF ${num(q.af)}`)),
-      h('p', { class: 'meta' }, 'VPIP : part des mains jouées · PFR : part des mains relancées préflop · AF : agressivité après le flop.')),
+      h('p', { class: 'meta' }, 'VPIP : part des mains jouées · PFR : part des mains relancées avant le flop · AF : agressivité après le flop.')),
     ask: multiAsk([
       { name: 'profile', label: 'Profil', options: Object.entries(PROFILES).map(([value, p]) => ({ value, label: p.label })) },
       // ordre différent de celui des profils, pour que la position ne donne pas la réponse

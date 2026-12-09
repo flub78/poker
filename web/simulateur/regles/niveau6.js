@@ -147,7 +147,7 @@ export function niveau6Decision(hand, seat, legal) {
   }
   if (d.action.type === 'raise' && d.facts.motif === 'bluff') {
     return adjust('equilibre', { type: 'check' },
-      r('C6.1', `Mises équilibrées à la river : votre range a déjà assez de bluffs (${nBluffs} pour ${value} mises de valeur). Parole.`));
+      r('C6.1', `Mises équilibrées à la river : votre range a déjà assez de bluffs (${nBluffs} pour ${value} mises de valeur). Checkez.`));
   }
   return d;
 }
