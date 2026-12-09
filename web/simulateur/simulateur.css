@@ -1,6 +1,6 @@
 /* Simulateur de table (index.html#simulateur). Chargé par js/app.js à côté de css/style.css. */
 
-.sim { --rail: #6b4a2f; --seat-bg: #173f2d; --seat-human: #0f2e20; --active: #ffd54a; --win: #9be89b; }
+.sim { --rail: #6b4a2f; --seat-bg: #173f2d; --seat-human: #0f2e20; --active: #ffd54a; --win: #9be89b; --raise: #ff8a80; }
 
 .sim-settings { margin: 0 0 12px; }
 .sim-settings summary, .sim-totals summary { cursor: pointer; font-weight: 600; min-height: 32px; }
@@ -55,6 +55,8 @@
   position: absolute; padding: 1px 8px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
   background: #f4f1e8; color: #1f2328; transform: translate(-50%, -50%); white-space: nowrap;
 }
+.sim-bet.raise { background: var(--raise); box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.25); }
+.sim-raise-tag { display: inline-block; padding: 0 8px; border-radius: 999px; background: var(--raise); color: #1f2328; font-weight: 700; }
 .sim-bet-0 { left: 50%; top: 72%; }
 .sim-bet-1 { left: 22%; top: 66%; }
 .sim-bet-2 { left: 22%; top: 34%; }
@@ -216,3 +218,4 @@
 .sim-revue-main > summary::-webkit-details-marker { display: none; }
 .sim-revue-main > summary::before { content: '▸'; color: var(--accent); width: 1em; }
 .sim-revue-main[open] > summary::before { content: '▾'; }
+.sim-journal li.raise { font-weight: 700; }
