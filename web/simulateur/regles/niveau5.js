@@ -111,7 +111,7 @@ function postflop(hand, seat, legal) {
   // Personne n'a misé.
   if (headsUp && profs[0] === 'maniaque' && topOrBetter) {
     return adjust('maniaque', { type: 'check' },
-      r('C5.4', `Contre un large-agressif (maniaque), avec ${d.facts.text} : on fait parole et on le laisse miser.`));
+      r('C5.4', `Contre un large-agressif (maniaque), avec ${d.facts.text} : on checke et on le laisse miser.`));
   }
   const noBluff = profs.find((p) => p === 'station' || p === 'maniaque');
   if (profs.length && profs.every((p) => p === 'station') && topOrBetter && legal.raise) {
@@ -121,7 +121,7 @@ function postflop(hand, seat, legal) {
   }
   if (noBluff && d.action.type === 'raise' && ['bluff', 'semi-bluff'].includes(d.facts.motif)) {
     return adjust(noBluff, { type: 'check' },
-      r('C5.4', `Un adversaire ${NAMES[noBluff]} est dans le coup : on ne le bluffe pas. Parole.`));
+      r('C5.4', `Un adversaire ${NAMES[noBluff]} est dans le coup : on ne le bluffe pas. Checkez.`));
   }
   // Avantage de range (C5.3).
   const ctx = context(hand, seat);
@@ -130,7 +130,7 @@ function postflop(hand, seat, legal) {
     && d.action.type === 'check' && legal.raise) {
     d.facts.motif = topOrBetter ? 'valeur' : 'bluff';
     return adjust('avantage', { type: 'raise', to: betTo(1 / 3) },
-      r('C5.3', 'Flop à deux cartes hautes : il favorise la range du relanceur préflop. C-bet de 1/3 du pot avec toutes vos mains.'),
+      r('C5.3', 'Flop à deux cartes hautes : il favorise la range de celui qui a relancé avant le flop. Mise de continuation de 1/3 du pot avec toutes vos mains.'),
       r(null, `Soit ${bbText(betTo(1 / 3), hand.bb)}.`));
   }
   return d;

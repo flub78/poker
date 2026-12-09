@@ -20,7 +20,7 @@ export default {
   ],
   manual: [
     { id: 'solveur', text: 'J\'ai étudié au solveur les 5 situations les plus fréquentes de mon jeu (C6.2).' },
-    { id: 'entraineur', text: 'Mon score en mode entraîneur (GTO Wizard ou équivalent) dépasse 85 % sur les situations préflop.' },
+    { id: 'entraineur', text: 'Mon score en mode entraîneur (GTO Wizard ou équivalent) dépasse 85 % sur les situations d\'avant le flop.' },
     { id: 'revue', text: 'Je tiens ma revue de mains chaque semaine depuis 3 mois (C6.3).' },
     { id: 'gagnant', text: 'Je suis gagnant sur 30 000 mains ou 300 tournois à ma limite (C6.5).' },
   ],

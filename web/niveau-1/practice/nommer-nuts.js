@@ -99,7 +99,7 @@ export default {
             : h('div', { class: 'review-hand' },
               h('span', {}, 'Par exemple avec'), cardRow(example, 'xs'),
               h('span', {}, nuts.holes.length > 1
-                ? `· ${nf(nuts.holes.length)} combos sur ${nf(nuts.total)} font les nuts.`
+                ? `· ${nf(nuts.holes.length)} mains sur ${nf(nuts.total)} font les nuts.`
                 : `· c'est le seul combo sur ${nf(nuts.total)} qui fait les nuts.`))),
         done ? h('p', { class: 'series-end' }, `Série terminée : ${good} sur ${series}.`) : null,
         h('div', { class: 'practice-actions' }, btn));

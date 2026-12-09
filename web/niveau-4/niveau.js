@@ -20,8 +20,8 @@ export default {
       question: () => betReasonQuestion(), count: 10, series: 2, pass: 18,
     }),
     makeTest({
-      id: 'textures', code: 'Test 2', title: 'Texture du flop et taille de c-bet', competences: 'C4.2 à C4.4',
-      rule: '9 flops sur 10, texture et taille de c-bet justes',
+      id: 'textures', code: 'Test 2', title: 'Texture du flop et taille de la mise de continuation', competences: 'C4.2 à C4.4',
+      rule: '9 flops sur 10, texture et taille de mise justes',
       question: () => textureQuestion({ withSize: true }), count: 10, pass: 9,
     }),
   ],
@@ -39,10 +39,10 @@ export default {
     }),
     makePractice({
       id: 'textures', title: 'Textures de flop', competences: 'C4.2 à C4.4',
-      summary: 'Un flop au hasard : sec, humide, apparié ou monotone ? Et quelle c-bet ?',
+      summary: 'Un flop au hasard : sec, humide, apparié ou monotone ? Et quelle mise de continuation ?',
       settings: [{
         id: 'size', label: 'Questions', default: 'yes',
-        options: [{ value: 'yes', label: 'Texture et taille de c-bet' }, { value: 'no', label: 'Texture seulement' }],
+        options: [{ value: 'yes', label: 'Texture et taille de mise' }, { value: 'no', label: 'Texture seulement' }],
       }],
       count: 10,
       goal: 'Objectif du cours : 30 flops, soit 3 séries de 10.',

@@ -14,7 +14,7 @@ export const LEVELS = [
   { n: 1, title: 'Les règles', rank: 'Débutant', color: 'vert', ready: true },
   { n: 2, title: 'Éviter les grosses erreurs', rank: 'Élémentaire', color: 'bleu', ready: true },
   { n: 3, title: 'Les probabilités', rank: 'Intermédiaire', color: 'jaune', ready: true },
-  { n: 4, title: 'Après le flop', rank: 'Avancé', color: 'orange', ready: true },
+  { n: 4, title: 'Miser après le flop', rank: 'Avancé', color: 'orange', ready: true },
   { n: 5, title: 'Ranges et adaptation', rank: 'Expert', color: 'rouge', ready: true },
   { n: 6, title: 'Vers le GTO', rank: 'Maître', color: 'noir', ready: true },
 ];

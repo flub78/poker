@@ -71,7 +71,7 @@ export function calculLines(c, money = String) {
   if (c.needed === null) {
     lines.push({ code: 'C3.3', texte: 'Personne n\'a misé : rien à payer pour voir la carte suivante.' });
   } else {
-    lines.push({ code: 'C3.3', texte: `Équité requise : ${money(c.toCall)} à payer pour un pot de ${money(c.pot + c.toCall)} après votre call, soit ${pct(c.needed)}.` });
+    lines.push({ code: 'C3.3', texte: `Équité requise : ${money(c.toCall)} à payer pour un pot de ${money(c.pot + c.toCall)}, votre paiement compris, soit ${pct(c.needed)}.` });
     lines.push({ code: 'C3.3', texte: c.equity >= c.needed ? `${pct(c.equity)} ≥ ${pct(c.needed)} : assez d'équité pour suivre.` : `${pct(c.equity)} < ${pct(c.needed)} : pas assez d'équité pour suivre.` });
   }
   return lines;

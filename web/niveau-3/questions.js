@@ -86,7 +86,7 @@ export function callFoldQuestion({ street = 'mix' } = {}) {
         ? `Pot : ${q.pot}. L'adversaire mise ${q.bet}. Il reste la river ; il ne paiera rien de plus si vous touchez.`
         : `Pot : ${q.pot}. L'adversaire part à tapis : ${q.bet} à payer. Vous verrez le turn et la river.`),
       h('p', { class: 'meta' }, 'Il a une paire : si vous touchez votre tirage, vous gagnez ; sinon, vous perdez.')),
-    ask: choiceAsk([{ value: 'call', label: 'Suivre (call)' }, { value: 'fold', label: 'Se coucher (fold)' }]),
+    ask: choiceAsk([{ value: 'call', label: 'Suivre' }, { value: 'fold', label: 'Se coucher' }]),
     check: (q, v) => ({
       ok: v === q.action,
       body: h('div', {},
@@ -94,7 +94,7 @@ export function callFoldQuestion({ street = 'mix' } = {}) {
         h('p', {}, `Équité requise : ${q.bet} ÷ ${q.pot + 2 * q.bet} = ${pct(q.need, 1)}. `,
           h('strong', {}, q.action === 'call' ? 'Vous avez assez d\'équité : suivre est rentable.' : 'Pas assez d\'équité : se coucher.'))),
     }),
-    title: (q) => `${q.d.name} au ${streetLabel(q.d.street)}, pot ${q.pot}, mise ${q.bet} → ${q.action === 'call' ? 'call' : 'fold'}`,
+    title: (q) => `${q.d.name} au ${streetLabel(q.d.street)}, pot ${q.pot}, mise ${q.bet} → ${q.action === 'call' ? 'suivre' : 'se coucher'}`,
   };
 }
 
@@ -110,21 +110,21 @@ export function evQuestion() {
     },
     scene: (q) => h('p', { class: 'question' },
       `Vous payez ${q.call} pour gagner ${q.gain} (ce qu'il y a déjà au milieu). Votre équité : ${q.equity} %. `,
-      'Quelle est l\'EV de ce call ?'),
-    ask: numberAsk('EV du call', { unit: 'jetons', parse: parseNumber }),
+      'Combien payer rapporte-t-il en moyenne (espérance de gain) ?'),
+    ask: numberAsk('Espérance de gain', { unit: 'jetons', parse: parseNumber }),
     check(q, v) {
       const p = q.equity / 100;
       const ev = Math.round(q.ev * 10) / 10;
       return {
         ok: Math.abs(v - q.ev) <= 1,
         body: h('p', {},
-          `EV = ${num(p)} × ${q.gain} − ${num(Math.round((1 - p) * 100) / 100)} × ${q.call} = ${num(Math.round(p * q.gain * 10) / 10)} − ${num(Math.round((1 - p) * q.call * 10) / 10)} = `,
+          `Espérance = ${num(p)} × ${q.gain} − ${num(Math.round((1 - p) * 100) / 100)} × ${q.call} = ${num(Math.round(p * q.gain * 10) / 10)} − ${num(Math.round((1 - p) * q.call * 10) / 10)} = `,
           h('strong', {}, `${ev > 0 ? '+' : ''}${num(ev)}`),
-          ev > 0 ? ' : le call rapporte en moyenne.' : ev < 0 ? ' : le call coûte en moyenne.' : ' : le call ne rapporte rien en moyenne.',
+          ev > 0 ? ' : payer rapporte en moyenne.' : ev < 0 ? ' : payer coûte en moyenne.' : ' : payer ne rapporte rien en moyenne.',
           ' (Réponse acceptée à 1 jeton près.)'),
       };
     },
-    title: (q) => `Call ${q.call} pour ${q.gain}, équité ${q.equity} % → EV ${num(Math.round(q.ev * 10) / 10)}`,
+    title: (q) => `Payer ${q.call} pour ${q.gain}, équité ${q.equity} % → espérance ${num(Math.round(q.ev * 10) / 10)}`,
   };
 }
 

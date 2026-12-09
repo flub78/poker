@@ -30,12 +30,12 @@ const tests = [
     question: () => requiredQuestion({ mode: 'table' }), count: 6, pass: 6,
   }),
   makeTest({
-    id: 'call-fold', code: 'Test 3', title: 'Call ou fold en 10 secondes', competences: 'C3.2, C3.3',
+    id: 'call-fold', code: 'Test 3', title: 'Payer ou se coucher en 10 secondes', competences: 'C3.2, C3.3',
     rule: '18 décisions sur 20, en 2 séries de 10 (chronomètre facultatif : 10 secondes par décision)',
     question: () => callFoldQuestion(), count: 10, series: 2, pass: 18, limit: 10,
   }),
   makeTest({
-    id: 'ev', code: 'Test 4', title: 'Espérance de gain d\'un call', competences: 'C3.6',
+    id: 'ev', code: 'Test 4', title: 'Espérance de gain d\'une mise payée', competences: 'C3.6',
     rule: '4 calculs sur 5, à 1 jeton près',
     question: () => evQuestion(), count: 5, pass: 4,
   }),
@@ -50,7 +50,7 @@ const practices = [
     question: (s) => outsQuestion({ street: s.street }),
   }),
   makePractice({
-    id: 'cartes-flash', title: 'Cartes-flash : call ou fold', competences: 'C3.2, C3.3',
+    id: 'cartes-flash', title: 'Cartes-flash : payer ou se coucher', competences: 'C3.2, C3.3',
     summary: 'Un tirage et une mise : suivre ou se coucher. Objectif du cours : décider en moins de 10 secondes.',
     settings: [STREET, CHRONO],
     count: 10,
@@ -77,7 +77,7 @@ const practices = [
   }),
   makePractice({
     id: 'ev', title: 'Espérance de gain', competences: 'C3.6',
-    summary: 'Un call, un gain possible, une équité : calculez l\'EV.',
+    summary: 'Une mise à payer, un gain possible, une équité : calculez l\'espérance de gain.',
     count: 5,
     goal: 'Le test demande 4 calculs justes sur 5.',
     question: () => evQuestion(),
