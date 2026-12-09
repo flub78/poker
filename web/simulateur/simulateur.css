@@ -204,3 +204,15 @@
 .sim-totals .link-btn { display: block; margin: 4px 0; }
 .sim-draws { padding-left: 1.2em; display: grid; gap: 6px; }
 .sim-draws .sim-log-row { display: inline-flex; vertical-align: middle; }
+/* Revue d'une partie enregistrée (revue.js, page Profil) */
+.sim-revue-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 4px; }
+.sim-revue-main > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 4px 0; }
+.sim-revue-main .card.xs { width: 30px; }
+.sim-revue .sim-journal .card.xs { width: 38px; }
+.sim-revue-avis { margin: 4px 0 6px 1.2em; padding: 4px 10px; border-left: 3px solid var(--line); color: var(--ink, inherit); font-weight: normal; }
+.sim-revue-avis p { margin: 0 0 2px; }
+.sim-revue-avis .sim-reasons { margin: 0; padding-left: 1.2em; }
+.sim-revue-main > summary { list-style: none; }
+.sim-revue-main > summary::-webkit-details-marker { display: none; }
+.sim-revue-main > summary::before { content: '▸'; color: var(--accent); width: 1em; }
+.sim-revue-main[open] > summary::before { content: '▾'; }

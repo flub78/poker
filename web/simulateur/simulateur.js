@@ -11,8 +11,10 @@ import { newGame, startHand, replayHand, playBot, play, humanToAct, botToAct, ga
 import { evaluateGame, afText, pctText } from './evaluation.js';
 import { MIN_HANDS, profile } from './lecture.js';
 import { summarize, saveParty } from './historique.js';
+import { archiveHands } from './archive.js';
 import { decider, BOT_CHOICES, playLevel, isProfil, PROFILS, botLabel } from './bots.js';
 import { handLog } from './journal.js';
+import { journalList } from './journal-vue.js';
 import { judgeMove, actionLabel, VERDICTS } from './mentor.js';
 import { positions, bbText, potTotal } from './positions.js';
 import { calcul, calculLines, CALCUL_LEVEL } from './calcul.js';
@@ -364,24 +366,9 @@ export function renderSimulateur(main) {
 
   function journalPanel() {
     const lines = handLog(game.hand, game.players.map((p) => p.name), HUMAN, { showAll: settings.voirCartes });
-    // Une ligne avec cartes : son libellé (avant « : »), puis les cartes en miniature ; sur le
-    // tableau, les cartes de la rue en cours sont mises en avant. Le texte complet reste pour les
-    // lecteurs d'écran (aria-label).
-    const item = (l) => {
-      const cls = `sim-log-${l.kind}${l.seat === HUMAN ? ' you' : ''}`;
-      if (!l.cards) return h('li', { class: cls }, l.text);
-      const label = l.text.slice(0, l.text.indexOf(' : '));
-      const after = /\(([^)]*)\)$/.exec(l.text);
-      const old = l.kind === 'street' ? l.cards.length - l.newCards : 0;
-      return h('li', { class: `${cls} sim-log-cards`, 'aria-label': l.text },
-        h('span', { 'aria-hidden': 'true' }, `${label} :`),
-        h('span', { class: 'sim-log-row', 'aria-hidden': 'true' },
-          l.cards.map((c, k) => { const img = cardImg(c, 'xs'); if (k < old) img.classList.add('dim'); return img; })),
-        l.kind === 'hand' && after ? h('span', { class: 'sim-log-note', 'aria-hidden': 'true' }, after[1]) : null);
-    };
     return h('section', { class: 'sim-journal', 'aria-label': 'Journal de la main' },
       h('h2', {}, 'Journal de la main'),
-      h('ol', {}, lines.map(item)));
+      journalList(lines, HUMAN));
   }
 
   function totalsPanel() {
@@ -412,7 +399,7 @@ export function renderSimulateur(main) {
     // Une partie terminée est enregistrée une fois (page Profil).
     if (gameOver(game) && !game.saved) {
       game.saved = true;
-      saveParty(summarize(evaluateGame(game), game));
+      saveParty({ ...summarize(evaluateGame(game), game), ...archiveHands(game, HUMAN) });
     }
     render();
     window.scrollTo(0, 0);

@@ -1,6 +1,6 @@
 # Suggestions d'amélioration
 
-Mis à jour le 2026-12-09 (S-011 close : C3.7 passée en C5.2 ; avant : ajout de S-039 et S-040 ; ajout de S-038, faite pour les niveaux 2 à 6 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
+Mis à jour le 2026-12-09 (ajout de S-041, étapes 1 et 2 faites, et de S-042, refusée ; avant : S-011 close : C3.7 passée en C5.2 ; avant : ajout de S-039 et S-040 ; ajout de S-038, faite pour les niveaux 2 à 6 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
 bénéfice/coût. Statuts : proposée · acceptée · en cours · faite · reportée · refusée.
 Règles de tenue et commandes : voir [`strategie_suggestions.md`](../strategie_suggestions.md).
 
@@ -38,6 +38,8 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 | S-033 | Tutoriel | Renvoi vers l'aide-mémoire du niveau depuis « Règles du niveau N » | moyen | S | élevé | reportée (S-038) |
 | S-034 | Transverses | Vérifier que l'annexe Aide-mémoire et l'onglet Aide-mémoire de l'application donnent les mêmes chiffres | moyen | M | moyen | proposée |
 | S-035 | Tutoriel | Top paire : exemples et contre-exemples en C2.3, terme unique pour la paire servie, Réflexes sur la paire servie sous la carte haute | moyen | S | élevé | faite |
+| S-041 | Par fonctionnalité | Simulateur : historique des mains de chaque partie, revue dans le Profil, puis exports texte (journal français, format « hand history ») | élevé | M | élevé | en cours (étapes 1 et 2 faites) |
+| S-042 | Par fonctionnalité | Simulateur : enregistrer aussi les parties sans limite de mains ou interrompues | moyen | S | élevé | refusée |
 | S-031 | Tutoriel | Expliquer les lettres des cartes (A, K, Q, J, T) au niveau 1, où elles servent dès C1.1 | moyen | S | élevé | faite |
 | S-023 | Tutoriel | Renvoyer vers l'annexe « Grille des mains à colorier » là où le cours demande de colorier la grille | faible | S | élevé | faite |
 | S-011 | Tutoriel | Ajouter C3.7 à la grille d'auto-évaluation | faible | S | élevé | faite |
@@ -576,6 +578,36 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 - **Coûts** : S. Doc + `/publier-tutoriel`, lignes du CSV des Réflexes et leurs images.
 - **Rapport** : élevé.
 - **Premier pas** : le paragraphe d'exemples en C2.3.
+
+### S-041 · Historique des mains du simulateur
+- **Statut** : en cours (étapes 1 et 2 faites) · **Date** : 2026-12-09 · **Origine** : demande de l'utilisateur
+- **Proposition** : garder toutes les mains jouées, les revoir, les rejouer, les exporter en texte.
+  1. Enregistrer chaque main en peu de place (graine, bouton, tapis, actions, avis du mentor sur vos
+     coups) avec le résumé de la partie ; le moteur la reconstruit (`archive.js`). Faite. Les
+     actions sont gardées, pas seulement la graine : la main reste la même quand les règles des
+     bots changent.
+  2. Page Profil, « Voir » : les mains d'une partie et le journal de chacune, verdict par coup
+     (`revue.js`). Faite.
+  3. Exports texte, une main, une partie ou tout l'historique : le journal en français d'abord,
+     puis le format « hand history » des sites en ligne (lisible par les logiciels d'analyse).
+     Boutons « Rejouer cette partie » (graine) et « Rejouer cette main ». Relecture pas à pas sur
+     la table. Proposée.
+- **Bénéfices** : revoir ses erreurs après coup ; me soumettre une main ; sauvegarde.
+- **Coûts** : M en tout. Stockage : environ 80 octets par main sans erreur ; mains gardées pour les
+  50 dernières parties (`MAX_DETAIL`), retirées des plus anciennes si le stockage est plein.
+- **Rapport** : élevé.
+
+### S-042 · Enregistrer les parties sans limite ou interrompues
+- **Statut** : refusée · **Date** : 2026-12-09 · **Origine** : S-041
+- **Constat** : une partie n'est enregistrée que quand sa dernière main est jouée. Une partie
+  « Sans limite » ne l'est jamais ; une partie abandonnée (« Nouvelle partie », page quittée) non plus.
+- **Proposition** : enregistrer aussi, avec la mention « interrompue », une partie d'au moins
+  quelques mains quand on en commence une autre ou à l'évaluation demandée.
+- **Bénéfices** : « toutes les parties jouées » sont vraiment dans l'historique.
+- **Coûts** : S. Attention aux doublons (enregistrer une seule fois, mettre à jour ensuite).
+- **Rapport** : élevé.
+- **Décision** (2026-12-09) : refusée par l'utilisateur : on ne garde pas les parties interrompues.
+  Seules les parties terminées entrent dans l'historique.
 
 ## 6. Transverses
 

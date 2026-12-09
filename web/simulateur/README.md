@@ -16,7 +16,9 @@ SPR) ; niveaux 5 et 6 : pour l'instant les règles du niveau 4.
 | `partie.js` | Suite de mains : bouton qui tourne, 100 BB à chaque main ou tapis conservés (recave à zéro), gains cumulés, décisions jugées, mains rejouables (graine par main) |
 | `bots.js` | `decider(main, siège, niveau)` (niveau 2 à 4, ou un profil : `'rock'`, `'station'`, `'maniaque'`) → `{ action, raisons, facts }` : sert aux bots, à l'indice et au mentor |
 | `evaluation.js` | Évaluation de la partie : verdicts par joueur, coût des erreurs, VPIP, PFR, AF, profils (C5.4), commentaires |
-| `historique.js` | Parties terminées, gardées dans le navigateur ; page Profil |
+| `historique.js` | Parties terminées, gardées dans le navigateur (200 au plus ; leurs mains pour les 50 dernières) ; page Profil |
+| `archive.js` | Les mains d'une partie en peu de place (graine, bouton, tapis, actions, avis du mentor sur vos coups) ; `rebuildHand` les reconstruit avec le moteur |
+| `revue.js` | Page Profil, « Voir » : les mains d'une partie enregistrée, le journal de chacune et le verdict de chacun de vos coups |
 | `mentor.js` | `judge(main, coup, conseil, actions légales)` → verdict (conforme, défendable, erreur) et explications ; `judgeMove(main, coup, niveau, étape)` : un coup conforme aux règles d'un sous-niveau ou d'un niveau plus avancé compte conforme, « en avance » |
 | `regles/preflop.js` | Grille du niveau 2 (C2.2), tailles (C2.2, C2.3), cotes implicites des petites paires (C3.4) |
 | `regles/postflop.js` | Après le flop : schéma du niveau 2 (C2.3), outs et cote du pot au niveau 3 (C3.2, C3.3) |
@@ -29,6 +31,7 @@ SPR) ; niveaux 5 et 6 : pour l'instant les règles du niveau 4.
 | `regles/profils.js` | Bots à profil de C5.4, à exploiter : rock (serré-passif), calling station (large-passif), maniaque (large-agressif) |
 | `positions.js` | Positions (BTN, SB, BB, UTG, MP, CO), montants en BB |
 | `journal.js` | Le journal d'une main en français |
+| `journal-vue.js` | Son dessin (cartes en miniature), à la table et dans la revue |
 | `moteur/` | Les règles du jeu (ci-dessous) |
 
 Chaque raison porte le code de la compétence du cours (`C2.2`…) ; l'indice en fait un lien vers la

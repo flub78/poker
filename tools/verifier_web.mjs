@@ -9,6 +9,7 @@
 //     ou 3 pour un grand texte) ;
 //   - les liens internes du cours qui ne mènent à aucune page, section ou ligne du glossaire ;
 //   - les textes « null », « undefined » ou « NaN » affichés (valeur vide écrite telle quelle) ;
+//   - la revue d'une partie enregistrée (page Profil) : ses mains et le journal de l'une d'elles ;
 //   - le code de transfert (page Profil) : aller-retour entre deux navigateurs (profils distincts),
 //     fusion sans doublon, prénom repris, lien rouvert sans effet, code abîmé signalé.
 //
@@ -106,6 +107,31 @@ try {
     await page.eval(`[...document.querySelectorAll('button')].find((b) => b.textContent === 'Créer le lien')?.click()`);
     await wait(400);
     await check(t('#profil'));
+
+    // Profil : une partie enregistrée avec ses mains (jouée ici, l'humain suivant le conseil de
+    // son niveau), puis « Voir » et le journal d'une main où vous avez joué.
+    await page.eval(`(async () => {
+      const P = await import('./simulateur/partie.js');
+      const { decider } = await import('./simulateur/bots.js');
+      const { evaluateGame } = await import('./simulateur/evaluation.js');
+      const { summarize, saveParty, clearParties } = await import('./simulateur/historique.js');
+      const { archiveHands } = await import('./simulateur/archive.js');
+      const g = P.newGame({ seed: 7, humanLevel: 3, maxHands: 8 });
+      for (let i = 0; i < 8; i++) {
+        P.startHand(g);
+        while (!g.hand.done) P.play(g, decider(g.hand, g.hand.toAct, g.players[g.hand.toAct].level).action);
+      }
+      clearParties();
+      saveParty({ ...summarize(evaluateGame(g), g), ...archiveHands(g, P.HUMAN) });
+    })()`);
+    await open('#profil');
+    await page.eval(`document.querySelector('.sim-voir').click()`);
+    await page.waitFor(`document.querySelectorAll('.sim-revue-main').length === 8`);
+    await page.eval(`(() => { const d = [...document.querySelectorAll('.sim-revue-main')].at(-1); d.open = true; })()`);
+    await wait(300);
+    if (!await page.eval(`document.querySelector('.sim-revue-main[open] .sim-journal li') !== null`)) report(t('#profil'), 'revue d\'une partie : journal de la main absent');
+    await check(t('#profil (revue d\'une partie)'));
+    await page.eval(`localStorage.removeItem('poker.simulateur.parties')`);
 
     // Simulateur : la table au tour de l'humain, l'indice, puis la fin d'une main.
     await open('#simulateur');
