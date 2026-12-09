@@ -12,7 +12,8 @@ import { newHand, act, legalActions } from './moteur/table.js';
 import { decider } from './bots.js';
 import { judgeMove } from './mentor.js';
 import { costOf, judgeLevel, judgeStep } from './evaluation.js';
-import { positions } from './positions.js';
+import { positions, potTotal } from './positions.js';
+import { calcul, CALCUL_LEVEL } from './calcul.js';
 import { createReads } from './lecture.js';
 import { rng, int } from '../js/cards.js';
 
@@ -128,6 +129,9 @@ function record(game, action, meta) {
     hole: hand.seats[seat].hole.slice(), board: hand.board.slice(),
     human: j.human, advised: j.advised, verdict: j.verdict, why: j.why, raisons: j.raisons, level: j.level,
     avance: j.avance?.rules ?? null,
+    // Calculateur d'équité (calcul.js) : pour l'humain, à partir du niveau 3, au flop et au turn.
+    calcul: game.players[seat].human && game.players[seat].level >= CALCUL_LEVEL
+      ? calcul(hand.seats[seat].hole, hand.board, legal.toCall, potTotal(hand)) : null,
     ...costOf(hand, action, advice, legal), ...meta,
   });
 }

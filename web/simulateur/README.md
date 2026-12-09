@@ -20,7 +20,8 @@ SPR) ; niveaux 5 et 6 : pour l'instant les règles du niveau 4.
 | `mentor.js` | `judge(main, coup, conseil, actions légales)` → verdict (conforme, défendable, erreur) et explications ; `judgeMove(main, coup, niveau, étape)` : un coup conforme aux règles d'un sous-niveau ou d'un niveau plus avancé compte conforme, « en avance » |
 | `regles/preflop.js` | Grille du niveau 2 (C2.2), tailles (C2.2, C2.3), cotes implicites des petites paires (C3.4) |
 | `regles/postflop.js` | Après le flop : schéma du niveau 2 (C2.3), outs et cote du pot au niveau 3 (C3.2, C3.3) |
-| `regles/force.js` | Classe d'une main (forte, top paire, paire, rien) et outs |
+| `regles/force.js` | Classe d'une main (forte, top paire, paire, rien) et outs (`outCards` : la liste, carte par carte) |
+| `calcul.js` | Calculateur d'équité simplifié, à partir du niveau 3 : outs par sorte, outs sales, règle du 2 et du 4, équité requise. Affiché dans l'Indice et dans l'évaluation (« Vos tirages : le calcul ») seulement, pas en permanence |
 | `lecture.js` | Lecture des joueurs (C5.4) : VPIP, PFR, AF, profil après 30 mains ; tenue au fil de la partie (`game.reads`, `hand.reads`) |
 | `regles/niveau5.js` | Niveau 5 : ajustements par profil observé (C5.4), avantage de range (C5.3), paiement à la river selon la range (C5.1) ; le reste est le niveau 4 |
 | `regles/niveau6.js` | Niveau 6 : contre un inconnu, défense minimale (MDF, C6.1) et bluffs de river équilibrés ; sinon le niveau 5 |

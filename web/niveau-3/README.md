@@ -11,7 +11,7 @@ Le niveau 3 de l'application d'entraînement (`index.html#niveau-3`) fait passer
 | 3 · Call ou fold en 10 secondes | C3.2, C3.3 | 20 décisions, en 2 séries de 10 ; chronomètre facultatif (10 secondes par décision, une réponse plus lente compte faux) | 18 sur 20 |
 | 4 · Espérance de gain d'un call | C3.6 | 5 calls : montant, gain possible, équité ; calculer l'EV | 4 sur 5, à 1 jeton près |
 
-Le critère « réciter le tableau des équités requises » du cours devient le test 2, et « calculer l'EV d'un call sur papier » le test 4. Les duels préflop (C3.5) et les combos (C3.7) n'ont pas de test dans le cours.
+Le critère « réciter le tableau des équités requises » du cours devient le test 2, et « calculer l'EV d'un call sur papier » le test 4. Les duels préflop (C3.5) n'ont pas de test dans le cours. Le comptage des combos, ancienne section C3.7, est passé au niveau 5 (C5.2).
 
 Les questions sont générées à chaque essai. Un test est validé après **deux réussites à au moins 3 jours d'écart** ; le niveau est validé quand les 4 tests le sont.
 

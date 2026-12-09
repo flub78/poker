@@ -66,7 +66,8 @@ test('les encadrés « Pour aller plus loin » du doc deviennent des encadrés r
   const html = contenu.pages.map((p) => p.html).join('\n');
   assert.doesNotMatch(html, /<blockquote>\s*<p[^>]*><strong>Pour aller plus loin/, 'citation non convertie');
   const boxes = [...html.matchAll(/<details class="approfondir"[^>]*><summary>(.*?)<\/summary>\s*<div class="approfondir-body">(.*?)<\/div><\/details>/gs)];
-  assert.ok(boxes.length >= 5, `${boxes.length} encadrés`);
+  // 4 depuis le passage de C3.7 en C5.2 : son encadré « le comportement change tout » y est devenu le texte principal.
+  assert.ok(boxes.length >= 4, `${boxes.length} encadrés`);
   for (const [, summary, body] of boxes) {
     assert.match(summary, /^<span class="approfondir-label">Pour aller plus loin<\/span> — \S/);
     assert.ok(body.trim(), `encadré vide : ${summary}`);

@@ -80,7 +80,9 @@ export function evaluateGame(game) {
   const worst = decisions.filter((d) => d.seat === human.seat && d.verdict === 'erreur')
     .sort((a, b) => (b.ev ?? b.stake) - (a.ev ?? a.stake))
     .filter((d) => !seenHands.has(d.hand) && seenHands.add(d.hand)).slice(0, 3);
-  return { hands: hands.length, seed: game.seed, players, worst, comments: comments(human, players, game) };
+  // Vos coups avec tirage (calculateur d'équité, à partir du niveau 3 : partie.js, calcul.js).
+  const draws = decisions.filter((d) => d.seat === human.seat && d.calcul);
+  return { hands: hands.length, seed: game.seed, players, worst, draws, comments: comments(human, players, game) };
 }
 
 // Commentaires en phrases courtes : sur le joueur, puis une ligne par bot.

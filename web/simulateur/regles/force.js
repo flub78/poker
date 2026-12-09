@@ -26,48 +26,53 @@ export function handClass(hole, board) {
 }
 
 // Cartes qui donnent une quinte ou mieux grâce à vos cartes (tirages couleur et quinte), si vous
-// n'avez pas déjà une quinte. Renvoie { found: Set de clés de cartes, kinds: Set }.
+// n'avez pas déjà une quinte. Renvoie [{ card, kind }], kind : 'couleur' ou 'quinte'.
 function drawCards(hole, board) {
-  const found = new Set();
-  const kinds = new Set();
-  if (board.length >= 5) return { found, kinds };
+  const found = [];
+  if (board.length >= 5) return found;
   const seen = [...hole, ...board];
   const rest = deck().filter((c) => !seen.some((u) => sameCard(u, c)));
   if (evaluate(seen)[0] < CAT.STRAIGHT) {
     for (const c of rest) {
       const mine = evaluate([...seen, c]);
       if (mine[0] >= CAT.STRAIGHT && compare(mine, evaluate([...board, c])) > 0) {
-        found.add(`${c.r}${c.s}`);
-        kinds.add(mine[0] === CAT.FLUSH || mine[0] === CAT.STRAIGHT_FLUSH ? 'couleur' : 'quinte');
+        found.push({ card: c, kind: mine[0] === CAT.FLUSH || mine[0] === CAT.STRAIGHT_FLUSH ? 'couleur' : 'quinte' });
       }
     }
   }
-  return { found, kinds };
+  return found;
 }
 
 // Outs d'un vrai tirage (couleur, quinte) seulement : la mesure des règles du niveau 4
 // (« un tirage de 8 outs ou plus »).
-export const drawOuts = (hole, board) => drawCards(hole, board).found.size;
+export const drawOuts = (hole, board) => drawCards(hole, board).length;
 
-// Outs : cartes qui donnent une quinte ou mieux grâce à vos cartes (tirages couleur et quinte),
-// plus, si vous n'avez rien, les cartes qui apparient une carte haute (au-dessus du tableau),
-// et pour une paire servie sous le tableau, les 2 cartes du brelan. Renvoie { n, kinds }.
-export function outs(hole, board) {
-  if (board.length >= 5) return { n: 0, kinds: [] };
+// Liste des outs : cartes qui donnent une quinte ou mieux grâce à vos cartes (tirages couleur et
+// quinte), plus, si vous n'avez rien, les cartes qui apparient une carte haute (au-dessus du
+// tableau), et pour une paire servie sous le tableau, les 2 cartes du brelan.
+// Renvoie [{ card, kind }], kind : 'couleur', 'quinte', 'cartes hautes' ou 'brelan'.
+export function outCards(hole, board) {
+  if (board.length >= 5) return [];
   const seen = [...hole, ...board];
   const rest = deck().filter((c) => !seen.some((u) => sameCard(u, c)));
-  const { found, kinds } = drawCards(hole, board);
-  const key = (c) => `${c.r}${c.s}`;
+  const found = drawCards(hole, board);
+  const has = (c) => found.some((x) => sameCard(x.card, c));
   const { cls } = handClass(hole, board);
   const top = Math.max(...board.map((c) => c.r));
   const pocket = hole[0].r === hole[1].r;
   if (cls === 'rien' && !pocket && hole.every((c) => c.r > top)) {
-    for (const c of rest) if (hole.some((x) => x.r === c.r)) { found.add(key(c)); kinds.add('cartes hautes'); }
+    for (const c of rest) if (hole.some((x) => x.r === c.r) && !has(c)) found.push({ card: c, kind: 'cartes hautes' });
   }
   if (cls === 'paire' && pocket) {
-    for (const c of rest) if (c.r === hole[0].r) { found.add(key(c)); kinds.add('brelan'); }
+    for (const c of rest) if (c.r === hole[0].r && !has(c)) found.push({ card: c, kind: 'brelan' });
   }
-  return { n: found.size, kinds: [...kinds] };
+  return found;
+}
+
+// Outs : { n, kinds } (kinds dans l'ordre où ils apparaissent).
+export function outs(hole, board) {
+  const list = outCards(hole, board);
+  return { n: list.length, kinds: [...new Set(list.map((x) => x.kind))] };
 }
 
 // Force d'une main pour les règles du niveau 4 (C4.5, C4.6) :
