@@ -15,6 +15,7 @@ import { decider, BOT_CHOICES, playLevel, isProfil, PROFILS, botLabel } from './
 import { handLog } from './journal.js';
 import { judgeMove, actionLabel, VERDICTS } from './mentor.js';
 import { positions, bbText, potTotal } from './positions.js';
+import { calcul, calculLines, CALCUL_LEVEL } from './calcul.js';
 
 const KEY = 'poker.simulateur.v1';
 const STACKS_KEY = 'poker.simulateur.tapis.v1';   // tapis conservés entre les parties (partie.js, carry)
@@ -344,9 +345,21 @@ export function renderSimulateur(main) {
     return h('section', { class: 'sim-hint', 'aria-live': 'polite' },
       h('p', { class: 'sim-hint-title' }, `Indice (règles du niveau ${hint.rules}) : `, h('strong', {}, actionLabel(hint.action, game.hand, legal))),
       reasonList(hint.raisons),
+      calculPanel(legal),
       settings.humanLevel === 1 ? h('p', { class: 'meta' }, 'Au niveau 1, l\'indice applique le sous-niveau 2.0, « Le filet » : la liste UTG avant le flop, le schéma simple après. Le niveau 1 apprend les règles du jeu ; la stratégie commence au niveau 2.') : null,
       settings.humanLevel === 5 ? h('p', { class: 'meta' }, 'Niveau 5 : ajustements au profil observé de chaque adversaire (C5.4), avantage de range (C5.3), range adverse à la river (C5.1).') : null,
       settings.humanLevel === 6 ? h('p', { class: 'meta' }, 'Niveau 6 : contre un adversaire sans profil marqué, défense minimale (MDF) et bluffs de river équilibrés ; contre un profil marqué, les ajustements du niveau 5. Le solveur, lui, reste hors de l\'application (C6.2).') : null);
+  }
+
+  // Calculateur d'équité (règle du 2 et du 4), dans l'Indice seulement, à partir du niveau 3.
+  function calculPanel(legal) {
+    if (settings.humanLevel < CALCUL_LEVEL) return null;
+    const hand = game.hand;
+    const c = calcul(hand.seats[HUMAN].hole, hand.board, legal.toCall, potTotal(hand));
+    if (!c) return null;
+    return h('div', { class: 'sim-calcul' },
+      h('p', { class: 'sim-hint-title' }, h('strong', {}, 'Calcul'), ' (règle du 2 et du 4)'),
+      reasonList(calculLines(c, (x) => bbText(x, hand.bb))));
   }
 
   function journalPanel() {
@@ -429,6 +442,8 @@ export function renderSimulateur(main) {
         d.board.length ? [h('span', { class: 'sim-worst-label' }, 'Tableau'), h('span', { class: 'sim-log-row' }, d.board.map((c) => cardImg(c, 'xs')))] : null),
       h('p', {}, `Vous : ${d.human}. Le mentor : ${d.advised}.${d.mentor === 'confirmé' ? ' (Coup confirmé malgré l\'avis du mentor.)' : ''}`),
       reasonList(d.why),
+      d.calcul ? h('div', { class: 'sim-calcul' }, h('p', {}, h('strong', {}, 'Le calcul'), ' (règle du 2 et du 4)'),
+        reasonList(calculLines(d.calcul, bb))) : null,
       h('button', { class: 'btn secondary', onclick: () => replay(d.hand) }, 'Rejouer cette main')));
     const rows = ev.players.map((p) => h('tr', { class: p.human ? 'you' : '' },
       h('td', {}, p.name), h('td', {}, `${isProfil(p.level) ? PROFILS[p.level].nom : p.level} (jugé au ${p.judgedRules})`),
@@ -450,6 +465,16 @@ export function renderSimulateur(main) {
         h('h3', {}, 'Vos erreurs les plus coûteuses'),
         ev.worst.length ? h('ol', { class: 'sim-worst-list' }, worst) : h('p', {}, 'Aucune erreur : bravo.'),
         ev.worst.some((d) => d.ev === null) ? h('p', { class: 'meta' }, 'L\'espérance perdue ne se calcule que pour suivre ou jeter un tirage (C3.6), ou une paire face à une mise à la river au niveau 5 (C5.1) ; sinon, le montant indiqué est celui qui était en jeu.') : null,
+        ev.draws.length ? [
+          h('h3', {}, 'Vos tirages : le calcul'),
+          h('p', { class: 'meta' }, 'Chaque coup joué avec un tirage au flop ou au turn : outs, équité par la règle du 2 et du 4 (', coursLink('C3.2', 'C3.2'), '), équité requise face à une mise (', coursLink('C3.3', 'C3.3'), ').'),
+          h('ul', { class: 'sim-draws' }, ev.draws.map((d) => {
+            const c = d.calcul;
+            const need = c.needed === null ? 'rien à payer' : `${pctText(c.needed)} requis`;
+            return h('li', {},
+              h('strong', {}, `Main n° ${d.hand}`), ` · ${STREETS[d.street]} · `, h('span', { class: 'sim-log-row' }, d.hole.map((x) => cardImg(x, 'xs'))),
+              ` · ${c.outs} outs${c.sales.length ? ` (${c.propres} propres)` : ''}, environ ${pctText(c.equity)} pour ${need} · vous : ${d.human.charAt(0).toLowerCase() + d.human.slice(1)} (${VERDICTS[d.verdict].toLowerCase()}).`);
+          }))] : null,
         h('h3', {}, 'Tous les joueurs'),
         h('div', { class: 'table-wrap' }, h('table', { class: 'summary sim-eval-table' },
           h('thead', {}, h('tr', {}, ['Joueur', 'Niveau', 'Décisions', 'Conformes', 'Défendables', 'Erreurs', 'VPIP', 'PFR', 'AF', 'Profil', 'Gains'].map((t) => h('th', {}, t)))),

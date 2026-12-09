@@ -89,6 +89,7 @@
 .sim-hint-title { margin: 0 0 4px; }
 .sim-hint ul { margin: 0; padding-left: 1.2em; }
 .sim-hint .comp-code { font-weight: 700; }
+.sim-calcul { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--accent); }
 
 .sim-journal, .sim-totals { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 14px; margin: 0 0 12px; }
 .sim-journal ol { list-style: none; margin: 6px 0 4px; padding: 0; font-size: 0.92rem; }
@@ -201,3 +202,5 @@
 .sim-worst .card.xs, .sim-eval .card.xs { width: 38px; box-shadow: 0 0 0 1px var(--line); }
 .sim-replay { color: var(--warn); }
 .sim-totals .link-btn { display: block; margin: 4px 0; }
+.sim-draws { padding-left: 1.2em; display: grid; gap: 6px; }
+.sim-draws .sim-log-row { display: inline-flex; vertical-align: middle; }

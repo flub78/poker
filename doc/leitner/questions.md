@@ -340,15 +340,6 @@ image à lire, une décision. Pas de liste à réciter.
 | N3-40 | NUM | | | Vous payez 100 pour gagner 200, avec 25 % d'équité. Quelle est l'EV de votre call ? | −25 | 50 − 75. | C3.6 |
 | N3-41 | VF | | | Une décision rentable en moyenne (EV positive) peut perdre le coup joué. | Vrai | Elle rapporte en moyenne. | C3.6 |
 
-### Compter les combos (C3.7)
-
-| ID | Type | Cartes | Image | Question | Réponse | Pourquoi | Section |
-|---|---|---|---|---|---|---|---|
-| N3-42 | NUM | Main `QC QD` · Tableau `KH QH 7H 4C 2S` | Vos deux cartes : Q♣ Q♦ ; tableau de 5 cartes (river) : K♥ Q♥ 7♥ 4♣ 2♠. | Combien de combinaisons de deux Rois (combos K-K) vous battent ? | 3 | Il reste 3 rois. | C3.7 |
-| N3-43 | NUM | Main `QC QD` · Tableau `KH QH 7H 4C 2S` | Vos deux cartes : Q♣ Q♦ ; tableau de 5 cartes (river) : K♥ Q♥ 7♥ 4♣ 2♠. | Combien de combinaisons de deux cœurs (combos) un adversaire peut-il avoir ? | 45 | 10 cœurs : 10 × 9 ÷ 2. | C3.7 |
-| N3-44 | NUM | | | Après la river, vous voyez 7 cartes. Combien de cartes restent inconnues ? | 47 | 52 − 7. | C3.7 |
-| N3-45 | NUM | | | Sans aucune carte visible, combien de combinaisons (combos) existe-t-il pour une paire donnée, par exemple 8-8 ? | 6 | 4 × 3 ÷ 2. | C3.7 |
-
 ### Règles du niveau 3 — tirages et petites paires
 
 | ID | Type | Cartes | Image | Question | Réponse | Pourquoi | Section |
@@ -453,6 +444,15 @@ image à lire, une décision. Pas de liste à réciter.
 | N5-05 | QCM | Main `5H 4H` · Tableau `AC 8D 3S KH 2C` | Vos deux cartes : 5♥ 4♥ ; tableau de 5 cartes (river) : A♣ 8♦ 3♠ K♥ 2♣. | À la river, dans quelle catégorie de range classez-vous cette main ? [Forte · Moyenne · Bluff] | Forte | Piège : quinte A-2-3-4-5. | C5.1 |
 | N5-06 | QCM | Main `KS QS` · Tableau `AC 8D 3S KH 2C` | Vos deux cartes : K♠ Q♠ ; tableau de 5 cartes (river) : A♣ 8♦ 3♠ K♥ 2♣. | À la river, dans quelle catégorie de range classez-vous cette main ? [Forte · Moyenne · Bluff] | Moyenne | Paire de rois. | C5.1 |
 | N5-07 | VF | Tableau `AC 8D 3S KH` | Tableau de 4 cartes (turn) : A♣ 8♦ 3♠ K♥. | Un joueur serré relance UTG, mise le flop A-8-3, puis gros au turn K. Votre A9 est probablement devant. | Faux | Sa range : AK, AQ, brelans, peut-être AJ. | C5.2 |
+
+### Compter les combos (C5.2)
+
+| ID | Type | Cartes | Image | Question | Réponse | Pourquoi | Section |
+|---|---|---|---|---|---|---|---|
+| N3-42 | NUM | Main `QC QD` · Tableau `KH QH 7H 4C 2S` | Vos deux cartes : Q♣ Q♦ ; tableau de 5 cartes (river) : K♥ Q♥ 7♥ 4♣ 2♠. | Combien de combinaisons de deux Rois (combos K-K) vous battent ? | 3 | Il reste 3 rois. | C5.2 |
+| N3-43 | NUM | Main `QC QD` · Tableau `KH QH 7H 4C 2S` | Vos deux cartes : Q♣ Q♦ ; tableau de 5 cartes (river) : K♥ Q♥ 7♥ 4♣ 2♠. | Combien de combinaisons de deux cœurs (combos) un adversaire peut-il avoir ? | 45 | 10 cœurs : 10 × 9 ÷ 2. | C5.2 |
+| N3-44 | NUM | | | Après la river, vous voyez 7 cartes. Combien de cartes restent inconnues ? | 47 | 52 − 7. | C5.2 |
+| N3-45 | NUM | | | Sans aucune carte visible, combien de combinaisons (combos) existe-t-il pour une paire donnée, par exemple 8-8 ? | 6 | 4 × 3 ÷ 2. | C5.2 |
 
 ### Avantage de range (C5.3) — UTG a relancé, la BB a payé
 

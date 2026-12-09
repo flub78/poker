@@ -1,6 +1,6 @@
 # Suggestions d'amélioration
 
-Mis à jour le 2026-12-06 (ajout de S-039 et S-040 ; ajout de S-038, faite pour les niveaux 2 à 6 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
+Mis à jour le 2026-12-09 (S-011 close : C3.7 passée en C5.2 ; avant : ajout de S-039 et S-040 ; ajout de S-038, faite pour les niveaux 2 à 6 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
 bénéfice/coût. Statuts : proposée · acceptée · en cours · faite · reportée · refusée.
 Règles de tenue et commandes : voir [`strategie_suggestions.md`](../strategie_suggestions.md).
 
@@ -40,7 +40,7 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 | S-035 | Tutoriel | Top paire : exemples et contre-exemples en C2.3, terme unique pour la paire servie, Réflexes sur la paire servie sous la carte haute | moyen | S | élevé | faite |
 | S-031 | Tutoriel | Expliquer les lettres des cartes (A, K, Q, J, T) au niveau 1, où elles servent dès C1.1 | moyen | S | élevé | faite |
 | S-023 | Tutoriel | Renvoyer vers l'annexe « Grille des mains à colorier » là où le cours demande de colorier la grille | faible | S | élevé | faite |
-| S-011 | Tutoriel | Ajouter C3.7 à la grille d'auto-évaluation | faible | S | élevé | proposée |
+| S-011 | Tutoriel | Ajouter C3.7 à la grille d'auto-évaluation | faible | S | élevé | faite |
 | S-002 | Système | Remplacer le carnet PDF par la progression enregistrée dans l'application | élevé | M | moyen | proposée |
 | S-001 | Système | Remplacer le PDF du tutoriel par une version imprimable du site | élevé | S | élevé | faite |
 | S-005 | Par fonctionnalité | Lier chaque exercice et chaque test à sa section du cours | moyen | S | élevé | faite |
@@ -333,7 +333,7 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
   graphique) est corrigé dans le doc. Cours et PDF republiés.
 
 ### S-011 · Ajouter C3.7 à la grille d'auto-évaluation
-- **Statut** : proposée · **Date** : 2026-11-09 · **Origine** : réalisation de S-006
+- **Statut** : faite · **Date** : 2026-11-09 · **Origine** : réalisation de S-006
 - **Constat** : la section C3.7 « Compter les mains qui vous battent » existe dans le niveau 3, mais
   la grille s'arrête à C3.6.
 - **Proposition** : ajouter la ligne C3.7 à la grille du doc (et vérifier le carnet PDF).
@@ -341,7 +341,7 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 - **Coûts** : S. Une ligne du tableau.
 - **Rapport** : élevé.
 - **Premier pas** : ajouter la ligne dans le doc, puis `/publier-tutoriel`.
-- **Décision** :
+- **Décision** : la ligne C3.7 avait été ajoutée à la grille du doc. Le 2026-12-09, la section entière est passée au niveau 5, fondue dans C5.2 (« Peser la range : compter les combos ») : le niveau 3 ne s'en servait pas pour décider. La ligne C3.7 de la grille est supprimée ; C5.2 la couvre.
 
 ### S-028 · Réponses « en avance »
 - **Statut** : faite (commit « Réponses en avance : justes aux exercices et au mentor ») · **Date** : 2026-11-17 · **Origine** : question de l'utilisateur

@@ -121,3 +121,17 @@ test('en avance : au niveau 3, jouer comme le niveau 6 ne fait aucune erreur', (
   const ev = evaluateGame(playGame(newGame({ seed: 11, humanLevel: 3 }), six, 40));
   assert.equal(ev.players[HUMAN].counts.erreur, 0);
 });
+
+test('calculateur d\'équité : vos tirages dans l\'évaluation à partir du niveau 3, jamais avant', () => {
+  const g3 = playGame(newGame({ seed: 7, humanLevel: 3 }), calling, 30);
+  const ev = evaluateGame(g3);
+  assert.ok(ev.draws.length > 0);
+  for (const d of ev.draws) {
+    assert.equal(d.seat, HUMAN);
+    assert.ok(['flop', 'turn'].includes(d.street));
+    assert.ok(d.calcul.outs > 0 && d.calcul.equity > 0);
+  }
+  assert.ok(g3.decisions.filter((d) => d.seat !== HUMAN).every((d) => d.calcul === null));
+  const g2 = playGame(newGame({ seed: 7, humanLevel: 2 }), calling, 30);
+  assert.equal(evaluateGame(g2).draws.length, 0);
+});
