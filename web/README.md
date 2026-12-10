@@ -42,7 +42,7 @@ Le dossier `web/` est autonome : tous les chemins sont relatifs à `index.html`,
 rsync -av --delete web/ utilisateur@vps:/chemin/public_html/poker/
 ```
 
-La page est alors à `https://domaine/poker/`. Aucune configuration serveur particulière : des fichiers statiques suffisent. Les `.svg` doivent être servis en `image/svg+xml` et les `.js` en `text/javascript` (réglages par défaut de nginx et d'Apache).
+La page est alors à `https://domaine/poker/`. Des fichiers statiques suffisent, sauf pour la synchronisation entre appareils (page Profil) : `api/synchro.php` demande PHP 8.1 ou plus. Ses données vont dans `poker-synchro/`, à côté de la racine du site (hors de la partie publique, et hors de portée de `rsync --delete`), ou dans le dossier donné par la variable d'environnement `POKER_SYNCHRO_DIR`. À sauvegarder régulièrement. Les `.svg` doivent être servis en `image/svg+xml` et les `.js` en `text/javascript` (réglages par défaut de nginx et d'Apache).
 
 Ou, depuis la racine du dépôt : `bin/deploy.sh utilisateur@vps:/chemin/public_html/poker/` (ajouter `--dry-run` pour simuler). `index.html` charge `css/style.css?v=…` et `js/app.js?v=…` ; le script remplace ce numéro par le commit courant, pour que les navigateurs ne gardent pas l'ancienne version en cache. Pour les autres fichiers JavaScript, un rechargement forcé (Ctrl+Maj+R) peut être nécessaire.
 

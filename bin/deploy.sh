@@ -17,6 +17,9 @@
 #
 #   location ^~ /poker/ {
 #       index index.html;
+#       location ~ \.php$ {    # api/synchro.php : « ^~ » court-circuite la règle PHP du panneau ;
+#           proxy_pass ...;     # reprendre ici le proxy_pass (et ses en-têtes) du bloc « location / »
+#       }
 #       location ~* \.(?:html|js|mjs|css|json|csv|md)$ {
 #           expires epoch;      # Cache-Control: no-cache, revalidation par etag
 #       }
@@ -26,7 +29,9 @@
 #   }
 #
 # Vérifier : curl -sI https://flub78.net/poker/simulateur/simulateur.js | grep -i cache-control
-# (attendu : no-cache). « expires » plutôt que add_header, qui annulerait les en-têtes du parent (HSTS).
+# (attendu : no-cache). PHP : curl -s https://flub78.net/poker/api/synchro.php (attendu : du JSON,
+# {"erreur":"code de synchronisation absent ou mal formé"}, pas le code source).
+# « expires » plutôt que add_header, qui annulerait les en-têtes du parent (HSTS).
 
 set -euo pipefail
 

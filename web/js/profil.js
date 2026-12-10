@@ -2,6 +2,7 @@
 // pour tous les niveaux à la fois.
 //   - le prénom, commun à tout le site ;
 //   - le résumé des résultats par niveau ;
+//   - la synchronisation automatique entre appareils (js/synchro.js) ;
 //   - le code de transfert vers un autre appareil (envoyer, recevoir) ;
 //   - les parties jouées au simulateur (simulateur/historique.js) ;
 //   - la sauvegarde dans un fichier (exporter, importer), parties du simulateur et Réflexes compris ;
@@ -9,6 +10,7 @@
 //
 // Adresses : #profil                 la page
 //            #transfert/<code>       lien de transfert reçu : la page, avec le résumé de ce qui arrive
+//            #synchro/<code>         lien de synchronisation : relie cet appareil (après confirmation)
 //
 // Code de transfert : placé après le « # », le navigateur ne l'envoie jamais au serveur.
 // Format : « 1. » + base64url( deflate-raw( JSON ) ),
@@ -22,51 +24,17 @@
 // tentatives manquantes, rien n'est jamais remplacé ; pour le sous-niveau choisi, le plus récent l'emporte.
 import { levelBadge, levelDot } from './niveau-couleur.js';
 import { h, clear } from './dom.js';
-import { LEVELS } from './config.js';
-import { createStore, mergeData, getPlayerName, setPlayerName, compactAttempt, expandAttempt } from './storage.js';
+import { getPlayerName, setPlayerName, compactAttempt, expandAttempt } from './storage.js';
 import { requirements, levelProgress } from './validation.js';
-import { loadParties, mergeParties, clearParties } from '../simulateur/historique.js';
-import { loadAll as loadReflexes, mergeAll as mergeReflexes, resetAll as resetReflexes } from '../reflexes/stockage.js';
+import { loadParties, clearParties } from '../simulateur/historique.js';
+import { resetAll as resetReflexes } from '../reflexes/stockage.js';
 import { loadChoices, mergeStoredChoices, resetChoices } from './sous-niveaux.js';
+import { FILE_FORMAT } from './fusion.js';
+import { levels, mergeLevels, collectSave, applySave } from './resultats.js';
+import { syncState, syncNow, syncLink, link, unlink } from './synchro.js';
 
 const VERSION = '1';
-const FILE_FORMAT = 'poker-resultats';
 const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
-
-// Niveaux prêts : numéro, titre, définition (niveau-N/niveau.js) et magasin de résultats.
-async function levels() {
-  const out = [];
-  for (const l of LEVELS.filter((x) => x.ready)) {
-    try {
-      const def = (await import(`../niveau-${l.n}/niveau.js`)).default;
-      out.push({ n: l.n, title: l.title, def, store: createStore(def.storageKey) });
-    } catch { /* niveau illisible : ignoré */ }
-  }
-  return out;
-}
-
-// Fusionne { niveau: données } dans les résultats locaux ; apply = false : simple simulation.
-// Renvoie { rows: [{ n, received, added }], ignored: [niveaux inconnus ici] }.
-async function mergeLevels(byLevel, apply) {
-  const known = await levels();
-  const ignored = Object.keys(byLevel).filter((n) => !known.some((l) => String(l.n) === String(n)));
-  const rows = [];
-  for (const lvl of known) {
-    const incoming = byLevel[lvl.n];
-    if (!incoming) continue;
-    const received = Object.values(incoming.tests || {}).reduce((s, t) => s + (t.attempts?.length || 0), 0)
-      + Object.keys(incoming.manual || {}).length;
-    let added;
-    if (apply) {
-      added = lvl.store.merge(incoming);
-      if (added === false) throw new Error('le navigateur bloque l\'enregistrement (navigation privée ?)');
-    } else {
-      added = mergeData(lvl.store.exportData(), incoming).added;
-    }
-    rows.push({ n: lvl.n, received, added });
-  }
-  return { rows, ignored };
-}
 
 // ---------- code de transfert ----------
 
@@ -132,9 +100,7 @@ export const transferLink = (code) => `${location.origin}${location.pathname}#tr
 // ---------- fichier de sauvegarde ----------
 
 async function exportFile() {
-  const niveaux = {};
-  for (const lvl of await levels()) niveaux[lvl.n] = lvl.store.exportData();
-  const json = JSON.stringify({ format: FILE_FORMAT, version: 1, joueur: getPlayerName(), date: new Date().toISOString(), niveaux, simulateur: loadParties(), reflexes: loadReflexes(), sousNiveaux: loadChoices() }, null, 2);
+  const json = JSON.stringify({ ...(await collectSave()), date: new Date().toISOString() }, null, 2);
   const a = h('a', {
     href: URL.createObjectURL(new Blob([json], { type: 'application/json' })),
     download: `poker-resultats-${new Date().toISOString().slice(0, 10)}.json`,
@@ -145,22 +111,24 @@ async function exportFile() {
 }
 
 // Fichier complet (tous les niveaux) ou ancien export d'un seul niveau (reconnu à ses tests).
+// Renvoie une sauvegarde complète (fusion.js).
 async function readFile(text) {
   let data;
   try { data = JSON.parse(text); } catch { throw new Error('ce n\'est pas un fichier JSON'); }
-  if (data?.format === FILE_FORMAT && typeof data.niveaux === 'object') return { player: data.joueur || '', byLevel: data.niveaux, parties: data.simulateur || [], reflexes: data.reflexes || null, subLevels: data.sousNiveaux || null };
+  if (data?.format === FILE_FORMAT && typeof data.niveaux === 'object') return data;
   if (data && typeof data.tests === 'object') {
     const ids = Object.keys(data.tests);
     const lvl = (await levels()).find((l) => ids.length && ids.every((id) => l.def.tests.some((t) => t.id === id)));
     if (!lvl) throw new Error('fichier d\'un niveau non reconnu');
-    return { player: data.player || '', byLevel: { [lvl.n]: data } };
+    return { joueur: data.player || '', niveaux: { [lvl.n]: data } };
   }
   throw new Error('fichier non reconnu');
 }
 
 // ---------- la page ----------
 
-export async function renderProfil(main, code) {
+// code : code de transfert reçu ; syncCode : code de synchronisation reçu (#synchro/<code>).
+export async function renderProfil(main, code, syncCode = null) {
   clear(main);
   window.scrollTo(0, 0);
   main.append(...[
@@ -168,6 +136,7 @@ export async function renderProfil(main, code) {
     nameBlock(),
     await summaryBlock(),
     partiesBlock(),
+    syncBlock(syncCode),
     sendBlock(),
     receiveFormBlock(),
     fileBlock(),
@@ -214,7 +183,9 @@ async function summaryBlock() {
     h('div', { class: 'table-wrap' }, h('table', { class: 'summary' },
       h('thead', {}, h('tr', {}, h('th', {}, 'Niveau'), h('th', {}, 'Validés'), h('th', {}, 'Tentatives'), h('th', {}, 'Détail'))),
       h('tbody', {}, rows))),
-    h('p', { class: 'meta' }, 'Ils restent dans ce navigateur. Transférez-les ou sauvegardez-les ci-dessous pour ne pas les perdre.'));
+    h('p', { class: 'meta' }, syncState()
+      ? 'Ils sont synchronisés avec vos autres appareils reliés (voir ci-dessous).'
+      : 'Ils restent dans ce navigateur. Synchronisez-les, transférez-les ou sauvegardez-les ci-dessous pour ne pas les perdre.'));
 }
 
 // Les dernières parties du simulateur (simulateur/historique.js), les plus récentes en tête.
@@ -319,6 +290,100 @@ function receiveBlock(code) {
 
 const main = () => document.getElementById('app');
 
+// Synchronisation entre appareils (js/synchro.js). syncCode : code reçu par un lien #synchro/<code>.
+function syncBlock(syncCode) {
+  const box = h('section', { class: 'block sync-block' });
+  const fill = (...nodes) => { box.append(...nodes.filter(Boolean)); return box; };
+  const status = h('p', { class: 'meta', 'aria-live': 'polite' });
+  const when = (iso) => new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const report = ({ received, sent }) => {
+    const parts = [];
+    if (received) parts.push(`${plural(received, 'résultat')} reçu${received > 1 ? 's' : ''}`);
+    if (sent) parts.push(`${plural(sent, 'nouveauté')} envoyée${sent > 1 ? 's' : ''}`);
+    return parts.length ? `Synchronisé : ${parts.join(', ')}.` : 'Synchronisé : tout était déjà à jour.';
+  };
+  // Après une synchronisation : la page reprend les résultats reçus.
+  const run = async (action, button) => {
+    if (button) button.disabled = true;
+    status.textContent = 'Synchronisation…';
+    try {
+      const out = await action();
+      await renderProfil(main());
+      const fresh = main().querySelector('.sync-block .meta[aria-live]');
+      if (fresh) fresh.textContent = report(out);
+    } catch (err) {
+      status.textContent = `Échec de la synchronisation : ${err.message}.`;
+      if (button) button.disabled = false;
+    }
+  };
+
+  const intro = h('p', {}, 'Vos résultats (tests, critères cochés, parties du simulateur, Réflexes) passent par le serveur ',
+    'pour être les mêmes sur votre ordinateur et votre téléphone. La synchronisation ne fait qu\'ajouter : ',
+    'ce qui est fait sur un appareil arrive sur l\'autre, rien n\'est jamais effacé.');
+  const state = syncState();
+
+  if (syncCode && syncCode !== state?.code) {
+    const accept = h('button', { type: 'button', class: 'btn', onclick: (e) => run(() => link(syncCode), e.currentTarget) },
+      'Relier cet appareil');
+    history.replaceState(null, '', '#profil');      // le code quitte la barre d'adresse
+    box.classList.add('transfer-receive');
+    return fill(
+      h('h2', {}, 'Relier cet appareil'),
+      intro,
+      h('p', {}, state
+        ? 'Cet appareil est déjà relié à un autre groupe d\'appareils. En le reliant à celui-ci, ses résultats s\'ajoutent à ceux du nouveau groupe.'
+        : 'Les résultats de cet appareil s\'ajouteront à ceux de vos autres appareils, et inversement.'),
+      h('div', { class: 'practice-actions' }, accept,
+        h('button', { type: 'button', class: 'btn secondary', onclick: () => renderProfil(main()) }, 'Annuler')),
+      status);
+  }
+  if (syncCode) history.replaceState(null, '', '#profil');
+
+  if (!state) {
+    return fill(
+      h('h2', {}, 'Synchroniser mes appareils'),
+      intro,
+      h('p', {}, 'Activez-la ici, puis ouvrez sur l\'autre appareil le lien qui s\'affichera.'),
+      h('div', { class: 'practice-actions' },
+        h('button', { type: 'button', class: 'btn', onclick: (e) => run(() => link(), e.currentTarget) }, 'Activer la synchronisation')),
+      status);
+  }
+
+  const linkText = syncLink(state.code);
+  const field = h('textarea', { class: 'transfer-link', readonly: true, rows: 2, 'aria-label': 'Lien de synchronisation' });
+  field.value = linkText;
+  const copy = h('button', {
+    type: 'button', class: 'btn secondary',
+    onclick: async () => {
+      try { await navigator.clipboard.writeText(linkText); status.textContent = 'Lien copié.'; } catch {
+        field.select(); status.textContent = 'Lien sélectionné : copiez-le (Ctrl+C).';
+      }
+    },
+  }, 'Copier le lien');
+  const share = navigator.share ? h('button', {
+    type: 'button', class: 'btn secondary',
+    onclick: () => navigator.share({ title: 'Synchroniser mes résultats de poker', url: linkText }).catch(() => {}),
+  }, 'Partager…') : null;
+  status.textContent = state.error
+    ? `Dernier essai en échec : ${state.error}.`
+    : state.last ? `Dernière synchronisation : ${when(state.last)}.` : '';
+  return fill(
+    h('h2', {}, 'Synchroniser mes appareils'),
+    h('p', {}, h('strong', {}, 'Activée sur cet appareil. '),
+      'Elle se fait seule : à l\'ouverture du site, au retour sur l\'onglet, et après chaque nouveau résultat.'),
+    h('div', { class: 'practice-actions' },
+      h('button', { type: 'button', class: 'btn', onclick: (e) => run(() => syncNow({ announce: false }), e.currentTarget) }, 'Synchroniser maintenant')),
+    status,
+    h('h3', {}, 'Relier un autre appareil'),
+    h('p', {}, 'Ouvrez ce lien sur l\'autre appareil (envoyez-le-vous par e-mail ou message). Il donne accès à vos résultats : ne le publiez pas.'),
+    field,
+    h('div', { class: 'practice-actions' }, copy, share),
+    h('h3', {}, 'Arrêter'),
+    h('p', { class: 'meta' }, 'Délier cet appareil : ses résultats restent ici, et ceux déjà envoyés restent sur le serveur et sur vos autres appareils.'),
+    h('div', { class: 'practice-actions' },
+      h('button', { type: 'button', class: 'btn secondary', onclick: () => { unlink(); renderProfil(main()); } }, 'Délier cet appareil')));
+}
+
 function sendBlock() {
   const out = h('div', {});
   const make = h('button', {
@@ -387,18 +452,13 @@ function fileBlock() {
     e.target.value = '';
     if (!file) return;
     try {
-      const got = await readFile(await file.text());
-      const done = await mergeLevels(got.byLevel, true);
-      if (!getPlayerName() && got.player) { setPlayerName(got.player); notify(); }
-      const added = done.rows.reduce((s, r) => s + r.added, 0) + (mergeParties(got.parties || []) || 0);
-      const suites = got.reflexes ? mergeReflexes(got.reflexes) : 0;
-      mergeStoredChoices(got.subLevels);
-      if (suites === false) throw new Error('le navigateur bloque l\'enregistrement (navigation privée ?)');
+      const { added, suites } = await applySave(await readFile(await file.text()));
       status.textContent = `${file.name} : ${plural(added, 'résultat')} ajouté${added > 1 ? 's' : ''} (ceux déjà présents sont conservés)`
         + (suites ? ` ; Réflexes : ${plural(suites, 'niveau')} repris (la progression la plus avancée est gardée).` : '.');
       const summary = main().querySelector('.summary')?.closest('.block');
       if (summary) summary.replaceWith(await summaryBlock());
       main().querySelector('.sim-parties')?.replaceWith(partiesBlock());
+      if (syncState()) syncNow().catch(() => {});      // les autres appareils en profitent
     } catch (err) {
       status.textContent = `Import impossible : ${err.message}.`;
     }
@@ -418,10 +478,13 @@ function resetBlock() {
   return h('section', { class: 'block' },
     h('h2', {}, 'Effacer'),
     h('p', {}, 'Efface les résultats de tous les niveaux, les parties du simulateur et la progression des Réflexes dans ce navigateur. Le prénom est conservé.'),
+    syncState() ? h('p', { class: 'meta' }, 'Cet appareil est synchronisé : il sera délié, sinon la synchronisation lui rendrait ses résultats. Le serveur et vos autres appareils les gardent.') : null,
     h('button', {
       type: 'button', class: 'btn danger',
       onclick: async () => {
-        if (!confirm('Effacer les résultats de tous les niveaux ? Cette action est définitive. Pensez à exporter avant.')) return;
+        const linked = syncState() ? '\n\nCet appareil sera aussi délié de la synchronisation (vos autres appareils et le serveur gardent les résultats).' : '';
+        if (!confirm(`Effacer les résultats de tous les niveaux dans ce navigateur ? Cette action est définitive. Pensez à exporter avant.${linked}`)) return;
+        unlink();
         for (const lvl of await levels()) lvl.store.reset();
         clearParties();
         resetReflexes();

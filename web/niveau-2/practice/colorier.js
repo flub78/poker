@@ -15,7 +15,7 @@ export default {
     { id: 'pos', label: 'Position', default: 'UTG',
       options: [
         { value: 'UTG', label: 'UTG et MP' },
-        { value: 'CO', label: 'CO et SB' },
+        { value: 'CO', label: 'CO, SB et BB (face à des limps)' },
         { value: 'BTN', label: 'BTN' },
       ] },
   ],
