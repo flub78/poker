@@ -13,6 +13,7 @@
 //            index.html#simulateur          le simulateur de table (voir simulateur/simulateur.js)
 //            index.html#profil              prénom, résultats, transfert, sauvegarde (voir js/profil.js)
 //            index.html#transfert/<code>    lien de transfert reçu : page Profil
+//            index.html#synchro/<code>      lien de synchronisation : page Profil, relier cet appareil
 // Sans niveau dans l'adresse, on reprend le dernier niveau ouvert (sinon le 1) ; sans onglet, le dernier
 // onglet ouvert de ce niveau (sinon Tests).
 import { h, clear } from './dom.js';
@@ -21,6 +22,7 @@ import { startApp, savedTab } from './shell.js';
 import { loadCours, coursPage, renderCours, renderPrint } from './cours.js';
 import { renderProfil } from './profil.js';
 import { getPlayerName } from './storage.js';
+import { startAutoSync } from './synchro.js';
 import { levelBadge, levelClass, levelLabel, setPageLevel, pageLevel } from './niveau-couleur.js';
 
 const LAST_KEY = 'poker.dernierNiveau';
@@ -154,12 +156,12 @@ async function show() {
   main.onclick = null;         // posé par la vue imprimable du cours
   if (/^#cours\b/.test(location.hash) && !coursToLevel()) { showCours(); return; }
   if (/^#simulateur\b/.test(location.hash)) { showSimulateur(); return; }
-  const profil = /^#(?:profil|transfert)(?:\/(.+))?$/.exec(location.hash);
+  const profil = /^#(profil|transfert|synchro)(?:\/(.+))?$/.exec(location.hash);
   if (profil) {
     renderHeader(null, 'Profil', 'profil');
     levelStyle(0, {}, 'simulateur/simulateur.css');      // revue des parties (simulateur/revue.js)
     loadCours().catch(() => {});                         // liens des codes C… dans les avis du mentor
-    renderProfil(main, location.hash.startsWith('#transfert/') ? profil[1] : null);
+    renderProfil(main, profil[1] === 'transfert' ? profil[2] : null, profil[1] === 'synchro' ? profil[2] : null);
     return;
   }
   const { level, tab, section } = parse();
@@ -186,4 +188,12 @@ window.addEventListener('niveau-travail', (e) => {
   if (lastHeader?.[2] === 'simulateur') renderHeader(lastHeader[0], lastHeader[1], 'simulateur', e.detail);
 });
 window.addEventListener('profil-change', () => { if (lastHeader) renderHeader(...lastHeader); });   // prénom modifié
+// Résultats reçus d'un autre appareil (js/synchro.js) : la page Profil les montre tout de suite ;
+// ailleurs (un test peut être en cours), ils paraissent à la page suivante.
+window.addEventListener('resultats-recus', () => { if (/^#profil$/.test(location.hash)) show(); });
+
+// Appareil synchronisé : on attend la première synchronisation (2 s au plus) avant d'afficher,
+// pour que la page montre déjà les résultats des autres appareils.
+const firstSync = startAutoSync();
+if (firstSync) await Promise.race([firstSync, new Promise((r) => { setTimeout(r, 2000); })]);
 show();

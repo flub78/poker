@@ -1,6 +1,6 @@
 # Suggestions d'amélioration
 
-Mis à jour le 2026-12-09 (ajout de S-041, étapes 1 et 2 faites, et de S-042, refusée ; avant : S-011 close : C3.7 passée en C5.2 ; avant : ajout de S-039 et S-040 ; ajout de S-038, faite pour les niveaux 2 à 6 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
+Mis à jour le 2026-12-10 (S-012 option B réalisée, en attente de déploiement ; avant : ajout de S-041, étapes 1 et 2 faites, et de S-042, refusée ; avant : S-011 close : C3.7 passée en C5.2 ; avant : ajout de S-039 et S-040 ; ajout de S-038, faite pour les niveaux 2 à 6 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
 bénéfice/coût. Statuts : proposée · acceptée · en cours · faite · reportée · refusée.
 Règles de tenue et commandes : voir [`strategie_suggestions.md`](../strategie_suggestions.md).
 
@@ -21,7 +21,7 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 | S-017 | Transverses | Réparer le contrôle « null / undefined / NaN affichés » du test de fumée, qui ne voyait rien | moyen | S | élevé | faite |
 | S-016 | Méthodes | Tests automatiques systématiques : `node --test` sur les modules purs, commande unique `bin/tester.sh` | élevé | S | élevé | faite |
 | S-015 | Par fonctionnalité | Simulateur de table à 6 : bots des niveaux 2 à 6, Indice, Mentor, évaluation des décisions | élevé | L | moyen | acceptée |
-| S-012 | Architecture | Garder les progrès d'un appareil à l'autre : code de transfert (A), puis petit serveur PHP + fichiers JSON (B) | élevé | S puis M | élevé | A faite, B proposée |
+| S-012 | Architecture | Garder les progrès d'un appareil à l'autre : code de transfert (A), puis petit serveur PHP + fichiers JSON (B) | élevé | S puis M | élevé | A faite, B faite (à déployer) |
 | S-014 | Tutoriel | Écrire dans le cours trois règles que l'application a dû fixer (c-bet sur flop apparié ou monotone, seuils des profils, catégories de range) | moyen | S | élevé | faite |
 | S-013 | Par fonctionnalité | Quiz préflop du niveau 2 en 2 séries de 10 (règle des 10 questions par série) | moyen | S | élevé | faite |
 | S-010 | Tutoriel | Corriger l'écart de VPIP du test du niveau 2 (18–26 % ou 12–20 %) | moyen | S | élevé | faite |
@@ -118,7 +118,7 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 ## 2. Architecture
 
 ### S-012 · Garder les progrès d'un appareil à l'autre
-- **Statut** : option A faite, option B proposée · **Date** : 2026-11-09 · **Origine** : question de l'utilisateur
+- **Statut** : options A et B faites (B à déployer) · **Date** : 2026-11-09 · **Origine** : question de l'utilisateur
 - **Constat** : les résultats ne vivent que dans un navigateur (`localStorage`). Changer de
   téléphone, d'ordinateur ou de navigateur fait tout perdre, sauf export JSON manuel par niveau.
   L'import remplaçait les données locales au lieu de les compléter.
@@ -150,6 +150,18 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
   son champ prénom et ses quatre boutons.
 
 ## 3. Méthodes de développement
+- **Décision B** : 2026-12-10, acceptée et réalisée, avec une exigence : la synchronisation ne
+  supprime jamais rien, elle ajoute à chaque appareil ce qui a été fait sur l'autre.
+  `web/api/synchro.php` (~100 lignes) ne fait que garder une sauvegarde par code, avec un numéro de
+  version : on n'écrit que sur la version lue (sinon 409, et le client recommence), 3 copies de
+  secours. La fusion est dans le navigateur (`web/js/fusion.js`, pure), jamais en double en PHP. On
+  envoie la fusion serveur + local, jamais la seule copie locale (le navigateur raccourcit l'historique
+  des parties). Code secret de 128 bits gardé dans `localStorage` (pas de cookie : le second appareil
+  le reçoit par un lien `#synchro/<code>`), fichier nommé par l'empreinte SHA-256 du code, dossier
+  `poker-synchro` à côté de la racine du site (hors de `rsync --delete`). Effacer ses résultats délie
+  l'appareil. Décocher un critère ne se propage pas : il revient à la synchronisation suivante.
+  Tests : `tests/synchro/` (fusion, protocole contre un faux serveur, API avec `php -S`), plus un
+  essai à deux navigateurs dans Chrome.
 
 ### S-004 · Une commande qui enchaîne toute la publication du tutoriel
 - **Statut** : faite · **Date** : 2026-11-09 · **Origine** : relecture de `CLAUDE.md`

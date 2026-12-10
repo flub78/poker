@@ -52,13 +52,20 @@ function write(list) {
 
 export const saveParty = (party) => write([...loadParties(), party]);
 
-// Ajoute les parties absentes ; renvoie leur nombre (false si l'écriture échoue).
-export function mergeParties(incoming) {
-  const list = loadParties();
+// Réunit deux listes de parties sans doublon, sans rien retirer (fonction pure).
+// Renvoie { list, added } : added compte les parties de incoming absentes de base.
+export function mergePartyLists(base, incoming) {
+  const list = Array.isArray(base) ? base.slice() : [];
   const seen = new Set(list.map(keyOf));
   const fresh = (Array.isArray(incoming) ? incoming : []).filter((p) => p && p.date && !seen.has(keyOf(p)) && seen.add(keyOf(p)));
-  if (!fresh.length) return 0;
-  return write([...list, ...fresh]) ? fresh.length : false;
+  return { list: [...list, ...fresh].sort((a, b) => a.date.localeCompare(b.date)), added: fresh.length };
+}
+
+// Ajoute les parties absentes ; renvoie leur nombre (false si l'écriture échoue).
+export function mergeParties(incoming) {
+  const { list, added } = mergePartyLists(loadParties(), incoming);
+  if (!added) return 0;
+  return write(list) ? added : false;
 }
 
 export function clearParties() {
