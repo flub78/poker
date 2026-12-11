@@ -1,6 +1,6 @@
 # Suggestions d'amélioration
 
-Mis à jour le 2026-12-10 (S-012 option B réalisée, en attente de déploiement ; avant : ajout de S-041, étapes 1 et 2 faites, et de S-042, refusée ; avant : S-011 close : C3.7 passée en C5.2 ; avant : ajout de S-039 et S-040 ; ajout de S-038, faite pour les niveaux 2 à 6 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
+Mis à jour le 2026-12-11 (S-039 et S-034 faites, ajout de S-043 ; avant : S-012 option B réalisée, en attente de déploiement ; avant : ajout de S-041, étapes 1 et 2 faites, et de S-042, refusée ; avant : S-011 close : C3.7 passée en C5.2 ; avant : ajout de S-039 et S-040 ; ajout de S-038, faite pour les niveaux 2 à 6 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
 bénéfice/coût. Statuts : proposée · acceptée · en cours · faite · reportée · refusée.
 Règles de tenue et commandes : voir [`strategie_suggestions.md`](../strategie_suggestions.md).
 
@@ -34,9 +34,10 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 | S-032 | Tutoriel | Annexe « Aide-mémoire » : une page de règles sans explication par niveau | élevé | S | élevé | faite |
 | S-038 | Tutoriel | Niveaux du cours : introduction sans jargon en tête, « Ce que vous devez retenir » en fin de chapitre | élevé | M | élevé | faite |
 | S-040 | Interface et parcours | Lien « Niveau suivant → » en bas de l'onglet Cours d'un niveau | moyen | S | élevé | proposée |
-| S-039 | Interface et parcours | Onglet « Aide-mémoire » dans chaque niveau, tiré de l'annexe du cours (le niveau 2 a déjà le sien) | moyen | S | élevé | proposée |
+| S-039 | Interface et parcours | Onglet « Aide-mémoire » dans chaque niveau, tiré de l'annexe du cours (le niveau 2 a déjà le sien) | moyen | S | élevé | faite |
 | S-033 | Tutoriel | Renvoi vers l'aide-mémoire du niveau depuis « Règles du niveau N » | moyen | S | élevé | reportée (S-038) |
-| S-034 | Transverses | Vérifier que l'annexe Aide-mémoire et l'onglet Aide-mémoire de l'application donnent les mêmes chiffres | moyen | M | moyen | proposée |
+| S-034 | Transverses | Vérifier que l'annexe Aide-mémoire et l'onglet Aide-mémoire de l'application donnent les mêmes chiffres | moyen | M | moyen | faite |
+| S-043 | Méthodes | Serveur local sans cache (`Cache-Control: no-cache`) pour le développement | faible | S | élevé | proposée |
 | S-035 | Tutoriel | Top paire : exemples et contre-exemples en C2.3, terme unique pour la paire servie, Réflexes sur la paire servie sous la carte haute | moyen | S | élevé | faite |
 | S-041 | Par fonctionnalité | Simulateur : historique des mains de chaque partie, revue dans le Profil, puis exports texte (journal français, format « hand history ») | élevé | M | élevé | en cours (étapes 1 et 2 faites) |
 | S-042 | Par fonctionnalité | Simulateur : enregistrer aussi les parties sans limite de mains ou interrompues | moyen | S | élevé | refusée |
@@ -210,6 +211,19 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 - **Décision** : 2026-11-09, acceptée et réalisée. `bin/deploy.sh <destination> [options rsync]`
   copie `web/`, remplace `?v=…` par le commit (suffixe `-modifie` si `web/` a des changements non
   commités), puis lance rsync. Essayé vers un dossier local ; pas encore vers le serveur.
+
+### S-043 · Serveur local sans cache
+- **Statut** : proposée · **Date** : 2026-12-11 · **Origine** : erreur « does not provide an export
+  named 'completerAide' » après la refonte de l'aide-mémoire
+- **Constat** : `python3 -m http.server` n'envoie pas de `Cache-Control`. Le navigateur peut garder
+  un ancien module importé (sans `?v=`) à côté d'un nouveau, et le niveau ne se charge plus jusqu'au
+  rechargement forcé.
+- **Proposition** : `bin/serveur.sh`, petit serveur Python qui sert `web/` avec
+  `Cache-Control: no-cache` ; `tools/chrome.mjs` peut le reprendre.
+- **Bénéfices** : plus de faux bogues dus au cache en développement.
+- **Coûts** : S.
+- **Rapport** : élevé.
+- **Premier pas** : sous-classe de `SimpleHTTPRequestHandler` qui ajoute l'en-tête.
 
 ### S-016 · Tests automatiques systématiques
 - **Statut** : faite · **Date** : 2026-11-10 · **Origine** : préparation du simulateur
@@ -540,7 +554,7 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
   commentaires du simulateur et de ses tests renvoient maintenant à l'annexe Aide-mémoire.
 
 ### S-039 · Un onglet « Aide-mémoire » dans chaque niveau
-- **Statut** : proposée · **Date** : 2026-12-06 · **Origine** : ajout de l'onglet « Cours » aux pages de niveau
+- **Statut** : faite · **Date** : 2026-12-06 · **Origine** : ajout de l'onglet « Cours » aux pages de niveau
 - **Constat** : chaque page de niveau a maintenant un onglet « Cours » (`renderLevelCours`, `web/js/cours.js`).
   Seul le niveau 2 a un onglet « Aide-mémoire » (`web/niveau-2/aide.js`) ; pour les niveaux 1 et 3 à 6,
   la fiche n'existe que dans l'annexe du cours (pages `aide-memoire-niveau-N`), vers laquelle renvoie
@@ -553,6 +567,10 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
   tous les onglets.
 - **Rapport** : élevé.
 - **Premier pas** : l'onglet pour le niveau 3.
+- **Décision** : 2026-12-11, demandée et réalisée (commit f62fda1) pour les niveaux 1 à 5 ; pas
+  d'onglet au niveau 6, dont l'annexe parle surtout d'études et de mesures. Différence avec la
+  proposition : le niveau 2 n'a plus d'onglet à part. Il affiche aussi l'annexe, plus la grille
+  coloriée (`completerAide`) ; ses tableaux générés depuis `strategy.js` (S-029) sont retirés.
 
 ### S-040 · Lien « Niveau suivant » en bas de l'onglet Cours
 - **Statut** : proposée · **Date** : 2026-12-06 · **Origine** : redirection des pages de niveau du cours vers l'onglet Cours
@@ -566,7 +584,7 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 - **Premier pas** : le lien « Niveau suivant ».
 
 ### S-034 · Une seule source pour les chiffres de l'aide-mémoire
-- **Statut** : proposée · **Date** : 2026-11-19 · **Origine** : S-032
+- **Statut** : faite · **Date** : 2026-11-19 · **Origine** : S-032
 - **Constat** : les grilles et seuils sont maintenant écrits trois fois : sections du cours, annexe
   Aide-mémoire, onglet Aide-mémoire de l'application (généré depuis `strategy.js`, S-029). Un changement
   de règle oublié dans l'annexe passera inaperçu.
@@ -576,6 +594,11 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 - **Coûts** : M. Analyse des tableaux HTML de l'annexe.
 - **Rapport** : moyen.
 - **Premier pas** : comparer la grille d'ouverture du niveau 2.
+- **Décision** : 2026-12-11, réalisée avec S-039 (commit f62fda1). L'onglet affiche maintenant
+  l'annexe : il n'y a plus que deux sources (cours et `strategy.js`).
+  `tests/existants/aide-memoire.test.js` compare les tableaux des familles et des relances de
+  l'annexe du niveau 2 aux listes de `strategy.js`. Pas encore couvert : les équités requises du
+  niveau 3.
 
 ### S-035 · Mieux expliquer la top paire
 - **Statut** : faite (2026-11-19, commit à venir) · **Date** : 2026-11-19 · **Origine** : question de l'utilisateur (88 sur A♣ 6♥ J♦)
