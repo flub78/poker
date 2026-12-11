@@ -80,7 +80,8 @@ a.level-link:focus-visible { outline: 3px solid var(--felt-ink); outline-offset:
 .level-link.current { background: var(--felt-ink); color: var(--felt); border-color: var(--felt-ink); }
 .level-link.soon { opacity: 0.5; border-style: dashed; }
 @media print { .level-nav { display: none; } }
-@media (max-width: 560px) {
+/* Pastilles 1 à 6 sous 860 px : avec les libellés longs, la barre dépasse vers 840 px. */
+@media (max-width: 860px) {
   .level-nav-title { display: inline; }
   .level-nav .long { display: none; }
   .level-link { min-width: 36px; justify-content: center; padding: 0 8px; }
@@ -223,6 +224,13 @@ a.level-link:focus-visible { outline: 3px solid var(--felt-ink); outline-offset:
 }
 .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 .tab:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* Écran étroit : les cinq onglets ne tiennent pas sur une ligne (environ 480 px) ; on les empile,
+   l'onglet ouvert marqué à gauche. */
+@media (max-width: 600px) {
+  .tabs { flex-direction: column; gap: 0; border-bottom: 0; border-left: 1px solid var(--line); }
+  .tab { text-align: left; border-bottom: 0; border-left: 3px solid transparent; margin: 0 0 0 -1px; }
+  .tab[aria-selected="true"] { border-left-color: var(--accent); background: var(--accent-soft); }
+}
 
 /* exercices d'entraînement */
 .settings { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 16px 0 8px; }
@@ -457,8 +465,8 @@ a.level-link.current:hover { background: var(--felt-ink); }
   .cours-nav.bottom .cours-nav-mid { grid-row: 2; }
   .stairs li { margin-left: 0 !important; }
   .level-nav .level-nav-title { display: none; }   /* place libérée pour les boutons Cours et Profil */
-  .level-nav { gap: 4px; }
-  .level-nav ul { gap: 3px; }
+  .level-nav { gap: 4px; flex-wrap: wrap; }       /* très petit écran : Profil passe à la ligne */
+  .level-nav ul { gap: 3px; flex-wrap: wrap; }
   .level-link { min-width: 32px; padding: 0 6px; }
   .level-link.cours-link { margin-right: 3px; }
   .level-link.table-link { margin-right: 0; margin-left: 3px; }
