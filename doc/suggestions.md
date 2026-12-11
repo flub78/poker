@@ -1,6 +1,6 @@
 # Suggestions d'amélioration
 
-Mis à jour le 2026-12-11 (S-039 et S-034 faites, ajout de S-043 ; avant : S-012 option B réalisée, en attente de déploiement ; avant : ajout de S-041, étapes 1 et 2 faites, et de S-042, refusée ; avant : S-011 close : C3.7 passée en C5.2 ; avant : ajout de S-039 et S-040 ; ajout de S-038, faite pour les niveaux 2 à 6 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
+Mis à jour le 2026-12-11 (S-008 retirée : `bin/deploy.sh` supprimé ; avant : S-039 et S-034 faites, ajout de S-043 ; avant : S-012 option B réalisée, en attente de déploiement ; avant : ajout de S-041, étapes 1 et 2 faites, et de S-042, refusée ; avant : S-011 close : C3.7 passée en C5.2 ; avant : ajout de S-039 et S-040 ; ajout de S-038, faite pour les niveaux 2 à 6 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
 bénéfice/coût. Statuts : proposée · acceptée · en cours · faite · reportée · refusée.
 Règles de tenue et commandes : voir [`strategie_suggestions.md`](../strategie_suggestions.md).
 
@@ -51,7 +51,7 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 | S-007 | Méthodes | Test de fumée automatique : toutes les pages, sans erreur, contraste suffisant | moyen | S | élevé | faite |
 | S-003 | Système | Supprimer le texte de l'escalier des niveaux recopié dans le générateur | faible | S | moyen | faite |
 | S-006 | Par fonctionnalité | Grille d'auto-évaluation du cours remplie avec les résultats réels | moyen | M | moyen | faite |
-| S-008 | Méthodes | Numéro de version des fichiers (`?v=N`) calculé automatiquement | faible | S | moyen | faite |
+| S-008 | Méthodes | Numéro de version des fichiers (`?v=N`) calculé automatiquement | faible | S | moyen | faite, puis retirée |
 | S-009 | Autres projets | Générateur générique « Claude Doc → site à pages » | moyen | M | faible | faite en partie |
 
 ## 1. Système et organisation du projet
@@ -199,7 +199,7 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
   texte courant n'est pas mesuré, seulement celui des éléments interactifs.
 
 ### S-008 · Numéro de version des fichiers calculé automatiquement
-- **Statut** : faite · **Date** : 2026-11-09 · **Origine** : mise à jour de `style.css`
+- **Statut** : faite, puis retirée · **Date** : 2026-11-09 · **Origine** : mise à jour de `style.css`
 - **Constat** : `web/index.html` charge `style.css?v=6` et `app.js?v=5`, numéros à augmenter à
   la main ; les autres modules JavaScript n'en ont pas et peuvent rester en cache.
 - **Proposition** : un petit script de déploiement qui remplace `?v=…` par l'empreinte du
@@ -211,6 +211,11 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 - **Décision** : 2026-11-09, acceptée et réalisée. `bin/deploy.sh <destination> [options rsync]`
   copie `web/`, remplace `?v=…` par le commit (suffixe `-modifie` si `web/` a des changements non
   commités), puis lance rsync. Essayé vers un dossier local ; pas encore vers le serveur.
+- **Retrait** : 2026-12-11, `bin/deploy.sh` supprimé. La mise en ligne se fait par un script
+  générique qui recopie le dépôt GitHub, sans passer par ce script. Le cache est réglé côté serveur :
+  modèle nginx Hestia `sans-cache` (`expires epoch`), tous les fichiers en `no-cache`. Ça couvre aussi
+  les modules importés, que le `?v=` ne couvrait pas. Les `?v=` restés dans `web/index.html` sont
+  sans effet.
 
 ### S-043 · Serveur local sans cache
 - **Statut** : proposée · **Date** : 2026-12-11 · **Origine** : erreur « does not provide an export

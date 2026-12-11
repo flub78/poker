@@ -20,8 +20,10 @@
   Une modification qui n'apparaît pas dans le cours et dans le PDF n'est pas terminée.
 - **Pas de graphique (widget) dans le doc** : l'export HTML ne les contient pas. Utiliser un
   tableau ; le générateur sait dessiner un tableau en escalier (`escaliers` dans la configuration).
-- **Déploiement** : `bin/deploy.sh <destination rsync>` (numéro de version des fichiers calculé
-  depuis le commit).
+- **Mise en ligne** : l'utilisateur la fait lui-même, avec un script générique qui recopie le dépôt
+  GitHub à un commit donné. Il suffit donc de pousser. Le serveur (Hestia, flub78.net) sert tous
+  les fichiers en `Cache-Control: no-cache` (modèle nginx `sans-cache`) : pas de numéro de version
+  à gérer.
 
 ## Tests automatiques
 

@@ -29,7 +29,6 @@ Méthode progressive d'apprentissage du Texas Hold'em No-Limit en 6 niveaux, du 
 | `tools/controle_bots.mjs` | Partie de contrôle du simulateur : chaque niveau de bot contre le précédent, mêmes cartes places inversées ; échec si un niveau perd nettement |
 | `tools/verifier_web.mjs` | Test de fumée de l'application : toutes les pages, thèmes clair et sombre ; erreurs, fichiers manquants, contraste |
 | `tools/chrome.mjs` | Serveur local et Chrome headless, communs aux deux scripts précédents (Node 22+, sans dépendance) |
-| [`bin/deploy.sh`](bin/deploy.sh) | Déploie `web/` avec rsync, numéro de version des fichiers tiré du commit |
 
 ## Les 6 niveaux
 
