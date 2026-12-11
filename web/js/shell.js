@@ -12,7 +12,8 @@
 //   practices: [...],                  exercices (modules { id, title, competences, summary, settings, create })
 //   manual: [{ id, text }],            critères vérifiés à la table (moyennes, durées, volume de jeu) :
 //                                        cases à cocher, enregistrées avec leur date
-//   extraTabs: [{ id, label, render(main) }],   onglets en plus, après « Exercices »
+//   aide: { completer(body)? },        onglet Aide-mémoire : l'annexe du cours pour ce niveau (facultatif) ;
+//                                        completer ajoute à la page ce que l'annexe ne peut pas montrer
 //   testsNote: nœud ou texte affiché sous l'introduction des tests (facultatif)
 //   css: 'style.css'                   feuille de style du niveau (facultatif, lue par app.js)
 // }, 'exercices')
@@ -21,7 +22,7 @@ import { rng, newSeed } from './cards.js';
 import { CONFIG } from './config.js';
 import { createStore, loadTimedTests, setTimedTest } from './storage.js';
 import { requirements, levelProgress } from './validation.js';
-import { reviewLinks, levelCompetences, competenceNames, renderLevelCours } from './cours.js';
+import { reviewLinks, levelCompetences, competenceNames, renderLevelCours, renderLevelAide } from './cours.js';
 import { subLevelsOf, currentSubLevel, setSubLevel, subLevelLabel } from './sous-niveaux.js';
 
 const STATE_LABEL = {
@@ -58,7 +59,7 @@ export function savedTab(level) {
   try { return localStorage.getItem(tabKey(level)); } catch { return null; }   // stockage bloqué
 }
 
-export function startApp({ level, storageKey, tests, practices, manual = [], extraTabs = [], testsNote = null }, startTab = 'tests', section = null) {
+export function startApp({ level, storageKey, tests, practices, manual = [], aide = null, testsNote = null }, startTab = 'tests', section = null) {
   const store = createStore(storageKey);
   // Tests chronométrés choisis par le joueur (case sur la carte du test), gardés d'une visite à
   // l'autre. Sans case cochée, pas de chronomètre : une réponse juste compte, quel que soit le temps.
@@ -73,7 +74,7 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
     { id: 'tests', label: 'Tests', hash: `${base}/tests`, view: dashboard },
     { id: 'exercices', label: 'Exercices', hash: `${base}/exercices`, view: exercisesHome },
     { id: 'reflexes', label: 'Réflexes', hash: `${base}/reflexes`, view: reflexesView },
-    ...extraTabs.map((t) => ({ id: t.id, label: t.label, hash: `${base}/${t.id}`, view: () => extraView(t) })),
+    ...(aide ? [{ id: 'aide', label: 'Aide-mémoire', hash: `${base}/aide`, view: aideView }] : []),
   ];
 
   function tabs(active) {
@@ -92,13 +93,20 @@ export function startApp({ level, storageKey, tests, practices, manual = [], ext
     try { localStorage.setItem(tabKey(level), tab); } catch { /* stockage bloqué */ }
   }
 
-  function extraView(t) {
+  // Aide-mémoire : ce qu'il faut faire dans chaque situation, sans explication (annexe du cours).
+  function aideView() {
     clear(main);
-    setHash(`${base}/${t.id}`);
-    main.append(tabs(t.id));
+    setHash(`${base}/aide`);
     const body = h('div', {});
-    main.append(body);
-    t.render(body);
+    main.append(tabs('aide'), body);
+    if (renderLevelAide(body, level)) {
+      aide.completer?.(body);
+      body.append(h('div', { class: 'practice-actions no-print' },
+        h('button', { type: 'button', class: 'btn secondary', onclick: () => window.print() }, 'Imprimer l\'aide-mémoire')));
+    } else {
+      body.append(h('p', { class: 'form-message' }, 'L\'aide-mémoire de ce niveau n\'a pas pu être chargé.'));
+    }
+    window.scrollTo(0, 0);
   }
 
   // Cours : la page du cours de ce niveau (js/cours.js), dans les onglets du niveau.

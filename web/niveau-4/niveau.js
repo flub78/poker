@@ -13,6 +13,7 @@ import { betReasonQuestion, textureQuestion, sprQuestion } from './questions.js'
 export default {
   level: 4,
   storageKey: 'poker.niveau4.v1',
+  aide: {},                         // onglet Aide-mémoire (annexe du cours)
   tests: [
     makeTest({
       id: 'raison', code: 'Test 1', title: 'Valeur, bluff ou aucune raison', competences: 'C4.1, C4.6',

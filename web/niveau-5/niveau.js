@@ -14,6 +14,7 @@ import { rangeQuestion, profileQuestion, bankrollQuestion } from './questions.js
 export default {
   level: 5,
   storageKey: 'poker.niveau5.v1',
+  aide: {},                         // onglet Aide-mémoire (annexe du cours)
   tests: [
     makeTest({
       id: 'range-river', code: 'Test 1', title: 'La range adverse à la river', competences: 'C5.1, C5.2',

@@ -15,7 +15,7 @@ Tout passe par `index.html` ; la partie après `#` choisit le niveau et l'onglet
 | `index.html#cours/niveau-2` | la page du cours du niveau 2 : ouvre l'onglet Cours du niveau (`#niveau-2/cours`, section comprise) |
 | `index.html#niveau-2/exercices` | l'onglet Exercices du niveau 2 |
 | `index.html#niveau-2/reflexes` | l'onglet Réflexes du niveau 2 : questions courtes en répétition espacée (voir « Réflexes » plus bas) |
-| `index.html#niveau-2/aide` | un onglet propre au niveau (ici l'Aide-mémoire) |
+| `index.html#niveau-2/aide` | onglet Aide-mémoire : l'annexe « Aide-mémoire — Niveau N » du cours (niveaux 1 à 5) |
 | `index.html#cours` | le cours : accueil et table des matières |
 | `index.html#cours/niveau-3` | une page du cours (`introduction`, `mode-d-emploi`, `niveau-1` à `niveau-6`, `grille`, `ressources`, `glossaire`) |
 | `index.html#cours/niveau-3/c3-7-compter-les-mains-qui-vous-battent` | une section d'une page du cours |
@@ -118,7 +118,8 @@ Le script s'arrête avec un message si le doc a changé de structure (grande par
      tests: [...],                     // épreuves
      manual: [{ id, text }],           // facultatif : critères vérifiés à la table, à cocher
      practices: [...],                 // exercices d'entraînement
-     extraTabs: [{ id, label, render(root) }],   // facultatif
+     aide: { completer(body) },        // facultatif : onglet Aide-mémoire (annexe du cours) ;
+                                       // completer, facultatif, ajoute ce que l'annexe ne montre pas
      testsNote: '…',                   // facultatif : texte sous l'introduction des tests
      css: 'style.css',                 // facultatif : relatif au dossier du niveau
    };

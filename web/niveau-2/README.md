@@ -46,7 +46,7 @@ niveau-2/
 ├── situations.js           génération et récit des situations, choix des mains près des limites
 ├── grid.js                 grille 13 × 13 affichée, à colorier, et sa correction
 ├── hand.js                 affichage d'une situation et des boutons de décision
-├── aide.js                 onglet Aide-mémoire (imprimable)
+├── aide.js                 grille coloriée ajoutée à l'onglet Aide-mémoire (annexe du cours)
 ├── exercises/
 │   ├── grille.js           test 1
 │   └── quiz.js             test 2
@@ -57,4 +57,4 @@ niveau-2/
     └── seuils.js           Seuils éclair
 ```
 
-Les listes sont écrites comme dans le tutoriel, dans `strategy.js` : si la grille C2.2 change, c'est le seul fichier à modifier, et les pourcentages de l'aide-mémoire se recalculent.
+Les listes sont écrites comme dans le tutoriel, dans `strategy.js` : si la grille C2.2 change, c'est le seul fichier du code à modifier (la grille coloriée et ses pourcentages se recalculent). Les tableaux de l'aide-mémoire viennent de l'annexe du cours : modifier aussi le doc ; `tests/existants/aide-memoire.test.js` signale tout écart entre l'annexe et `strategy.js`.

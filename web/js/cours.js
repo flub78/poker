@@ -343,6 +343,19 @@ export function renderLevelCours(container, n, sectionId = null) {
   return true;
 }
 
+// Onglet « Aide-mémoire » d'une page de niveau (js/shell.js) : l'annexe « Aide-mémoire — Niveau N » du
+// cours, telle quelle. Le doc reste la seule source de ces règles. Renvoie false si le cours n'a pas
+// cette annexe.
+export function renderLevelAide(container, n) {
+  const page = content?.pages.find((p) => p.id === `aide-memoire-niveau-${n}`);
+  if (!page) return false;
+  const body = h('article', { class: 'cours-body aide-memoire' });
+  body.innerHTML = page.html;   // contenu généré à partir du doc, pas de saisie utilisateur
+  decorateLevels(body);
+  container.append(body);
+  return true;
+}
+
 export function renderCours(main, pageId, sectionId) {
   main.onclick = null;
   delete document.body.dataset.coursPret;
