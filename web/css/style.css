@@ -493,7 +493,7 @@ a.level-link.current:hover { background: var(--felt-ink); }
   }
   .suit.red { color: #c62828; }
   body { font-size: 11pt; line-height: 1.45; background: #fff; }
-  .site-header, .site-footer, .cours-nav, .page-toc, .cours-practice, .no-print, .review-links, .grid-note { display: none !important; }
+  .site-header, .site-footer, .tabs, .cours-nav, .page-toc, .cours-practice, .no-print, .review-links, .grid-note { display: none !important; }
   .wrap { max-width: none; padding: 0; }
   .print-only { display: block; }
   .print-title { font-size: 22pt; font-weight: 700; margin: 0 0 6px; }

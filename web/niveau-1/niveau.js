@@ -13,6 +13,7 @@ import comparer from './practice/comparer.js';
 export default {
   level: 1,
   storageKey: 'poker.niveau1.v1',
+  aide: {},                         // onglet Aide-mémoire (annexe du cours)
   tests: [deroulement, classement, nuts, potAnnexe, comparaison],
   practices: [annonces, meilleureMain, comparer, nommerNuts],
 };

@@ -87,6 +87,7 @@ const practices = [
 export default {
   level: 3,
   storageKey: 'poker.niveau3.v1',
+  aide: {},                         // onglet Aide-mémoire (annexe du cours)
   tests,
   practices,
   testsNote: 'Une série pose 10 questions au plus. Les tests de 20 situations se passent en 2 séries de 10, '

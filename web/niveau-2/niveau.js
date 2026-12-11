@@ -6,7 +6,7 @@ import decision from './practice/decision.js';
 import positionMin from './practice/position-min.js';
 import colorier from './practice/colorier.js';
 import seuils from './practice/seuils.js';
-import { renderAide } from './aide.js';
+import { completerAide } from './aide.js';
 
 export default {
   level: 2,
@@ -14,7 +14,7 @@ export default {
   css: 'style.css',                 // relatif au dossier du niveau
   tests: [grille, quiz],
   practices: [decision, positionMin, colorier, seuils],
-  extraTabs: [{ id: 'aide', label: 'Aide-mémoire', render: renderAide }],
+  aide: { completer: completerAide },   // annexe du cours, plus la grille coloriée
   manual: [
     { id: 'vpip', text: 'Sur 500 mains, mon VPIP est entre 12 et 20 %.' },
     { id: 'limp', text: 'Sur ces 500 mains, je n\'ai fait aucun limp.' },
