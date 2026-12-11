@@ -60,6 +60,7 @@ body {
 .site-header { background: var(--felt); color: var(--felt-ink); padding: 24px 0 20px; margin-bottom: 24px; }
 .site-header h1 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
 .kicker { margin: 0 0 4px; opacity: 0.85; font-size: 0.9rem; }
+.header-author { margin: 4px 0 0; opacity: 0.85; font-size: 0.9rem; }
 
 .site-footer { color: var(--quiet); font-size: 0.85rem; padding: 32px 0; }
 .site-footer p { margin: 4px 0; }

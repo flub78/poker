@@ -4,6 +4,7 @@ export const CONFIG = {
   cardsPath: 'cartes/',
   cardBack: '1B',
   minDaysBetween: 3,              // écart minimal entre les deux réussites d'un test
+  author: 'Frédéric Peignot',     // auteur, affiché sous le titre de l'en-tête (comme la signature du cours)
 };
 
 // Les niveaux du programme. ready: true quand le dossier niveau-N/ contient niveau.js.

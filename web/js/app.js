@@ -17,7 +17,7 @@
 // Sans niveau dans l'adresse, on reprend le dernier niveau ouvert (sinon le 1) ; sans onglet, le dernier
 // onglet ouvert de ce niveau (sinon Tests).
 import { h, clear } from './dom.js';
-import { LEVELS } from './config.js';
+import { CONFIG, LEVELS } from './config.js';
 import { startApp, savedTab } from './shell.js';
 import { loadCours, coursPage, renderCours, renderPrint } from './cours.js';
 import { renderProfil } from './profil.js';
@@ -84,6 +84,7 @@ function renderHeader(level, title, current = level ? null : 'cours', work = lev
   clear(header).append(
     h('p', { class: 'kicker' }, 'Initiation au poker · Texas Hold\'em No-Limit'),
     h('h1', {}, level ? `Niveau ${level} : ${info.title.charAt(0).toLowerCase()}${info.title.slice(1)}` : title),
+    h('p', { class: 'header-author' }, CONFIG.author),
     ...(work ? [h('p', { class: 'header-level' }, levelBadge(work))] : []),   // append natif : pas de null
     h('nav', { class: 'level-nav', 'aria-label': 'Niveaux' },
       h('span', { class: 'level-nav-title' }, 'Niveaux'),
