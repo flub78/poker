@@ -11,8 +11,9 @@
 // Code : 22 caractères base64url (128 bits aléatoires, créés par le navigateur). Le fichier porte
 // l'empreinte SHA-256 du code, jamais le code. Les BACKUPS versions précédentes sont gardées.
 //
-// Dossier des données : variable d'environnement POKER_SYNCHRO_DIR, sinon « poker-synchro » à côté
-// de la racine du site (hors de la partie publique, et hors de la portée de rsync --delete).
+// Dossier des données : variable d'environnement POKER_SYNCHRO_DIR, sinon « poker-synchro » dans le
+// dossier « private » voisin de la racine du site s'il existe (Hestia : le seul endroit non public où
+// PHP peut écrire), sinon à côté de la racine. Toujours hors de la partie publique.
 // Refus de démarrer si le dossier est dans la racine publique.
 declare(strict_types=1);
 
@@ -34,7 +35,11 @@ function reply(int $status, array $body): never
 function dataDir(): string
 {
     $root = realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: '';
-    $dir = getenv('POKER_SYNCHRO_DIR') ?: ($root !== '' ? dirname($root) . '/poker-synchro' : '');
+    $dir = getenv('POKER_SYNCHRO_DIR') ?: '';
+    if ($dir === '' && $root !== '') {
+        $private = dirname($root) . '/private';
+        $dir = (@is_dir($private) ? $private : dirname($root)) . '/poker-synchro';
+    }
     if ($dir === '') reply(500, ['erreur' => 'dossier des données non configuré']);
     if (!is_dir($dir) && !@mkdir($dir, 0700, true)) reply(500, ['erreur' => 'dossier des données impossible à créer']);
     $dir = realpath($dir);

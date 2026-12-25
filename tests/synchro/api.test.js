@@ -3,7 +3,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdtempSync, readdirSync, rmSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, rmSync, readFileSync, mkdirSync, copyFileSync, chmodSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -71,4 +71,34 @@ test('contenu refusé : pas une sauvegarde, version absente, mauvaise méthode',
   assert.equal((await call('POST', { data: save() }, other)).status, 400);
   assert.equal((await call('PUT', { rev: 0, data: save() }, other)).status, 405);
   assert.equal((await call('GET', undefined, other)).status, 404, 'rien n\'a été écrit');
+});
+
+test('Hestia : dossier du domaine non inscriptible, open_basedir ; données dans private/', { skip: !hasPhp && 'PHP absent' }, async () => {
+  const domain = mkdtempSync(join(tmpdir(), 'poker-hestia-'));
+  const root = join(domain, 'public_html');
+  const priv = join(domain, 'private');
+  mkdirSync(join(root, 'api'), { recursive: true });
+  mkdirSync(priv);
+  copyFileSync(join(WEB, 'api', 'synchro.php'), join(root, 'api', 'synchro.php'));
+  chmodSync(domain, 0o551);
+  const env = { ...process.env };
+  delete env.POKER_SYNCHRO_DIR;
+  const port = PORT + 1000;
+  const url = `http://127.0.0.1:${port}/api/synchro.php`;
+  const php = spawn('php', ['-d', `open_basedir=${root}:${priv}`, '-S', `127.0.0.1:${port}`, '-t', root], { env, stdio: 'ignore' });
+  try {
+    let res;
+    for (let i = 0; i < 50 && !res; i++) {
+      try {
+        res = await fetch(url, { method: 'POST', headers: { 'X-Synchro-Code': CODE }, body: JSON.stringify({ rev: 0, data: save() }) });
+      } catch { await new Promise((r) => { setTimeout(r, 100); }); }
+    }
+    assert.ok(res, 'le serveur PHP démarre');
+    assert.deepEqual(await res.json(), { rev: 1 });
+    assert.ok(existsSync(join(priv, 'poker-synchro')));
+  } finally {
+    php.kill();
+    chmodSync(domain, 0o755);
+    rmSync(domain, { recursive: true, force: true });
+  }
 });
