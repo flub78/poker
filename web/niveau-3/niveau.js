@@ -21,13 +21,13 @@ const STREET = {
 const tests = [
   makeTest({
     id: 'outs', code: 'Test 1', title: 'Compter les outs', competences: 'C3.1',
-    rule: '20 situations de tirage sans erreur, en 2 séries de 10',
-    question: () => outsQuestion(), count: 10, series: 2, pass: 20,
+    rule: '18 situations de tirage sur 20, en 2 séries de 10',
+    question: () => outsQuestion(), count: 10, series: 2, pass: 18,
   }),
   makeTest({
     id: 'equites', code: 'Test 2', title: 'Tableau des équités requises', competences: 'C3.3',
-    rule: 'les 6 repères du tableau de C3.3, sans erreur (à 1 point près)',
-    question: () => requiredQuestion({ mode: 'table' }), count: 6, pass: 6,
+    rule: '5 des 6 repères du tableau de C3.3 (à 1 point près)',
+    question: () => requiredQuestion({ mode: 'table' }), count: 6, pass: 5,
   }),
   makeTest({
     id: 'call-fold', code: 'Test 3', title: 'Payer ou se coucher en 10 secondes', competences: 'C3.2, C3.3',
@@ -46,7 +46,7 @@ const practices = [
     id: 'outs', title: 'Compter les outs', competences: 'C3.1, C3.2',
     summary: 'Vos cartes et le tableau : combien d\'outs ? La correction montre les cartes et la règle du 2 et du 4.',
     settings: [STREET], count: 10,
-    goal: 'Le test demande 20 situations sans erreur : deux séries de 10 parfaites.',
+    goal: 'Le test demande 18 situations justes sur 20, en deux séries de 10.',
     question: (s) => outsQuestion({ street: s.street }),
   }),
   makePractice({
@@ -65,7 +65,7 @@ const practices = [
       options: [{ value: 'table', label: 'Repères du cours (1/4 de pot à 2 pots)' }, { value: 'free', label: 'Montants quelconques' }],
     }],
     count: 10,
-    goal: 'Le test demande les 6 repères du tableau sans erreur.',
+    goal: 'Le test demande 5 des 6 repères du tableau.',
     question: (s) => requiredQuestion({ mode: s.mode }),
   }),
   makePractice({

@@ -1,16 +1,19 @@
 // Test 2 : classement des mains (C1.3).
-// 10 mains, une de chaque combinaison, à nommer sans erreur.
+// 10 mains, une de chaque combinaison, à nommer ; une erreur au plus.
 import { h } from '../../js/dom.js';
 import { shuffle, cardRow } from '../../js/cards.js';
 import { CLASSES, className } from '../evaluator.js';
 import { build } from '../mains.js';
+
+const PASS = 9;
 
 export default {
   id: 'classement',
   code: 'Test 2',
   title: 'Classement des mains',
   competences: 'C1.3',
-  rule: '10 mains nommées sans erreur',
+  rule: `${PASS} mains bien nommées sur 10`,
+  pass: PASS,
 
   create(rand) {
     const hands = shuffle(CLASSES.map((c) => c.id), rand).map((id) => ({ id, cards: build(id, rand) }));
@@ -43,7 +46,7 @@ export default {
           };
         });
         const score = items.filter((it) => it.ok).length;
-        return { score, total: hands.length, passed: score === hands.length, items };
+        return { score, total: hands.length, passed: score >= PASS, items };
       },
     };
   },

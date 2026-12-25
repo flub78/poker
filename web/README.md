@@ -75,7 +75,7 @@ web/
 │   ├── niveau-couleur.js   code couleur des niveaux : pastilles, points, niveau de travail de la page (body data-niveau)
 │   ├── sous-niveaux.js     sous-niveaux cumulatifs (2.0 à 2.5) : thèmes de la banque, choix enregistré (poker.sousniveaux.v1)
 │   ├── cards.js            paquet, tirage reproductible (graine), affichage des cartes
-│   └── storage.js          historique des tentatives (localStorage), règle des 3 jours, fusion
+│   └── storage.js          historique des tentatives (localStorage), règle des 3 jours, scores rejugés au seuil actuel du test, fusion
 ├── reflexes/               onglet Réflexes de chaque niveau (répétition espacée, méthode Leitner)
 │   ├── banque/             banque exportée par mentor, déposée telle quelle (questions.csv, images/, banque.json)
 │   ├── banque.js           lecture du CSV au format mentor, verdict d'une réponse (module pur)

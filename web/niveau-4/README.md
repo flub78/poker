@@ -7,7 +7,7 @@ Le niveau 4 de l'application (`index.html#niveau-4`) : chaque mise a une raison,
 | Critère du cours | Dans l'application | Réussite |
 | --- | --- | --- |
 | Sur 20 mains revues, chaque mise a une raison nommée (valeur ou bluff) | **Test 1 · Valeur, bluff ou aucune raison** (C4.1, C4.6) : 20 situations générées, en 2 séries de 10 | 18 sur 20 |
-| Je classe 10 flops par texture et je donne la taille de c-bet adaptée | **Test 2 · Texture du flop et taille de c-bet** (C4.2 à C4.4) : 10 flops | 9 sur 10, texture et taille justes |
+| Je classe 10 flops par texture et je donne la taille de c-bet adaptée | **Test 2 · Texture du flop et taille de c-bet** (C4.2 à C4.4) : 10 flops | 8 sur 10, texture et taille justes |
 | Je planifie la turn avant de miser le flop sur 10 mains d'affilée | case à cocher (habitude de jeu) | — |
 | Sur 5 000 mains (ou 30 tournois), résultat au moins à l'équilibre | case à cocher (résultat réel) | — |
 

@@ -144,7 +144,7 @@ export function startApp({ level, storageKey, tests, practices, manual = [], aid
         h('select', { onchange: (e) => { setSubLevel(level, e.target.value); refresh(); } },
           list.map((s) => h('option', { value: s.code, selected: s.code === cur.code }, subLevelLabel(s))))),
       h('p', { class: 'meta' }, `Exercices, Réflexes et simulateur suivent la stratégie de l'étape ${cur.step} du cours `,
-        `(« Pour retenir la grille »), en reprenant les étapes précédentes. Passez à la suivante après 19 sur 20 à « Quelle décision ? ».`));
+        `(« Pour retenir la grille »), en reprenant les étapes précédentes. Passez à la suivante après 18 sur 20 à « Quelle décision ? ».`));
   }
 
   // Bouton vers le simulateur (index.html#simulateur), en tête des onglets Tests et Exercices.
@@ -160,7 +160,7 @@ export function startApp({ level, storageKey, tests, practices, manual = [], aid
   function dashboard() {
     clear(main);
     setHash(`${base}/tests`);
-    const reqs = requirements(tests, (id) => store.status(id));
+    const reqs = requirements(tests, (id, t) => store.status(id, t));
     const { done, total, ok } = levelProgress(reqs);
     const checked = manual.filter((m) => store.manualDate(m.id)).length;
     const levelOk = ok && checked === manual.length;
@@ -343,7 +343,7 @@ export function startApp({ level, storageKey, tests, practices, manual = [], aid
       ...(ex.limit ? { chrono: chrono ? ex.limit : 0 } : {}),
     };
     const saved = store.addAttempt(ex.id, attempt);
-    const st = store.status(ex.id);
+    const st = store.status(ex.id, ex);
 
     clear(main);
     window.scrollTo(0, 0);

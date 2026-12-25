@@ -140,10 +140,12 @@ export function createStore(storageKey) {
     },
 
     // État d'un test : 'none' | 'progress' | 'once' | 'validated'
-    status(testId) {
+    // pass (facultatif) : seuil actuel du test. Une tentative enregistrée quand le seuil était plus
+    // haut est rejugée d'après son score ; une réussite acquise n'est jamais retirée.
+    status(testId, { pass } = {}) {
       const list = attempts(testId);
       if (!list.length) return { state: 'none', count: 0 };
-      const passed = list.filter((a) => a.passed).sort((a, b) => a.date.localeCompare(b.date));
+      const passed = list.filter((a) => a.passed || (pass > 0 && a.score >= pass)).sort((a, b) => a.date.localeCompare(b.date));
       if (!passed.length) return { state: 'progress', count: list.length };
       const first = passed[0];
       const second = passed.find((a) => dayIndex(a.date) - dayIndex(first.date) >= CONFIG.minDaysBetween);

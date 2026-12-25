@@ -4,11 +4,11 @@ Le niveau 1 de l'application d'entraînement (`index.html#niveau-1`) fait passer
 
 | Test | Compétences | Contenu | Réussite |
 | --- | --- | --- | --- |
-| 1 · Déroulement d'une main | C1.1, C1.2 | Remettre les 6 étapes dans l'ordre + 5 questions tirées d'une banque de 10 | Tout juste |
-| 2 · Classement des mains | C1.3 | Nommer 10 mains, une par combinaison, tirées au hasard | 10 sur 10 |
+| 1 · Déroulement d'une main | C1.1, C1.2 | Remettre les 6 étapes dans l'ordre + 5 questions tirées d'une banque de 10 | Ordre juste et 4 questions sur 5 |
+| 2 · Classement des mains | C1.3 | Nommer 10 mains, une par combinaison, tirées au hasard | 9 sur 10 |
 | 3 · Trouver les nuts | C1.4 | 10 tableaux aléatoires, choisir la main qui fait les nuts parmi 4 | 9 sur 10 |
-| 4 · Pot annexe | C1.2 | Un joueur à tapis, calculer les pots et la répartition à l'abattage | 5 sur 5 |
-| 5 · Comparer deux mains | C1.3 | 10 paires de mains proches : combinaisons voisines (quinte ou couleur ?), même combinaison départagée (kicker, seconde paire, brelan du full, quinte A-2-3-4-5), parfois une égalité | 10 sur 10 |
+| 4 · Pot annexe | C1.2 | Un joueur à tapis, calculer les pots et la répartition à l'abattage | 4 sur 5, répartition juste |
+| 5 · Comparer deux mains | C1.3 | 10 paires de mains proches : combinaisons voisines (quinte ou couleur ?), même combinaison départagée (kicker, seconde paire, brelan du full, quinte A-2-3-4-5), parfois une égalité | 9 sur 10 |
 
 Les questions sont générées à chaque essai. Un test est validé après **deux réussites à au moins 3 jours d'écart** ; le niveau est validé quand les 5 tests le sont.
 

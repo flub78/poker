@@ -19,7 +19,7 @@ export default {
   id: 'decision',
   title: 'Quelle décision ?',
   competences: 'C2.1 à C2.3',
-  summary: 'Une position, deux cartes : relancer, suivre, checker, tapis ou se coucher, selon la stratégie de votre sous-niveau. Passez au suivant après 19 sur 20.',
+  summary: 'Une position, deux cartes : relancer, suivre, checker, tapis ou se coucher, selon la stratégie de votre sous-niveau. Passez au suivant après 18 sur 20.',
   settings: [
     { id: 'kind', label: 'Situations', default: 'all',
       options: [
@@ -102,7 +102,7 @@ export default {
     }
 
     function end() {
-      const passed = good >= length - 1;
+      const passed = good >= length - 2;   // 18 sur 20, comme le test 2
       const again = h('button', { type: 'button', class: 'btn', onclick: () => { n = 0; good = 0; early = 0; next(); } }, 'Nouvelle série');
       setTimeout(() => again.focus(), 0);
       root.replaceChildren(h('section', { class: `result ${passed ? 'ok' : 'ko'}` },
@@ -110,7 +110,7 @@ export default {
         early ? h('p', { class: 'meta' }, `Dont ${early} réponse${early > 1 ? 's' : ''} en avance, justes à un sous-niveau plus avancé.`) : null,
         h('p', {}, passed
           ? (step < FULL ? 'Sous-niveau réussi : passez au suivant.' : 'Grille maîtrisée : vous êtes prêt pour le test 2.')
-          : 'Il faut 19 sur 20 : relisez la grille de ce sous-niveau et refaites une série.'),
+          : 'Il faut 18 sur 20 : relisez la grille de ce sous-niveau et refaites une série.'),
         early >= 3 && step < FULL ? h('p', {}, 'Vous connaissez déjà une partie de la suite : essayez un sous-niveau plus avancé.') : null,
         h('div', { class: 'practice-actions' }, again)));
     }

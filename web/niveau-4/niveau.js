@@ -22,8 +22,8 @@ export default {
     }),
     makeTest({
       id: 'textures', code: 'Test 2', title: 'Texture du flop et taille de la mise de continuation', competences: 'C4.2 à C4.4',
-      rule: '9 flops sur 10, texture et taille de mise justes',
-      question: () => textureQuestion({ withSize: true }), count: 10, pass: 9,
+      rule: '8 flops sur 10, texture et taille de mise justes',
+      question: () => textureQuestion({ withSize: true }), count: 10, pass: 8,
     }),
   ],
   manual: [

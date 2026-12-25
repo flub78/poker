@@ -6,14 +6,17 @@
 // autres joueurs, il est exigé comme les autres. Les tentatives enregistrées ne changent jamais.
 //
 // requirements(tests, statusOf) → [{ test, status, required }], dans l'ordre de tests.
-// statusOf(id) : état d'un test (store.status), { state, second? } où second est la date ISO
+// statusOf(id, test) : état d'un test (store.status), { state, second? } où second est la date ISO
 // de la seconde réussite quand state vaut 'validated'.
+
+// Une erreur admise, sauf sur l'élément mandatory (rang dans oks), qui doit être juste.
+export const allowOneMiss = (oks, mandatory) => Boolean(oks[mandatory]) && oks.filter((ok) => !ok).length <= 1;
 
 // Minuit (heure locale) le jour since.
 const startOf = (since) => new Date(`${since}T00:00:00`).getTime();
 
 export function requirements(tests, statusOf) {
-  const status = new Map(tests.map((t) => [t.id, statusOf(t.id)]));
+  const status = new Map(tests.map((t) => [t.id, statusOf(t.id, t)]));
   return tests.map((test) => {
     let required = true;
     if (test.since) {

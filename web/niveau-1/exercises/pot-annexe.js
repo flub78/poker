@@ -2,6 +2,7 @@
 // Un joueur est à tapis ; calculer les pots et ce que reçoit chacun à l'abattage.
 import { h } from '../../js/dom.js';
 import { pick, shuffle } from '../../js/cards.js';
+import { allowOneMiss } from '../../js/validation.js';
 
 const NAMES = ['Alice', 'Bruno', 'Chloé', 'David', 'Emma', 'Farid', 'Gaëlle', 'Hugo'];
 
@@ -24,7 +25,7 @@ export default {
   code: 'Test 4',
   title: 'Pot annexe à 3 joueurs',
   competences: 'C1.2',
-  rule: '5 bonnes réponses sur 5 (la répartition finale compte pour une)',
+  rule: '4 bonnes réponses sur 5, dont la répartition finale (elle compte pour une)',
 
   create(rand) {
     const s = scenario(rand);
@@ -88,7 +89,7 @@ export default {
               h('p', { class: 'hint' }, explain)) },
         ];
         const score = items.filter((it) => it.ok).length;
-        return { score, total: items.length, passed: score === items.length, items };
+        return { score, total: items.length, passed: allowOneMiss(items.map((it) => it.ok), items.length - 1), items };
       },
     };
   },

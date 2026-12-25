@@ -213,7 +213,7 @@ async function fillGrid(body) {
       const def = (await import(`../niveau-${lvl.n}/niveau.js`)).default;
       const store = createStore(def.storageKey);
       // Un test facultatif pour ce joueur (js/validation.js) ne change pas ses compétences.
-      for (const { test: ex, status, required } of requirements(def.tests, (id) => store.status(id))) {
+      for (const { test: ex, status, required } of requirements(def.tests, (id, t) => store.status(id, t))) {
         if (required) tests.push({ level: lvl.n, code: ex.code, competences: competenceCodes(ex.competences), status });
       }
     } catch { /* niveau illisible : sa partie de la grille reste telle quelle */ }

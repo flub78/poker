@@ -2,6 +2,7 @@
 // Remettre les étapes dans l'ordre, puis répondre à 5 questions tirées d'une banque.
 import { h } from '../../js/dom.js';
 import { shuffle } from '../../js/cards.js';
+import { allowOneMiss } from '../../js/validation.js';
 
 const STEPS = [
   'Blinds : la petite et la grosse blind sont posées',
@@ -39,7 +40,7 @@ export default {
   code: 'Test 1',
   title: 'Déroulement d\'une main',
   competences: 'C1.1, C1.2',
-  rule: 'Ordre des étapes correct et 5 bonnes réponses sur 5',
+  rule: 'Ordre des étapes correct et 4 bonnes réponses sur 5',
 
   create(rand) {
     const order = shuffle(STEPS.map((_, i) => i), rand);
@@ -97,7 +98,7 @@ export default {
             body: qOk[qi] ? q.a : h('div', {}, h('div', {}, `Votre réponse : ${answers[qi]}`), h('div', { class: 'good' }, `Bonne réponse : ${q.a}`)),
           })),
         ];
-        return { score, total: 1 + questions.length, passed: score === 1 + questions.length, items };
+        return { score, total: 1 + questions.length, passed: allowOneMiss([orderOk, ...qOk], 0), items };
       },
     };
   },

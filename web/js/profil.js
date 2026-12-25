@@ -167,7 +167,7 @@ async function summaryBlock() {
   const rows = (await levels()).map((lvl) => {
     const data = lvl.store.exportData();
     const attempts = Object.values(data.tests).reduce((s, t) => s + (t.attempts?.length || 0), 0);
-    const reqs = requirements(lvl.def.tests, (id) => lvl.store.status(id));
+    const reqs = requirements(lvl.def.tests, (id, t) => lvl.store.status(id, t));
     const states = reqs.map((r) => r.status.state);
     const { done, total } = levelProgress(reqs);
     const manual = lvl.def.manual || [];

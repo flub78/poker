@@ -13,12 +13,15 @@ const CHOICES = [
 ];
 const choiceLabel = (v) => CHOICES.find((c) => c.value === v).label;
 
+const PASS = 9;
+
 export default {
   id: 'comparaison',
   code: 'Test 5',
   title: 'Comparer deux mains',
   competences: 'C1.3',
-  rule: '10 comparaisons justes sur 10',
+  rule: `${PASS} comparaisons justes sur 10`,
+  pass: PASS,
   since: '2026-11-14',
 
   create(rand) {
@@ -58,7 +61,7 @@ export default {
           };
         });
         const score = graded.filter((it) => it.ok).length;
-        return { score, total: items.length, passed: score === items.length, items: graded };
+        return { score, total: items.length, passed: score >= PASS, items: graded };
       },
     };
   },
