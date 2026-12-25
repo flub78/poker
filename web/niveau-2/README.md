@@ -19,6 +19,7 @@ Un test est validé après **deux réussites à au moins 3 jours d'écart**. Les
 | Position minimum | Deux cartes : à partir de quelle position les relance-t-on ? | Mains limites ou au hasard ; listes du sous-niveau |
 | Colorier la grille | Colorier de mémoire la liste d'une position, puis voir les cases oubliées et en trop | UTG et MP, CO et SB, BTN ; liste du sous-niveau (à l'étape 0, la liste UTG partout) |
 | Seuils éclair | Questions courtes : plus petite paire, plus petit As, mains à suivre face à une relance | Questions des étapes 0 au sous-niveau choisi |
+| Quelle règle ? | Une situation de table complète : choisir la règle qui s'applique, puis le coup. La correction sépare règle non reconnue et règle mal appliquée (`simulateur/exercice-regle.js`). | Liste du sous-niveau |
 
 ### Les sous-niveaux (étapes de mémorisation)
 

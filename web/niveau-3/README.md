@@ -26,6 +26,7 @@ L'onglet **Exercices** (`index.html#niveau-3/exercices`) : correction après cha
 | Équités requises | C3.3 | Une mise : quelle équité pour suivre ? | Repères du cours ou montants quelconques (à 2 points près) |
 | Duels préflop | C3.5 | Deux mains face à face : équité du favori (82, 74, 60 ou 55 %) | — |
 | Espérance de gain | C3.6 | Calculer l'EV d'un call (séries de 5) | — |
+| Quelle règle ? | C2.2, C2.3, C3.1 à C3.4 | Une situation de table complète, règles des niveaux 2 et 3 mélangées : la règle, puis le coup (`simulateur/exercice-regle.js`) | — |
 
 Le troisième exercice du cours, « annoncer mentalement outs et cote du pot pendant une session », se fait à la table.
 
@@ -39,7 +40,7 @@ Le troisième exercice du cours, « annoncer mentalement outs et cote du pot pen
 
 ```
 niveau-3/
-├── niveau.js      définition du niveau : 4 tests, 5 exercices
+├── niveau.js      définition du niveau : 4 tests, 6 exercices
 ├── questions.js   les questions (outs, équité requise, call ou fold, EV, duels)
 ├── draws.js       situations de tirage et outs exacts (évaluateur du niveau 1)
 └── odds.js        règle du 2 et du 4, chance exacte, équité requise, EV

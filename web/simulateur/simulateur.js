@@ -8,13 +8,14 @@ import { subLevelsOf, currentSubLevel, setSubLevel, subLevelLabel } from '../js/
 import { evaluate, describe } from '../niveau-1/evaluator.js';
 import { legalActions } from './moteur/table.js';
 import { newGame, startHand, replayHand, playBot, play, humanToAct, botToAct, gameOver, HUMAN, carry, carriedStacks } from './partie.js';
-import { evaluateGame, afText, pctText } from './evaluation.js';
+import { evaluateGame, annonceComments, afText, pctText } from './evaluation.js';
 import { MIN_HANDS, profile } from './lecture.js';
 import { summarize, saveParty } from './historique.js';
 import { archiveHands } from './archive.js';
 import { decider, BOT_CHOICES, playLevel, isProfil, PROFILS, botLabel } from './bots.js';
 import { handLog } from './journal.js';
 import { journalList } from './journal-vue.js';
+import { rulesFor, ruleById } from './annonce.js';
 import { judgeMove, actionLabel, VERDICTS } from './mentor.js';
 import { positions, bbText, potTotal } from './positions.js';
 import { calcul, calculLines, CALCUL_LEVEL } from './calcul.js';
@@ -28,7 +29,7 @@ const STREET_LABEL = { preflop: 'Préflop', flop: 'Flop', turn: 'Turn', river: '
 function loadSettings() {
   let last = 2;
   try { last = Number(localStorage.getItem('poker.dernierNiveau')) || 2; } catch { /* stockage bloqué */ }
-  const defaults = { humanLevel: Math.max(1, Math.min(6, last)), botLevels: [2, 3, 2, 3, 2], aide: 'indice', vitesse: 'normale', voirCartes: false, mains: 30, tapis: 'fixes', graine: '' };
+  const defaults = { humanLevel: Math.max(1, Math.min(6, last)), botLevels: [2, 3, 2, 3, 2], aide: 'indice', annonce: 'non', vitesse: 'normale', voirCartes: false, mains: 30, tapis: 'fixes', graine: '' };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
     return { ...defaults, ...saved };
@@ -58,6 +59,8 @@ export function renderSimulateur(main) {
   let timer = null;
   let hint = null;              // décision du bot pour l'humain, affichée par le bouton Indice
   let raiseTo = null;           // montant choisi avec le curseur
+  let annonce = null;           // règle annoncée pour le coup à jouer (réglage « J'annonce »)
+  let annonceNote = null;       // dernier coup annoncé, jugé : { annonce: { ok, regle } }
   let mentorNote = null;        // dernier avis du mentor, affiché dans la colonne des actions
   let mentorStats = null;       // décompte des verdicts de la partie (bilan)
   let view = 'table';           // 'table' ou 'evaluation'
@@ -86,6 +89,8 @@ export function renderSimulateur(main) {
     hint = null;
     raiseTo = null;
     mentorNote = null;
+    annonce = null;
+    annonceNote = null;
     update();
   }
 
@@ -112,11 +117,20 @@ export function renderSimulateur(main) {
     }
   }
 
+  // Réglage « J'annonce » : les règles proposées tant que le joueur n'a pas choisi (annonce.js) ;
+  // liste vide quand il peut agir.
+  const toAnnounce = () => (settings.annonce === 'oui' && annonce === null && humanToAct(game) ? rulesFor(settings.humanLevel, game.hand.street) : []);
+  function announce(id) {
+    annonce = id;
+    annonceNote = null;
+    render();
+  }
+
   // Coup du joueur. En mode Mentor, il est d'abord analysé : conforme, il est joué aussitôt ;
   // sinon une fenêtre explique l'écart et propose de confirmer, de jouer le coup du mentor ou
   // d'annuler.
   function humanPlay(action) {
-    if (!humanToAct(game) || root.querySelector('dialog[open]')) return;
+    if (!humanToAct(game) || root.querySelector('dialog[open]') || toAnnounce().length) return;
     if (settings.aide === 'mentor') {
       const { j, advice } = judgeMove(game.hand, action, settings.humanLevel, humanStep());
       if (j.verdict !== 'conforme') { mentorDialog(j, action, advice.action); return; }
@@ -128,7 +142,9 @@ export function renderSimulateur(main) {
   }
 
   function commit(action, meta) {
-    play(game, action, meta);
+    play(game, action, annonce ? { ...meta, annonce } : meta);
+    annonceNote = annonce ? game.decisions.at(-1) : null;
+    annonce = null;
     hint = null;
     raiseTo = null;
     update();
@@ -161,7 +177,7 @@ export function renderSimulateur(main) {
   }
 
   function showHint() {
-    if (!humanToAct(game) || settings.aide === 'sans') return;
+    if (!humanToAct(game) || settings.aide === 'sans' || toAnnounce().length) return;
     hint = decider(game.hand, HUMAN, settings.humanLevel, humanStep());
     render();
   }
@@ -185,7 +201,7 @@ export function renderSimulateur(main) {
     // append natif : il écrirait « null » pour un panneau absent, d'où le filtre.
     // Deux colonnes sur grand écran (simulateur.css) : la table à gauche ; actions, indice,
     // journal et bilan à droite. Sur petit écran, l'une sous l'autre.
-    const side = h('div', { class: 'sim-side' }, ...[actionsPanel(legal), mentorPanel(), hintPanel(), journalPanel(), totalsPanel()].filter(Boolean));
+    const side = h('div', { class: 'sim-side' }, ...[toAnnounce().length ? annoncePanel() : actionsPanel(legal), annonceNotePanel(), mentorPanel(), hintPanel(), journalPanel(), totalsPanel()].filter(Boolean));
     clear(root).append(
       settingsPanel(),
       h('div', { class: 'sim-layout' },
@@ -333,6 +349,24 @@ export function renderSimulateur(main) {
       hand.board.length ? h('p', { class: 'meta' }, `Votre main : ${describe(evaluate([...s.hole, ...hand.board]))}.`) : null);
   }
 
+  // Avant d'agir : quelle règle s'applique ? (touches 1 à 4)
+  function annoncePanel() {
+    return h('section', { class: 'sim-actions', 'aria-label': 'Votre annonce' },
+      h('p', { class: 'sim-annonce-title' }, h('strong', {}, 'À vous de parler. '), 'Quelle règle s\'applique ?'),
+      h('div', { class: 'sim-annonce' }, toAnnounce().map((r, k) => h('button', { class: 'btn secondary', onclick: () => announce(r.id) }, r.label, h('kbd', {}, String(k + 1))))));
+  }
+
+  // L'annonce en cours, puis son verdict une fois le coup joué. Sans aide : verdict à l'évaluation.
+  function annonceNotePanel() {
+    if (annonce && humanToAct(game)) return h('p', { class: 'meta' }, `Votre annonce : ${ruleById(annonce).label}.`);
+    const a = annonceNote?.annonce;
+    if (!a || settings.aide === 'sans') return null;
+    const r = ruleById(a.regle);
+    return h('div', { class: `sim-mentor-note ${a.ok ? 'conforme' : 'erreur'}`, 'aria-live': 'polite' },
+      h('p', {}, h('strong', {}, a.ok ? 'Annonce juste.' : 'Annonce fausse.'), a.ok ? '' : ' La règle était :'),
+      a.ok ? null : reasonList([{ code: r.code, texte: r.label }]));
+  }
+
   // Dernier avis du mentor sur votre coup.
   function mentorPanel() {
     if (!mentorNote || settings.aide !== 'mentor') return null;
@@ -420,6 +454,8 @@ export function renderSimulateur(main) {
     hint = null;
     raiseTo = null;
     mentorNote = null;
+    annonce = null;
+    annonceNote = null;
     update();
     window.scrollTo(0, 0);
   }
@@ -458,6 +494,7 @@ export function renderSimulateur(main) {
           ev.comments.you.map((t) => h('p', {}, t)),
           h('p', { class: 'meta' }, 'Vos décisions sont jugées avec les règles de votre niveau, comme le fait le mentor. Celles des bots avec les règles du niveau ',
             String(ev.players.find((p) => !p.human)?.judgedAt), ', le plus haut disponible. Les jetons gagnés mesurent surtout la chance sur si peu de mains.')),
+        ev.annonces ? h('div', { class: 'sim-eval-text' }, h('h3', {}, 'Vos annonces'), annonceComments(ev.annonces).map((t) => h('p', {}, t))) : null,
         h('h3', {}, 'Vos erreurs les plus coûteuses'),
         ev.worst.length ? h('ol', { class: 'sim-worst-list' }, worst) : h('p', {}, 'Aucune erreur : bravo.'),
         ev.worst.some((d) => d.ev === null) ? h('p', { class: 'meta' }, 'L\'espérance perdue ne se calcule que pour suivre ou jeter un tirage (C3.6), ou une paire face à une mise à la river au niveau 5 (C5.1) ; sinon, le montant indiqué est celui qui était en jeu.') : null,
@@ -492,10 +529,11 @@ export function renderSimulateur(main) {
     return h('details', { class: 'sim-settings' },
       h('summary', {}, 'Réglages'),
       h('div', { class: 'settings' },
-        select('Votre niveau', settings.humanLevel, levels, (v) => { settings.humanLevel = Number(v); game.humanLevel = settings.humanLevel; game.players[HUMAN].level = settings.humanLevel; game.players[HUMAN].step = humanStep(); hint = null; saveSettings(settings); render(); }),
+        select('Votre niveau', settings.humanLevel, levels, (v) => { settings.humanLevel = Number(v); annonce = null; game.humanLevel = settings.humanLevel; game.players[HUMAN].level = settings.humanLevel; game.players[HUMAN].step = humanStep(); hint = null; saveSettings(settings); render(); }),
         settings.humanLevel === 2 ? select('Sous-niveau', currentSubLevel(2).code, subLevelsOf(2).map((s) => [s.code, subLevelLabel(s)]),
           (v) => { setSubLevel(2, v); game.players[HUMAN].step = humanStep(); hint = null; render(); }) : null,
         select('Aide', settings.aide, [['indice', 'Bouton Indice'], ['mentor', 'Mentor (analyse de chaque coup)'], ['sans', 'Sans aide']], (v) => { settings.aide = v; hint = null; saveSettings(settings); render(); }),
+        select('J\'annonce', settings.annonce, [['non', 'Non'], ['oui', 'La règle avant chaque coup']], (v) => { settings.annonce = v; annonce = null; annonceNote = null; saveSettings(settings); render(); }),
         select('Vitesse des adversaires', settings.vitesse, [['lente', 'Lente'], ['normale', 'Normale'], ['rapide', 'Rapide']], (v) => { settings.vitesse = v; saveSettings(settings); }),
         select('Cartes des adversaires', settings.voirCartes ? 'oui' : 'non', [['non', 'Cachées'], ['oui', 'Visibles (entraînement)']], (v) => { settings.voirCartes = v === 'oui'; saveSettings(settings); render(); }),
         select('Mains par partie', settings.mains, [[10, '10'], [20, '20'], [30, '30'], [50, '50'], [100, '100'], [0, 'Sans limite']], (v) => { settings.mains = Number(v); saveSettings(settings); }),
@@ -505,6 +543,7 @@ export function renderSimulateur(main) {
             onchange: (e) => { settings.graine = e.target.value.trim(); saveSettings(settings); } }))),
       h('p', { class: 'meta' }, 'Nombre de mains, tapis et graine : appliqués à la prochaine partie. Une même graine redonne les mêmes cartes.'),
       h('p', { class: 'meta' }, 'Tapis conservés : un joueur à zéro se recave de 100 BB à la main suivante. Entre les parties : chaque partie reprend les tapis où la précédente s\'est arrêtée ; un adversaire dont vous changez le niveau arrive avec 100 BB. Le bouton « Remettre les tapis à 100 BB » repart de zéro. Les conseils supposent des tapis d\'environ 100 BB.'),
+      h('p', { class: 'meta' }, 'J\'annonce : avant d\'agir, vous dites quelle règle s\'applique. L\'évaluation sépare les règles non reconnues des règles mal appliquées. Après le flop, jusqu\'au niveau 3 seulement.'),
       h('p', { class: 'meta' }, 'Adversaires : un niveau du cours (2 à 6), ou un profil de C5.4 à exploiter (rock, calling station, maniaque). Appliqué à la prochaine partie.'),
       h('div', { class: 'settings' }, game.players.slice(1).map((p, k) => select(p.name, settings.botLevels[k],
         BOT_CHOICES.map((n) => [n, botLabel(n)]), (v) => { settings.botLevels[k] = /^\d+$/.test(v) ? Number(v) : v; saveSettings(settings); }))),
@@ -525,6 +564,8 @@ export function renderSimulateur(main) {
     }
     const legal = humanToAct(game) ? legalActions(game.hand) : null;
     if (!legal) return;
+    const rules = toAnnounce();
+    if (rules.length) { const r = rules[Number(key) - 1]; if (r) announce(r.id); return; }
     if (key === 'f') humanPlay({ type: 'fold' });
     else if (key === 'c') humanPlay(legal.check ? { type: 'check' } : { type: 'call' });
     else if (key === 'r' && legal.raise) humanPlay({ type: 'raise', to: raiseTo ?? legal.raise.min });

@@ -190,7 +190,8 @@ export function choiceAsk(choices) {
   };
 }
 
-// Plusieurs réponses à donner ensemble : groupes de boutons ({ name, label, options: [{ value, label }] })
+// Plusieurs réponses à donner ensemble : groupes de boutons ({ name, label, options: [{ value, label }],
+// stack: true pour des libellés longs, l'un sous l'autre })
 // ou champs numériques ({ name, label, type: 'number', unit, parse }). submit({ name: valeur, … }).
 export function multiAsk(fields) {
   return (q, submit) => {
@@ -212,7 +213,7 @@ export function multiAsk(fields) {
         },
       }, o.label));
       return h('div', { class: 'multi-group', role: 'group', 'aria-label': f.label },
-        h('span', { class: 'multi-label' }, f.label), h('div', { class: 'choice-ask' }, buttons));
+        h('span', { class: 'multi-label' }, f.label), h('div', { class: `choice-ask${f.stack ? ' stack' : ''}` }, buttons));
     });
     function go() {
       const missing = list.filter((f) => values[f.name] === undefined || values[f.name] === null);

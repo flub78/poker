@@ -14,12 +14,18 @@
 //     fusion sans doublon, prénom repris, lien rouvert sans effet, code abîmé signalé.
 //
 // Usage : node tools/verifier_web.mjs        code de sortie 1 s'il y a un problème
+//         --theme=clair ou --theme=sombre    un seul thème : lancer les deux en parallèle va deux fois
+//                                            plus vite (onglets et transfert : avec le thème clair)
 import { pathToFileURL } from 'node:url';
 import { join } from 'node:path';
 import { ROOT, startChrome, startServer, wait } from './chrome.mjs';
 
 const cours = (await import(pathToFileURL(join(ROOT, 'web', 'cours', 'contenu.js')))).default;
 const { LEVELS } = await import(pathToFileURL(join(ROOT, 'web', 'js', 'config.js')));
+
+const theme = process.argv.find((a) => a.startsWith('--theme='))?.slice(8);
+if (theme !== undefined && !['clair', 'sombre'].includes(theme)) { console.error('--theme=clair ou --theme=sombre'); process.exit(2); }
+const SCHEMES = theme === 'clair' ? ['light'] : theme === 'sombre' ? ['dark'] : ['light', 'dark'];
 
 const problems = [];
 const report = (where, what) => problems.push(`${where} : ${what}`);
@@ -95,7 +101,7 @@ async function open(hash, settle = 500) {
 }
 
 try {
-  for (const scheme of ['light', 'dark']) {
+  for (const scheme of SCHEMES) {
     await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] });
     const t = (h) => `${scheme} ${h}`;
 
@@ -164,6 +170,23 @@ try {
     }
     if (mentor) await check(t('#simulateur mentor'));
     else report(t('#simulateur mentor'), 'la fenêtre du mentor ne s\'est pas ouverte');
+
+    // Réglage « J'annonce » : la règle d'abord (pas de bouton d'action), puis le coup, puis le verdict
+    // de l'annonce et le bilan des annonces dans l'évaluation.
+    await page.eval(`localStorage.setItem('poker.simulateur.v1', JSON.stringify({ vitesse: 'rapide', aide: 'indice', annonce: 'oui', humanLevel: 3 }))`);
+    await open('#simulateur');
+    const NEXT = `document.getElementById('sim-next')?.click()`;
+    await page.waitFor(`(() => { ${NEXT}; return !!document.querySelector('.sim-annonce .btn'); })()`, 20000);
+    if (await page.eval(`!!document.querySelector('.sim-buttons')`)) report(t('#simulateur annonce'), 'actions possibles avant l\'annonce');
+    await check(t('#simulateur annonce'));
+    await page.eval(`document.querySelector('.sim-annonce .btn').click()`);
+    if (!await page.eval(`!!document.querySelector('.sim-buttons') && !document.querySelector('.sim-annonce')`)) report(t('#simulateur annonce'), 'actions absentes après l\'annonce');
+    await page.eval(`document.querySelector('.sim-buttons .btn').click()`);
+    if (!await page.eval(`/Annonce (juste|fausse)/.test(document.querySelector('.sim-side').textContent)`)) report(t('#simulateur annonce'), 'verdict de l\'annonce absent');
+    await check(t('#simulateur annonce jugée'));
+    await page.eval(`[...document.querySelectorAll('.link-btn')].find((b) => b.textContent.startsWith('Évaluer'))?.click()`);
+    if (!await page.eval(`[...document.querySelectorAll('.sim-eval h3')].some((x) => x.textContent === 'Vos annonces')`)) report(t('#simulateur annonce'), 'bilan des annonces absent de l\'évaluation');
+    await check(t('#simulateur bilan des annonces'));
 
     // Tapis conservés entre les parties : enregistrés en fin de main, repris par la partie suivante,
     // remis à 100 BB par le bouton.
@@ -263,8 +286,10 @@ try {
       }
     }
   }
-  await checkTabs();
-  await checkTransfer();
+  if (theme !== 'sombre') {
+    await checkTabs();
+    await checkTransfer();
+  }
 } finally {
   chrome.stop();
   site.stop();
@@ -346,4 +371,4 @@ if (unique.length) {
   for (const p of unique) console.log(`  - ${p}`);
   process.exit(1);
 }
-console.log(`Aucun problème : ${views} vues vérifiées (cours, simulateur, niveaux, onglets, exercices, tests ; thèmes clair et sombre).`);
+console.log(`Aucun problème : ${views} vues vérifiées (cours, simulateur, niveaux, onglets, exercices, tests ; ${theme ? `thème ${theme}` : 'thèmes clair et sombre'}).`);

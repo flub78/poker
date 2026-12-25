@@ -95,7 +95,7 @@ web/
 
 ## Le cours
 
-Le bouton « Cours », avant les niveaux, affiche le tutoriel complet en 12 pages : l'accueil avec la table des matières, l'introduction, le mode d'emploi, une page par niveau, puis une page par annexe (grille d'auto-évaluation, ressources, glossaire). Chaque page a, en haut et en bas, un bouton Sommaire et des liens vers la page précédente et la suivante ; les flèches gauche et droite du clavier font de même. Les pages d'un niveau prêt renvoient aussi vers ses exercices et ses tests.
+Le bouton « Cours », avant les niveaux, affiche le tutoriel complet en 19 pages : l'accueil avec la table des matières, l'introduction, le mode d'emploi, une page par niveau, puis une page par annexe (de l'exercice à la table, grille d'auto-évaluation, ressources, aide-mémoire, glossaire). Chaque page a, en haut et en bas, un bouton Sommaire et des liens vers la page précédente et la suivante ; les flèches gauche et droite du clavier font de même. Les pages d'un niveau prêt renvoient aussi vers ses exercices et ses tests.
 
 Chaque exercice et chaque test renvoie vers les sections du cours de ses compétences (« Revoir dans le cours : C1.3 »). La page Grille d'auto-évaluation se remplit avec les résultats des tests enregistrés dans le navigateur. La vue `#cours/imprimer` met tout le cours sur une page ; c'est elle que `tools/pdf_cours.mjs` imprime pour fabriquer le PDF.
 

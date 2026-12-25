@@ -49,6 +49,12 @@
       "id": "niveau-6"
     },
     {
+      "titre": "De l.exercice à la table",
+      "id": "a-la-table",
+      "annexe": true,
+      "court": "À la table"
+    },
+    {
       "titre": "Grille d'auto-évaluation",
       "id": "grille",
       "annexe": true

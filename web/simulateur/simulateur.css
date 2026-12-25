@@ -81,6 +81,9 @@
   font: inherit; font-size: 0.72rem; font-weight: 700; padding: 0 5px; border-radius: 4px;
   border: 1px solid currentColor; opacity: 0.75;
 }
+.sim-annonce-title { margin: 0 0 8px; }
+.sim-annonce { display: grid; gap: 8px; }
+.sim-annonce .btn { height: auto; padding: 8px 12px; text-align: left; justify-content: space-between; white-space: normal; }
 .sim-raise { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
 .sim-presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .btn.sim-preset { min-height: 36px; padding: 0 10px; font-size: 0.85rem; }

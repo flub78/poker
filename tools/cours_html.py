@@ -340,7 +340,7 @@ def main(src, config_path):
     out_dir = ROOT / cfg["sortie"]
     author = cfg.get("auteur", "")
     blobs = cfg.get("images", {})
-    doc = Path(src).read_text(encoding="utf-8")
+    doc = Path(src).read_text(encoding="utf-8").replace("’", "'")   # Claude Docs met des apostrophes courbes dans le texte ajouté
 
     # --- en-tête : titre et ligne de date ---
     title = plain(re.search(r"<h1[^>]*>(.*?)</h1>", doc, re.S).group(1))

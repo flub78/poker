@@ -11,6 +11,7 @@ import { BOT_LEVELS, playLevel, isProfil, PROFILS } from './bots.js';
 import { evCall } from '../niveau-3/odds.js';
 import { potTotal } from './positions.js';
 import { playerStats, profile } from './lecture.js';
+import { summarizeAnnonces, ruleById } from './annonce.js';
 import { STEPS, FULL } from '../niveau-2/strategy.js';
 
 export const REFERENCE_LEVEL = Math.max(...BOT_LEVELS);
@@ -82,7 +83,24 @@ export function evaluateGame(game) {
     .filter((d) => !seenHands.has(d.hand) && seenHands.add(d.hand)).slice(0, 3);
   // Vos coups avec tirage (calculateur d'équité, à partir du niveau 3 : partie.js, calcul.js).
   const draws = decisions.filter((d) => d.seat === human.seat && d.calcul);
-  return { hands: hands.length, seed: game.seed, players, worst, draws, comments: comments(human, players, game) };
+  // Règles annoncées avant d'agir (réglage « J'annonce »), ou null.
+  const annonces = summarizeAnnonces(decisions.filter((d) => d.seat === human.seat));
+  return { hands: hands.length, seed: game.seed, players, worst, draws, annonces, comments: comments(human, players, game) };
+}
+
+// Bilan des annonces en phrases : ce qui est reconnu, puis ce qu'il faut travailler.
+export function annonceComments(a) {
+  const n = (x, one, many) => `${x} ${x > 1 ? many : one}`;
+  const out = [`Vous avez reconnu la bonne règle ${a.recognized} fois sur ${a.total}.`];
+  const wrong = a.counts['mauvaise règle'];
+  const misused = a.counts['mal appliquée'];
+  if (a.counts.chance) out.push(`${n(a.counts.chance, 'coup juste', 'coups justes')} avec une autre règle en tête : le coup était bon, pas la raison.`);
+  if (wrong) out.push(`${n(wrong, 'erreur vient', 'erreurs viennent')} d'une règle non reconnue.`);
+  if (misused) out.push(`${n(misused, 'erreur vient', 'erreurs viennent')} d'une bonne règle mal appliquée.`);
+  if (wrong + a.counts.chance > misused) out.push('À travailler : reconnaître la situation, avec l\'exercice « Quelle règle ? » (niveaux 2 et 3).');
+  else if (misused) out.push('À travailler : la règle elle-même, avec les exercices de sa compétence.');
+  if (a.missed.length) out.push(`Règle la plus souvent manquée : « ${ruleById(a.missed[0].id).label} » (${ruleById(a.missed[0].id).code}).`);
+  return out;
 }
 
 // Commentaires en phrases courtes : sur le joueur, puis une ligne par bot.

@@ -1,6 +1,6 @@
 # Suggestions d'amélioration
 
-Mis à jour le 2026-12-11 (S-008 retirée : `bin/deploy.sh` supprimé ; avant : S-039 et S-034 faites, ajout de S-043 ; avant : S-012 option B réalisée, en attente de déploiement ; avant : ajout de S-041, étapes 1 et 2 faites, et de S-042, refusée ; avant : S-011 close : C3.7 passée en C5.2 ; avant : ajout de S-039 et S-040 ; ajout de S-038, faite pour les niveaux 2 à 6 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
+Mis à jour le 2026-12-12 (ajout de S-044 et S-045, après vérification du calcul des tapis ; avant, le 2026-12-11 : S-008 retirée : `bin/deploy.sh` supprimé ; avant : S-039 et S-034 faites, ajout de S-043 ; avant : S-012 option B réalisée, en attente de déploiement ; avant : ajout de S-041, étapes 1 et 2 faites, et de S-042, refusée ; avant : S-011 close : C3.7 passée en C5.2 ; avant : ajout de S-039 et S-040 ; ajout de S-038, faite pour les niveaux 2 à 6 ; S-033 reportée ; avant : ajout de S-036 et S-037, S-037 faite ; avant : ajout de S-035 ; avant : S-032 faite, une page web par niveau ; ajout de S-033 et S-034 ; avant : S-031 faite ; avant : ajout de S-031 ; avant : ajout de S-030 ; avant : S-029 faite ; avant : ajout de S-029 ; avant : S-028 faite ; avant : ajout de S-027 ; avant : ajout de S-026 ; avant : ajout de S-025 ; avant : note sur S-015 ; avant : S-023 et S-024 faites ; avant : ajout de S-023 ; avant : S-022 faite ; avant : ajout de S-022 ; avant : ajout de S-017 ; avant : ajout de S-015 et S-016 ; avant : réalisation de S-001, S-003 à S-010, S-012 option A, S-013, S-014). Fiches classées par section ; index trié par rapport
 bénéfice/coût. Statuts : proposée · acceptée · en cours · faite · reportée · refusée.
 Règles de tenue et commandes : voir [`strategie_suggestions.md`](../strategie_suggestions.md).
 
@@ -38,6 +38,13 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 | S-033 | Tutoriel | Renvoi vers l'aide-mémoire du niveau depuis « Règles du niveau N » | moyen | S | élevé | reportée (S-038) |
 | S-034 | Transverses | Vérifier que l'annexe Aide-mémoire et l'onglet Aide-mémoire de l'application donnent les mêmes chiffres | moyen | M | moyen | faite |
 | S-043 | Méthodes | Serveur local sans cache (`Cache-Control: no-cache`) pour le développement | faible | S | élevé | proposée |
+| S-044 | Interface et parcours | Simulateur : résultat de la main en trois chiffres (pot gagné, dont vos mises, gain net) | moyen | S | élevé | proposée |
+| S-045 | Méthodes | Test de propriétés au niveau de la partie (bots, tapis conservés, gains, recaves) | moyen | S | élevé | proposée |
+| S-046 | Architecture | Comptes joueurs (identifiant et mot de passe) ajoutés à la synchronisation existante, pour retrouver ses progrès après un effacement du navigateur | élevé | M | élevé | proposée |
+| S-047 | Par fonctionnalité | Exercice « Quelle règle ? » (niveaux 2 et 3) : reconnaître la règle dans une situation de table, puis choisir le coup | élevé | M | élevé | faite |
+| S-048 | Par fonctionnalité | Simulateur, réglage « J'annonce » : nommer la règle avant d'agir ; bilan « non reconnue » ou « mal appliquée » | élevé | M | élevé | faite (après le flop : niveaux 1 à 3) |
+| S-049 | Tutoriel | Page « De l'exercice à la table » : quatre questions, un objectif par session, étapes vers la vraie table | élevé | S | élevé | faite |
+| S-050 | Méthodes | `bin/tester.sh` : lancer les trois contrôles, et les deux thèmes du test de fumée, en parallèle | moyen | S | élevé | proposée |
 | S-035 | Tutoriel | Top paire : exemples et contre-exemples en C2.3, terme unique pour la paire servie, Réflexes sur la paire servie sous la carte haute | moyen | S | élevé | faite |
 | S-041 | Par fonctionnalité | Simulateur : historique des mains de chaque partie, revue dans le Profil, puis exports texte (journal français, format « hand history ») | élevé | M | élevé | en cours (étapes 1 et 2 faites) |
 | S-042 | Par fonctionnalité | Simulateur : enregistrer aussi les parties sans limite de mains ou interrompues | moyen | S | élevé | refusée |
@@ -150,6 +157,24 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
   (anciens fichiers d'un niveau acceptés), effacement de tout. L'onglet Tests de chaque niveau perd
   son champ prénom et ses quatre boutons.
 
+### S-046 · Comptes joueurs sur la synchronisation existante
+- **Statut** : proposée · **Date** : 2026-12-25 · **Origine** : progrès perdus plusieurs fois par
+  l'utilisateur ; demande d'évaluer Laraskel
+- **Constat** : la synchronisation (S-012 B) répond en ligne (vérifié le 2026-12-25 ; écriture non
+  essayée). Mais elle est à activer à la main, et son code secret est dans `localStorage` : un
+  effacement emporte les résultats et la clé qui permet de les reprendre au serveur.
+- **Proposition** : `web/api/compte.php` associe un identifiant et un mot de passe (haché) au code de
+  synchronisation. Se connecter rend le code au navigateur ; la fusion et `synchro.php` ne changent
+  pas. Comptes créés et mots de passe réinitialisés par un script en ligne de commande.
+- **Alternative** : application dérivée de Laraskel (`laraskel-users`). Apporte l'inscription, le mot
+  de passe oublié par e-mail, les rôles et l'administration. Coût L : déploiement Oracle/Hestia pas
+  encore écrit, Composer, base et migrations sur le serveur, fin de la simple copie du dépôt.
+  À retenir si le site s'ouvre au public ou si les clubs et coachs de `architecture.md` se font.
+- **Bénéfices** : progrès retrouvés sur tout navigateur en se connectant ; un compte par joueur.
+- **Coûts** : M. Limitation des essais de connexion, sauvegarde du dossier des données.
+- **Rapport** : élevé.
+- **Premier pas** : décider qui aura un compte (proches ou inscription libre).
+
 ## 3. Méthodes de développement
 - **Décision B** : 2026-12-10, acceptée et réalisée, avec une exigence : la synchronisation ne
   supprime jamais rien, elle ajoute à chaque appareil ce qui a été fait sur l'autre.
@@ -249,9 +274,44 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
   rétroactifs des niveaux 1 à 3), `bin/tester.sh`, règle dans `CLAUDE.md`. Reste en option :
   intégration continue GitHub (tests unitaires seuls, le test de fumée demande Chrome).
 
+### S-045 · Test de propriétés au niveau de la partie
+- **Statut** : proposée · **Date** : 2026-12-12 · **Origine** : doute sur le calcul des tapis
+- **Constat** : `tests/moteur/proprietes.test.js` vérifie la conservation des jetons main par main,
+  mais rien ne vérifie la partie entière : tapis reportés d'une main à l'autre, recaves, gains
+  cumulés (`game.totals`). Un script ponctuel (120 parties, 7 200 mains, bots des niveaux 1 à 6,
+  tapis fixes et conservés) n'a trouvé aucune erreur.
+- **Proposition** : en faire un test dans `tests/simulateur/partie.test.js`.
+- **Bénéfices** : un doute sur les tapis se lève par `bin/tester.sh` ; protège les évolutions des
+  tapis conservés.
+- **Coûts** : S.
+- **Rapport** : élevé.
+- **Premier pas** : à chaque main, somme des tapis = somme des tapis de départ ; net = gagné −
+  engagé ; en tapis conservés, somme des gains = 0 et somme des tapis = départ + recaves × 100 BB.
+
+### S-050 · `bin/tester.sh` en parallèle
+- **Statut** : proposée · **Date** : 2026-12-25
+- **Constat** : les contrôles s'enchaînent alors qu'ils sont indépendants. Le test de fumée accepte déjà
+  `--theme=clair` et `--theme=sombre` (2 min 14 s en parallèle).
+- **Coûts et risques** : deux Chrome à la fois ; il faut garder une sortie lisible et le code d'erreur.
+- **Premier pas** : lancer les parties en arrière-plan, une sortie par fichier, puis `wait` sur chacune.
+
 ## 4. Interface et parcours
 
 (voir aussi S-005 et S-006)
+
+### S-044 · Résultat de la main en trois chiffres
+- **Statut** : proposée · **Date** : 2026-12-12 · **Origine** : impression d'erreurs dans le calcul
+  des tapis (« il a fallu miser beaucoup pour gagner peu »)
+- **Constat** : en fin de main, « Vous gagnez 23 BB » donne le pot, qui contient vos propres mises ;
+  le gain réel n'apparaît que dans « Pour vous : +3 BB ». En tapis fixes, le tapis revient à 100 BB
+  à chaque main, ce qui efface ce qu'on vient de gagner ou de perdre. Le calcul est juste, mais les
+  chiffres semblent ne pas s'accorder.
+- **Proposition** : « Vous gagnez 23 BB (dont 20 BB de vos mises) : +3 BB » ; rappeler sous la
+  table, en tapis fixes, que chaque main repart de 100 BB.
+- **Bénéfices** : plus de faux doutes ; on voit d'un coup d'œil ce qu'une main a rapporté.
+- **Coûts** : S (`journal.js`, `simulateur.js`).
+- **Rapport** : élevé.
+- **Premier pas** : dans `handLog`, ajouter `hand.seats[seat].committed` à la ligne du gagnant.
 
 ## 5. Par fonctionnalité
 
@@ -536,6 +596,12 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 - **Rapport** : élevé.
 - **Premier pas** : le lien du niveau 2.
 
+### S-049 · Page « De l'exercice à la table »
+- **Statut** : faite · **Date** : 2026-12-25 · **Origine** : comme S-047
+- **Réalisation** : page annexe du cours, liée depuis le mode d'emploi et les exercices des niveaux 2
+  et 3 : pourquoi c'est plus dur à la table, quatre questions avant chaque coup, un seul objectif par
+  session, étapes du simulateur à la vraie table.
+
 ### S-038 · Définir avant d'utiliser : introduction générale, « Ce que vous devez retenir » en fin de niveau
 - **Statut** : faite (2026-12-06 : niveaux 3 et 2, commit 9a5bf3c ; niveaux 4 à 6, commit à venir) · **Date** : 2026-12-06 · **Origine** : remarque de l'utilisateur
 - **Constat** : chaque niveau commence par « Règles du niveau N », écrites avec des notions définies
@@ -648,6 +714,18 @@ Coût : S = moins d'une session ; M = quelques sessions ; L = un chantier.
 - **Rapport** : élevé.
 - **Décision** (2026-12-09) : refusée par l'utilisateur : on ne garde pas les parties interrompues.
   Seules les parties terminées entrent dans l'historique.
+
+### S-047 · Exercice « Quelle règle ? »
+- **Statut** : faite · **Date** : 2026-12-25 · **Origine** : l'utilisateur sait les règles des premiers
+  niveaux mais ne fait pas le lien en partie réelle
+- **Constat** : chaque exercice annonce déjà la règle à utiliser ; rien n'entraînait à la reconnaître.
+- **Réalisation** : `web/simulateur/exercice-regle.js`, situations tirées de mains entre bots
+  (`situations.js`), règle attendue déduite du conseil du bot (`annonce.js`).
+
+### S-048 · Simulateur : réglage « J'annonce »
+- **Statut** : faite · **Date** : 2026-12-25 · **Origine** : comme S-047
+- **Réalisation** : la règle se choisit avant le coup (touches 1 à 4) ; l'évaluation sépare les règles
+  non reconnues des règles mal appliquées. Reste possible : l'après-flop du niveau 4 et plus.
 
 ## 6. Transverses
 

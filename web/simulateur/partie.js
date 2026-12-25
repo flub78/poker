@@ -14,6 +14,7 @@ import { judgeMove } from './mentor.js';
 import { costOf, judgeLevel, judgeStep } from './evaluation.js';
 import { positions, potTotal } from './positions.js';
 import { calcul, CALCUL_LEVEL } from './calcul.js';
+import { judgeAnnonce } from './annonce.js';
 import { createReads } from './lecture.js';
 import { rng, int } from '../js/cards.js';
 
@@ -103,7 +104,8 @@ export function playBot(game) {
   return { seat, decision };
 }
 
-// Juge puis joue une action pour le siège qui a la parole. meta : { mentor: 'confirmé' | 'repris' }.
+// Juge puis joue une action pour le siège qui a la parole. meta : { mentor: 'confirmé' | 'repris',
+// annonce: règle annoncée avant d'agir (annonce.js) }.
 export function play(game, action, meta = {}) {
   record(game, action, meta);
   act(game.hand, action);
@@ -133,5 +135,7 @@ function record(game, action, meta) {
     calcul: game.players[seat].human && game.players[seat].level >= CALCUL_LEVEL
       ? calcul(hand.seats[seat].hole, hand.board, legal.toCall, potTotal(hand)) : null,
     ...costOf(hand, action, advice, legal), ...meta,
+    // { ok, regle } : la règle annoncée était-elle la bonne ? null sans annonce.
+    annonce: meta.annonce ? judgeAnnonce(meta.annonce, advice) : null,
   });
 }

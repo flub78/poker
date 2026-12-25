@@ -5,6 +5,7 @@
 // 20 situations se passe en 2 séries de 10, avec des données différentes, et le score est
 // additionné ; un exercice se refait par séries (« 50 cartes-flash » = 5 séries).
 import { makeTest, makePractice, CHRONO } from '../js/serie.js';
+import { regleExercice } from '../simulateur/exercice-regle.js';
 import {
   outsQuestion, requiredQuestion, callFoldQuestion, evQuestion, duelQuestion,
 } from './questions.js';
@@ -82,6 +83,7 @@ const practices = [
     goal: 'Le test demande 4 calculs justes sur 5.',
     question: () => evQuestion(),
   }),
+  regleExercice({ level: 3, competences: 'C2.2, C2.3, C3.1 à C3.4' }),
 ];
 
 export default {

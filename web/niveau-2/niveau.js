@@ -6,6 +6,7 @@ import decision from './practice/decision.js';
 import positionMin from './practice/position-min.js';
 import colorier from './practice/colorier.js';
 import seuils from './practice/seuils.js';
+import { regleExercice } from '../simulateur/exercice-regle.js';
 import { completerAide } from './aide.js';
 
 export default {
@@ -13,7 +14,7 @@ export default {
   storageKey: 'poker.niveau2.v1',
   css: 'style.css',                 // relatif au dossier du niveau
   tests: [grille, quiz],
-  practices: [decision, positionMin, colorier, seuils],
+  practices: [decision, positionMin, colorier, seuils, regleExercice({ level: 2, competences: 'C2.1 à C2.3' })],
   aide: { completer: completerAide },   // annexe du cours, plus la grille coloriée
   manual: [
     { id: 'vpip', text: 'Sur 500 mains, mon VPIP est entre 12 et 20 %.' },

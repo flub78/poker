@@ -22,7 +22,7 @@ export function postflopDecision(hand, seat, level, legal) {
   const raisesThisStreet = hand.history.filter((e) => e.street === hand.street && e.type === 'raise').length;
   const raisons = [];
   // Pour le mentor (mentor.js) : classe de la main ; au niveau 3, outs, équité et équité requise.
-  const facts = { street: hand.street, cls, text, facingRaise: raisesThisStreet >= 2 };
+  const facts = { street: hand.street, cls, text, facingRaise: raisesThisStreet >= 2, faced: legal.call };
 
   if (!legal.call) {
     // Personne n'a misé.

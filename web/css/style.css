@@ -318,6 +318,9 @@ a.level-link:focus-visible { outline: 3px solid var(--felt-ink); outline-offset:
 .stats { font-size: 1.15rem; margin: 6px 0; }
 .multi-group { display: grid; gap: 6px; }
 .multi-label { font-size: 0.9rem; font-weight: 600; color: var(--quiet); }
+.choice-ask.stack { display: grid; }
+.choice-ask.stack .btn { height: auto; padding: 8px 12px; text-align: left; justify-content: flex-start; white-space: normal; }
+.table-story { margin: 10px 0 0; padding-left: 1.2em; }
 .toggle-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .bad { color: var(--bad); }
 
